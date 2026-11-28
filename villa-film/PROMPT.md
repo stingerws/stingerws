@@ -32,7 +32,7 @@ Maintain full visual consistency with the actual project throughout the video.
 
 ## Brief (original request)
 
-Create a premium architectural film for a luxury real-estate / facade-lighting presentation of the attached project (Mohamed Jameel Villa, facade lighting design by Jellyfish Architectural Lighting).
+Create a premium architectural film for a luxury real-estate / facade-lighting presentation of the attached project (facade lighting design by Jellyfish Architectural Lighting).
 
 **Duration:** 60 seconds for the cinematic part.
 

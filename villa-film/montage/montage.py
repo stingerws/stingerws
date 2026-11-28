@@ -6,7 +6,7 @@ import sys, os, subprocess, math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-OUT = sys.argv[1]; W = int(sys.argv[2]); H = int(sys.argv[3]); TEST = len(sys.argv) > 4
+OUT = sys.argv[1]; W = int(sys.argv[2]); H = int(sys.argv[3]); TEST = len(sys.argv) > 4 and sys.argv[4] == 'test'
 FPS = 60
 MEDIA = '/tmp/claude-0/-home-user-stingerws/1697802c-ee8f-5260-9241-5df18ba090da/scratchpad/src/x/ppt/media/'
 os.makedirs(OUT, exist_ok=True)
@@ -76,12 +76,13 @@ def place(im, w_px, cx, cy):
 def intro(path, dur=5.6):
     p = encoder(path); n = int(dur * FPS)
     line = load('image4.png')
-    L = place(line, 2900, 1920, 900).mean(-1, keepdims=True)
+    L = place(line, 2900, 1920, 1000).mean(-1, keepdims=True)
     Lim = Image.fromarray((np.clip(L[..., 0], 0, 1) * 255).astype(np.uint8))
     G = np.asarray(Lim.filter(ImageFilter.GaussianBlur(max(2, 7 * S))), np.float32)[..., None] / 255.0
     G2 = np.asarray(Lim.filter(ImageFilter.GaussianBlur(max(4, 26 * S))), np.float32)[..., None] / 255.0
-    T1 = text_layer([('MOHAMED JAMEEL', (1920, 1500), 150, 'Bold', (244, 236, 222), 26, 'm'),
-                     ('FACADE LIGHTING DESIGN', (1920, 1705), 58, 'Regular', (255, 196, 118), 20, 'm')])
+    T1 = text_layer([('FACADE LIGHTING DESIGN', (1920, 1560), 130, 'Bold', (244, 236, 222), 24, 'm')])
+    logoI = load('image2.png'); logoL = place(logoI, 300, 1920, 330)
+    T2 = text_layer([('DESIGNED BY  JELLYFISH ARCHITECTURAL LIGHTING', (1920, 1760), 46, 'Regular', (232, 224, 210), 10, 'm')])
     # x range of drawing
     x0, x1 = 1920 * S - 1450 * S, 1920 * S + 1450 * S
     for i in range(n):
@@ -94,6 +95,8 @@ def intro(path, dur=5.6):
         f = (L * col + G * GOLD * 0.9 + G2 * GOLD * 0.55) * M
         f = f * ease(t / 0.8)
         f = comp_text(f, T1, ease((t - 2.9) / 1.1))
+        f = f + logoL * ease((t - 1.2) / 1.4) * 0.95
+        f = comp_text(f, T2, ease((t - 3.4) / 1.0))
         f = f * (1 - ease((t - (dur - 0.6)) / 0.6))
         f = grain(f * VIG, i); put(p, f)
     p.stdin.close(); p.wait()
@@ -154,7 +157,7 @@ def endcard(path, dur=6.5):
     logo = load('image2.png'); Lg = place(logo, 560, 1920, 800)
     Gl = np.asarray(Image.fromarray((np.clip(Lg.mean(-1), 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(max(4, 40 * S))), np.float32)[..., None] / 255.0
     T = text_layer([('JELLYFISH ARCHITECTURAL LIGHTING', (1920, 1290), 62, 'Bold', (244, 236, 222), 22, 'm'),
-                    ('MOHAMED JAMEEL VILLA  ·  FACADE LIGHTING DESIGN', (1920, 1430), 40, 'Regular', (255, 196, 118), 12, 'm'),
+                    ('FACADE LIGHTING DESIGN', (1920, 1430), 40, 'Regular', (255, 196, 118), 12, 'm'),
                     ('+966 56831 3692     jellyfish-lighting.com', (1920, 1640), 44, 'Regular', (232, 224, 210), 8, 'm')])
     for i in range(n):
         t = i / FPS
