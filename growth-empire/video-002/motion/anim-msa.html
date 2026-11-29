@@ -1,0 +1,225 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Cairo;font-weight:700;src:url(cairo-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-weight:900;font-family:Cairo;src:url(cairo-arabic-900-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:700;src:url(cairo-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2190-21FF,U+221E,U+00D7}
+@font-face{font-weight:900;font-family:Cairo;src:url(cairo-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+2190-21FF,U+221E,U+00D7}
+html,body{margin:0;background:#000}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/* الملف الأسود — فيديو 002: ريا وسكينة. Documentary motion graphic, no real photos, no violence. */
+const W = 1080, H = 1920, DUR = 60;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const AMB = '#f0b44c', RED = '#e04b3c', PAPER = '#eadfc4', INK = '#1a1410';
+let T = 0;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const seg = (a, b) => ease((T - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const pop = (t0) => { const x = (T - t0) / 0.4; if (x <= 0) return 0; if (x >= 1) return 1; const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const win = (a, b, f = 0.3) => Math.min(seg(a, a + f), 1 - seg(b - f, b));
+
+function txt(s, x, y, size, color, o = {}) {
+  const t0 = o.t0 === undefined ? -99 : o.t0, p = o.t0 === undefined ? 1 : pop(t0);
+  if (p <= 0) return;
+  ctx.save();
+  ctx.globalAlpha *= (o.t0 === undefined ? 1 : clamp((T - t0) / 0.2)) * (o.alpha === undefined ? 1 : o.alpha);
+  ctx.font = `${o.w || 900} ${size}px Cairo`; ctx.direction = o.dir || 'rtl';
+  const m = ctx.measureText(s).width, mw = o.maxW || 940, fit = m > mw ? mw / m : 1;
+  ctx.translate(x, y); const sc = (0.75 + 0.25 * p) * fit; ctx.scale(sc, sc);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if (o.glow) { ctx.shadowColor = o.glow; ctx.shadowBlur = 30; }
+  ctx.fillStyle = color; ctx.fillText(s, 0, 0); ctx.restore();
+}
+function title(a, b, l1, c1, l2, c2) {
+  const al = win(a, b); if (al <= 0) return;
+  ctx.save(); ctx.globalAlpha = al;
+  txt(l1, 540, 330, 112, c1, { t0: a + 0.1 }); if (l2) txt(l2, 540, 470, 140, c2, { t0: a + 0.45, glow: c2 === AMB ? 'rgba(240,180,76,0.4)' : 'rgba(224,75,60,0.4)' });
+  ctx.restore();
+}
+
+function bg() {
+  const g = ctx.createRadialGradient(540, 760, 80, 540, 900, 1500);
+  g.addColorStop(0, '#2a1218'); g.addColorStop(0.5, '#120709'); g.addColorStop(1, '#040203');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 40; i++) { // dust
+    const x = (i * 241 % 1080) + Math.sin(T * 0.4 + i) * 30, y = (i * 173 + T * (6 + i % 9)) % H;
+    ctx.globalAlpha = 0.07 + (i % 4) * 0.03; ctx.fillStyle = '#e8d9b0'; ctx.beginPath(); ctx.arc(x, y, 1.5 + (i % 3), 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  const v = ctx.createRadialGradient(540, 960, 600, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)');
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+}
+
+/* ---- shapes ---- */
+function house(x, y, s, glow, door) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = '#2c2420'; ctx.strokeStyle = '#4a3b33'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.rect(-170, -140, 340, 280); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-200, -140); ctx.lineTo(0, -270); ctx.lineTo(200, -140); ctx.closePath(); ctx.fillStyle = '#1f1815'; ctx.fill(); ctx.stroke();
+  const wins = [[-95, -60], [95, -60]];
+  wins.forEach(([wx, wy], i) => {
+    const gl = glow * (i === 0 ? 1 : 0.35);
+    ctx.fillStyle = `rgba(240,180,76,${0.15 + 0.85 * gl * (0.9 + 0.1 * Math.sin(T * 7 + i))})`;
+    ctx.shadowColor = AMB; ctx.shadowBlur = 45 * gl; ctx.fillRect(wx - 42, wy - 48, 84, 96); ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#4a3b33'; ctx.strokeRect(wx - 42, wy - 48, 84, 96); ctx.beginPath(); ctx.moveTo(wx, wy - 48); ctx.lineTo(wx, wy + 48); ctx.moveTo(wx - 42, wy); ctx.lineTo(wx + 42, wy); ctx.stroke();
+  });
+  ctx.fillStyle = '#120c0a'; ctx.beginPath(); ctx.roundRect(-38, 20, 76, 120, [38, 38, 0, 0]); ctx.fill();
+  if (door > 0) { ctx.fillStyle = `rgba(240,180,76,${0.7 * door})`; ctx.beginPath(); ctx.roundRect(-38, 20, 76 * 0.5 * door, 120, [38, 0, 0, 0]); ctx.fill(); }
+  ctx.restore();
+}
+function person(x, y, s, col, alpha) {
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = col;
+  ctx.beginPath(); ctx.arc(0, -60, 34, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-62, 70); ctx.quadraticCurveTo(-62, -12, 0, -12); ctx.quadraticCurveTo(62, -12, 62, 70); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function flame(x, y, s, a, fl) {
+  if (a <= 0.01) return; ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(s, s * (1 + 0.1 * Math.sin(T * 9 + fl)));
+  ctx.shadowColor = AMB; ctx.shadowBlur = 28; ctx.fillStyle = '#ffd98a';
+  ctx.beginPath(); ctx.moveTo(0, -34); ctx.bezierCurveTo(22, -8, 18, 16, 0, 18); ctx.bezierCurveTo(-18, 16, -22, -8, 0, -34); ctx.fill();
+  ctx.shadowBlur = 0; ctx.fillStyle = '#d79a35'; ctx.beginPath(); ctx.roundRect(-9, 20, 18, 44, 4); ctx.fill(); ctx.restore();
+}
+function paper(x, y, w, h, rot) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 40;
+  ctx.fillStyle = PAPER; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.shadowBlur = 0; ctx.restore();
+}
+function court(x, y, s, a) {
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = '#d9cdb0';
+  ctx.beginPath(); ctx.moveTo(-230, -110); ctx.lineTo(0, -230); ctx.lineTo(230, -110); ctx.closePath(); ctx.fill();
+  ctx.fillRect(-230, -100, 460, 22);
+  for (let i = 0; i < 5; i++) ctx.fillRect(-190 + i * 95 - 14, -70, 28, 170);
+  ctx.fillRect(-250, 100, 500, 22); ctx.fillRect(-270, 122, 540, 22); ctx.restore();
+}
+function prison(x, y, s, a) {
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = '#2b2522'; ctx.strokeStyle = '#4d413a'; ctx.lineWidth = 4;
+  ctx.fillRect(-260, -60, 520, 190); ctx.strokeRect(-260, -60, 520, 190);
+  ctx.fillRect(-60, -190, 120, 140); ctx.strokeRect(-60, -190, 120, 140);
+  for (let i = 0; i < 4; i++) { const wx = -200 + i * 130 + (i > 1 ? 0 : 0); if (Math.abs(wx) < 60) continue; ctx.fillStyle = '#0d0907'; ctx.beginPath(); ctx.roundRect(wx - 22, -10, 44, 70, [22, 22, 0, 0]); ctx.fill(); }
+  ctx.fillStyle = '#0d0907'; ctx.beginPath(); ctx.roundRect(-18, -150, 36, 56, [18, 18, 0, 0]); ctx.fill(); ctx.restore();
+}
+function scales(x, y, tilt, a) {
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.strokeStyle = AMB; ctx.fillStyle = AMB; ctx.lineWidth = 10; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(0, 220); ctx.lineTo(0, -140); ctx.stroke(); ctx.beginPath(); ctx.roundRect(-90, 215, 180, 24, 10); ctx.fill();
+  ctx.save(); ctx.rotate(tilt); ctx.beginPath(); ctx.moveTo(-250, 0); ctx.lineTo(250, 0); ctx.stroke();
+  [-250, 250].forEach((px) => { ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px - 70, 150); ctx.moveTo(px, 0); ctx.lineTo(px + 70, 150); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px - 90, 150); ctx.quadraticCurveTo(px, 215, px + 90, 150); ctx.closePath(); ctx.fill(); });
+  ctx.restore(); ctx.restore();
+}
+
+/* ---- captions ---- */
+const CAPS = [
+  [0, 3.5, ['بيت عادي في الإسكندرية', 'كشف سرّاً عمره أكثر من قرن']],
+  [3.5, 10, ['شقيقتان: ريا وسكينة', 'ومعهما زوجاهما، بين 1919 و1920']],
+  [10, 22, ['في نحو عام واحد', 'اختفت 17 امرأة، وفق الحكم']],
+  [22, 30, ['نوفمبر 1920: عُثر على عظام', 'أثناء أعمال تجديد، وبدأ التحقيق']],
+  [30, 40, ['مايو 1921: حاكمتهم المحكمة', 'ثلاثة أيام، ثم حكمت بالإعدام']],
+  [40, 48, ['ونُفّذ الحكم في 21 ديسمبر 1921', 'في سجن الحضرة بالإسكندرية']],
+  [48, 54, ['كانتا أول امرأتين تُعدمان', 'في مصر الحديثة']],
+  [54, 60, ['باحثون: الصحافة ضخّمت دورهما', 'وقلّلت من دور الرجال. وأنت؟']]
+];
+function caption() {
+  for (const [a, b, lines] of CAPS) {
+    if (T < a || T >= b) continue;
+    const al = clamp((T - a) / 0.2) * clamp((b - T) / 0.12), size = 60, lh = 90, cy = 1385;
+    ctx.save(); ctx.globalAlpha = al; ctx.font = `900 ${size}px Cairo`; ctx.direction = 'rtl';
+    const w = Math.min(1000, Math.max(...lines.map((l) => ctx.measureText(l).width)) + 80), h = lines.length * lh + 36;
+    ctx.fillStyle = 'rgba(0,0,0,0.62)'; ctx.beginPath(); ctx.roundRect(540 - w / 2, cy - h / 2, w, h, 32); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    lines.forEach((l, i) => { const m = ctx.measureText(l).width, fit = m > 920 ? 920 / m : 1; ctx.save(); ctx.translate(540, cy - h / 2 + 18 + lh * (i + 0.5)); ctx.scale(fit, fit); ctx.fillText(l, 0, 0); ctx.restore(); });
+    ctx.restore();
+  }
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H); bg();
+  txt('الملف الأسود', 540, 175, 40, AMB, { glow: 'rgba(240,180,76,0.4)' });
+  ctx.fillStyle = 'rgba(255,255,255,0.15)'; ctx.fillRect(100, 118, 880, 8); ctx.fillStyle = AMB; ctx.fillRect(100, 118, 880 * (T / DUR), 8);
+
+  /* S1 0-3.5 : the house */
+  if (T < 3.8) {
+    const al = win(0, 3.8, 0.4); ctx.save(); ctx.globalAlpha = al;
+    title(0, 3.8, 'بيت عادي', '#fff', 'وتحته سرّ', AMB);
+    house(540, 930, 1.0, seg(1.2, 3), 0);
+    ctx.restore();
+    const wa = seg(0.2, 0.7) * (1 - seg(3.1, 3.6));
+    if (wa > 0) { ctx.save(); ctx.globalAlpha = wa; ctx.fillStyle = 'rgba(224,75,60,0.15)'; ctx.strokeStyle = RED; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(190, 560, 700, 70, 35); ctx.fill(); ctx.stroke(); txt('قصة حقيقية موثقة · لا تناسب الصغار', 540, 596, 36, '#ffb3a8', { w: 700 }); ctx.restore(); }
+  }
+  /* S2 3.5-10 : map + people */
+  if (T >= 3.5 && T < 10.3) {
+    const al = win(3.5, 10.3, 0.4); ctx.save(); ctx.globalAlpha = al;
+    title(3.5, 10.3, 'الإسكندرية', '#fff', '1919 — 1920', AMB);
+    // sea and coast
+    ctx.fillStyle = 'rgba(40,90,130,0.25)'; ctx.beginPath(); ctx.moveTo(0, 620);
+    for (let x = 0; x <= W; x += 20) ctx.lineTo(x, 760 + Math.sin(x * 0.01 + 1) * 40 + (x / W) * 60); ctx.lineTo(W, 560); ctx.lineTo(0, 560); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(200,220,240,0.45)'; ctx.lineWidth = 4; ctx.beginPath();
+    for (let x = 0; x <= W; x += 20) { const y = 760 + Math.sin(x * 0.01 + 1) * 40 + (x / W) * 60; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+    const dx = 520, dy = 790; for (let i = 0; i < 3; i++) { const r = ((T * 60 + i * 50) % 150); ctx.strokeStyle = `rgba(240,180,76,${0.6 * (1 - r / 150)})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(dx, dy, 10 + r, 0, 7); ctx.stroke(); }
+    ctx.fillStyle = AMB; ctx.shadowColor = AMB; ctx.shadowBlur = 25; ctx.beginPath(); ctx.arc(dx, dy, 14, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+    // people
+    const pa = seg(5, 6);
+    person(400, 1080, 1.0, '#5a2a2e', pa); person(680, 1080, 1.0, '#5a2a2e', pa);
+    person(250, 1110, 0.7, '#3d3836', seg(6.3, 7.3)); person(830, 1110, 0.7, '#3d3836', seg(6.3, 7.3));
+    txt('ريا', 400, 1200, 50, PAPER, { t0: 5.3 }); txt('سكينة', 680, 1200, 50, PAPER, { t0: 5.5 }); txt('زوجاهما', 540, 1275, 40, '#a89c8c', { t0: 6.6, w: 700 });
+    ctx.restore();
+  }
+  /* S3 10-22 : seventeen */
+  if (T >= 10 && T < 22.4) {
+    const al = win(10, 22.4, 0.4); ctx.save(); ctx.globalAlpha = al;
+    title(10, 22.4, 'في نحو عام واحد', '#fff', null, AMB);
+    const cnt = Math.min(17, Math.floor((T - 10.8) / 0.6) + 1);
+    for (let i = 0; i < 17; i++) { const row = Math.floor(i / 6), col = i % 6, x = 540 + (col - 2.5) * 130 + (row === 2 ? 65 : 0) * (col > 4 ? 0 : 1), y = 760 + row * 150;
+      if (row === 2 && col > 4) continue; const idx = i; flame(x, y, 1.15, idx < Math.max(0, cnt) && T > 10.8 ? ease((T - 10.8 - idx * 0.6) / 0.4) : 0, i); }
+    if (T > 10.8) txt(String(Math.max(0, cnt)), 540, 1170, 150, AMB, { dir: 'ltr', glow: 'rgba(240,180,76,0.5)' });
+    txt('امرأة · وفق الحكم', 540, 1260, 48, '#cdbf9f', { t0: 11 , w: 700});
+    ctx.restore();
+  }
+  /* S4 22-30 : investigation */
+  if (T >= 22 && T < 30.4) {
+    const al = win(22, 30.4, 0.4); ctx.save(); ctx.globalAlpha = al;
+    title(22, 30.4, 'نوفمبر 1920', '#fff', 'بدأ التحقيق', AMB);
+    house(540, 940, 0.95, 0.35, 0);
+    const sx = 540 + Math.sin((T - 22) * 0.9) * 190, sy = 960; // searchlight
+    const g = ctx.createRadialGradient(sx, sy, 10, sx, sy, 190); g.addColorStop(0, 'rgba(255,240,200,0.45)'); g.addColorStop(1, 'rgba(255,240,200,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, 190, 0, 7); ctx.fill();
+    ctx.strokeStyle = PAPER; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(sx, sy, 62, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.moveTo(sx + 44, sy + 44); ctx.lineTo(sx + 100, sy + 100); ctx.stroke();
+    ctx.restore();
+  }
+  /* S5 30-40 : trial */
+  if (T >= 30 && T < 40.4) {
+    const al = win(30, 40.4, 0.4); ctx.save(); ctx.globalAlpha = al;
+    title(30, 40.4, 'مايو 1921', '#fff', 'ثلاثة أيام', AMB);
+    court(540, 930, 1.0, 1);
+    for (let i = 0; i < 3; i++) { const a = seg(33 + i * 0.8, 33.5 + i * 0.8); ctx.fillStyle = `rgba(240,180,76,${a})`; ctx.shadowColor = AMB; ctx.shadowBlur = 20 * a; ctx.beginPath(); ctx.arc(440 + i * 100, 1180, 22, 0, 7); ctx.fill(); ctx.shadowBlur = 0; }
+    txt('16 مايو 1921 · الحكم', 540, 1255, 46, PAPER, { t0: 36.5, w: 700 });
+    ctx.restore();
+  }
+  /* S6 40-48 : prison */
+  if (T >= 40 && T < 48.4) {
+    const al = win(40, 48.4, 0.4); ctx.save(); ctx.globalAlpha = al;
+    title(40, 48.4, '21 ديسمبر 1921', '#fff', 'سجن الحضرة', AMB);
+    prison(540, 960, 1.05, 1); txt('الإسكندرية', 540, 1190, 48, '#a89c8c', { t0: 43, w: 700 });
+    ctx.restore();
+  }
+  /* S7 48-54 : first women */
+  if (T >= 48 && T < 54.4) {
+    const al = win(48, 54.4, 0.4); ctx.save(); ctx.globalAlpha = al;
+    title(48, 54.4, 'أول امرأتين', '#fff', 'في مصر الحديثة', AMB);
+    flame(450, 900, 2.2, 1 - seg(52.4, 53.6) * 0.7, 1); flame(630, 900, 2.2, 1 - seg(52.8, 54) * 0.7, 2);
+    txt('٢', 540, 1120, 0.1, '#fff'); ctx.restore();
+  }
+  /* S8 54-60 : question */
+  if (T >= 54) {
+    const al = seg(54, 54.5); ctx.save(); ctx.globalAlpha = al;
+    txt('الرواية الشعبية', 540, 330, 100, '#fff', { t0: 54.1 }); txt('أم الدراسات؟', 540, 470, 140, AMB, { t0: 54.5, glow: 'rgba(240,180,76,0.4)' });
+    scales(540, 860, Math.sin((T - 54) * 1.6) * 0.09, 1);
+    txt('رأيك بالتعليقات', 540, 1215, 52, '#cdbf9f', { t0: 56, w: 700 });
+    ctx.restore();
+  }
+  caption();
+}
+window.WARP = null;
+const warp = (t) => { const w = window.WARP; if (!w) return t; for (let i = 0; i < w.length - 1; i++) { if (t <= w[i + 1][0]) { const k = (t - w[i][0]) / (w[i + 1][0] - w[i][0]); return w[i][1] + k * (w[i + 1][1] - w[i][1]); } } return w[w.length - 1][1]; };
+window.render = (t) => { T = warp(t); draw(); return cv.toDataURL('image/jpeg', 0.92).split(',')[1]; };
+window.ready = document.fonts.load('900 60px Cairo', 'تدري').then(() => document.fonts.load('900 60px Cairo', '1921')).then(() => document.fonts.ready).then(() => true);
+</script>
