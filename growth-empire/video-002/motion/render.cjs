@@ -12,6 +12,7 @@ const DUR = Number(process.argv[4] || 30);
   page.on('pageerror', (e) => console.error('PAGEERROR', e.message));
   await page.goto('file://' + path.resolve(__dirname, html));
   await page.evaluate(() => window.ready);
+  if (process.env.WARPFILE) { const w = JSON.parse(fs.readFileSync(process.env.WARPFILE, 'utf8')); await page.evaluate((x) => { window.WARP = x; }, w.warp); }
   if (process.env.STILLS) {
     const dir = path.resolve(__dirname, 'stills'); fs.mkdirSync(dir, { recursive: true });
     for (const t of process.env.STILLS.split(',').map(Number)) {
