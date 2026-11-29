@@ -1,0 +1,273 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Cairo;font-weight:700;src:url(cairo-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-weight:900;font-family:Cairo;src:url(cairo-arabic-900-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:700;src:url(cairo-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2190-21FF,U+221E,U+00D7}
+@font-face{font-weight:900;font-family:Cairo;src:url(cairo-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+2190-21FF,U+221E,U+00D7}
+html,body{margin:0;background:#000}
+canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W = 1080, H = 1920, DUR = 30;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const YEL = '#FFD400', CY = '#7fe8ff', RED = '#ff5d5d';
+let T = 0;
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const seg = (a, b) => ease((T - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const pop = (t0) => {
+  const x = (T - t0) / 0.38;
+  if (x <= 0) return 0; if (x >= 1) return 1;
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+};
+const win = (a, b, f = 0.25) => Math.min(seg(a, a + f), 1 - seg(b - f, b));
+
+function txt(s, x, y, size, color, o = {}) {
+  const t0 = o.t0 !== undefined ? o.t0 : -99;
+  const p = o.t0 !== undefined ? pop(t0) : 1;
+  if (p <= 0) return;
+  const al = o.t0 !== undefined ? clamp((T - t0) / 0.2) : 1;
+  ctx.save();
+  ctx.globalAlpha *= al * (o.alpha === undefined ? 1 : o.alpha);
+  ctx.font = `${o.w || 900} ${size}px Cairo`;
+  ctx.direction = o.dir || 'rtl';
+  const maxW = o.maxW || 940;
+  const m = ctx.measureText(s).width;
+  const fit = m > maxW ? maxW / m : 1;
+  ctx.translate(x, y);
+  const sc = (0.7 + 0.3 * p) * fit;
+  ctx.scale(sc, sc);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if (o.glow) { ctx.shadowColor = o.glow; ctx.shadowBlur = 36; }
+  ctx.fillStyle = color;
+  ctx.fillText(s, 0, 0);
+  ctx.restore();
+}
+
+/* ---------- background ---------- */
+function bg() {
+  const g = ctx.createRadialGradient(540, 700, 80, 540, 900, 1400);
+  g.addColorStop(0, '#10173f'); g.addColorStop(0.55, '#070a22'); g.addColorStop(1, '#02030a');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 46; i++) {
+    const sp = 18 + (i * 37 % 40);
+    const x = (i * 211 % 1080) + Math.sin(T * 0.6 + i) * 24;
+    const y = H + 40 - ((T * sp + i * 97) % (H + 80));
+    const r = 2 + (i * 13 % 5);
+    ctx.globalAlpha = 0.10 + (i % 4) * 0.05;
+    ctx.fillStyle = i % 3 ? '#9fe9ff' : '#c9a8ff';
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+/* ---------- jellyfish ---------- */
+function jelly(x, y, s, o = {}) {
+  const a = o.alpha === undefined ? 1 : o.alpha; if (a <= 0.01 || s < 2) return;
+  const sq = o.squish || 0, age = o.age || 0, ph = o.ph || 0;
+  const pulse = Math.sin(T * 3.2 + ph) * (1 - sq);
+  const bw = s * (1 + 0.07 * pulse), bh = s * (0.92 - 0.08 * pulse) * (1 - 0.5 * sq);
+  const hue = (c1, c2) => `rgb(${Math.round(lerp(c1[0], c2[0], age))},${Math.round(lerp(c1[1], c2[1], age))},${Math.round(lerp(c1[2], c2[2], age))})`;
+  const top = hue([140, 235, 255], [150, 160, 175]), bot = hue([175, 120, 255], [105, 110, 125]);
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y);
+  const gl = ctx.createRadialGradient(0, -bh * 0.1, s * 0.1, 0, 0, s * 2);
+  gl.addColorStop(0, `rgba(${Math.round(lerp(120, 150, age))},${Math.round(lerp(220, 160, age))},255,${0.32 * (1 - age * 0.8)})`);
+  gl.addColorStop(1, 'rgba(120,200,255,0)');
+  ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(0, 0, s * 2, 0, 7); ctx.fill();
+  ctx.lineCap = 'round';
+  const n = 11, len = s * (1.65 - 1.1 * sq);
+  for (let i = 0; i < n; i++) {
+    const px = (i / (n - 1) - 0.5) * bw * 1.7;
+    ctx.beginPath(); ctx.moveTo(px, 0);
+    for (let k = 1; k <= 22; k++) {
+      const f = k / 22;
+      ctx.lineTo(px + Math.sin(f * 6.5 - T * 3.6 + i * 1.3) * s * 0.13 * f, f * len);
+    }
+    ctx.strokeStyle = `rgba(${Math.round(lerp(150, 140, age))},${Math.round(lerp(225, 150, age))},255,${0.5 - 0.15 * age})`;
+    ctx.lineWidth = Math.max(1.5, s * 0.035 * (i % 3 === 0 ? 1.5 : 1)); ctx.stroke();
+  }
+  ctx.beginPath(); ctx.moveTo(-bw, 0);
+  ctx.bezierCurveTo(-bw, -bh * 1.45, bw, -bh * 1.45, bw, 0);
+  ctx.quadraticCurveTo(0, bh * 0.28, -bw, 0); ctx.closePath();
+  const bg2 = ctx.createLinearGradient(0, -bh, 0, bh * 0.3);
+  bg2.addColorStop(0, top); bg2.addColorStop(1, bot);
+  ctx.globalAlpha *= 0.82; ctx.fillStyle = bg2; ctx.fill();
+  ctx.globalAlpha = a; ctx.lineWidth = Math.max(2, s * 0.02); ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.stroke();
+  ctx.globalAlpha = a * 0.35; ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(1.5, s * 0.025);
+  for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(0, -bh * 0.1); ctx.quadraticCurveTo(i * bw * 0.35, -bh * 0.75, i * bw * 0.6, -bh * 0.35); ctx.stroke(); }
+  ctx.restore();
+}
+
+function polyp(x, y, s, alpha, bud) {
+  if (alpha <= 0.01) return;
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(x, y);
+  ctx.fillStyle = '#2a2f55'; ctx.beginPath(); ctx.ellipse(0, 24, s * 1.5, s * 0.34, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#ffd96b'; ctx.shadowColor = '#ffb84d'; ctx.shadowBlur = 30;
+  ctx.beginPath(); ctx.roundRect(-s * 0.2, -s * 1.5, s * 0.4, s * 1.55, s * 0.18); ctx.fill();
+  ctx.shadowBlur = 0; ctx.strokeStyle = '#ffd96b'; ctx.lineWidth = Math.max(2, s * 0.06); ctx.lineCap = 'round';
+  for (let i = -3; i <= 3; i++) {
+    ctx.beginPath(); ctx.moveTo(i * s * 0.05, -s * 1.5);
+    ctx.quadraticCurveTo(i * s * 0.22, -s * 1.8, i * s * 0.3 + Math.sin(T * 3 + i) * 5, -s * 2.05); ctx.stroke();
+  }
+  if (bud > 0) { ctx.fillStyle = '#8ef0ff'; ctx.beginPath(); ctx.arc(s * 0.32, -s * 1.0, s * 0.2 * bud, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+
+/* ---------- other shapes ---------- */
+function fish(x, y, sc) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  const g = ctx.createLinearGradient(0, -70, 0, 70); g.addColorStop(0, '#ff7a6b'); g.addColorStop(1, '#a8203a');
+  ctx.fillStyle = g; ctx.shadowColor = 'rgba(255,60,60,0.5)'; ctx.shadowBlur = 40;
+  ctx.beginPath(); ctx.ellipse(0, 0, 160, 78, 0, 0, 7); ctx.fill();
+  const wag = Math.sin(T * 12) * 14;
+  ctx.beginPath(); ctx.moveTo(140, 0); ctx.lineTo(260, -70 + wag); ctx.lineTo(240, 0); ctx.lineTo(260, 70 + wag); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-10, -70); ctx.lineTo(40, -125); ctx.lineTo(80, -64); ctx.closePath(); ctx.fill();
+  ctx.shadowBlur = 0; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-100, -18, 20, 0, 7); ctx.fill();
+  ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(-106, -18, 10, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#5a0f1f'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-158, 14); ctx.quadraticCurveTo(-130, 34, -100, 30); ctx.stroke();
+  ctx.restore();
+}
+
+function replayBtn(x, y, r, press) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(1 - 0.12 * press, 1 - 0.12 * press);
+  ctx.shadowColor = 'rgba(255,212,0,0.6)'; ctx.shadowBlur = 40;
+  ctx.fillStyle = YEL; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+  ctx.strokeStyle = '#111'; ctx.lineWidth = 16; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(0, 0, r * 0.5, Math.PI * 0.2, Math.PI * 1.75); ctx.stroke();
+  ctx.fillStyle = '#111'; ctx.beginPath();
+  ctx.moveTo(r * 0.5 + 6, -r * 0.5 - 6); ctx.lineTo(r * 0.5 + 6, -r * 0.05); ctx.lineTo(r * 0.05, -r * 0.2); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+function lemn(u, a) { const d = 1 + Math.sin(u) ** 2; return [540 + a * Math.cos(u) / d, 930 + a * Math.sin(u) * Math.cos(u) / d * 1.4]; }
+
+function helix() {
+  const top = 560, bot = 1090, n = 70;
+  for (let i = 0; i <= n; i++) {
+    const y = lerp(top, bot, i / n), ph = i * 0.2 + T * 2.4;
+    const x1 = 540 + 170 * Math.sin(ph), x2 = 540 - 170 * Math.sin(ph), z = Math.cos(ph);
+    if (i % 2 === 0) { ctx.globalAlpha = 0.35; ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke(); }
+    ctx.globalAlpha = 0.6 + 0.4 * (z + 1) / 2; ctx.fillStyle = CY; ctx.shadowColor = CY; ctx.shadowBlur = 18;
+    ctx.beginPath(); ctx.arc(x1, y, 11 + 4 * z, 0, 7); ctx.fill();
+    ctx.fillStyle = YEL; ctx.shadowColor = YEL;
+    ctx.beginPath(); ctx.arc(x2, y, 11 - 4 * z, 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+}
+
+/* ---------- captions ---------- */
+const CAPS = [
+  [0, 3, ['تدري إن فيه كائن', 'ما يموت من الكبر؟']],
+  [3, 8, ['اسمه قنديل البحر الخالد', 'إذا كبر أو تعب، يرجع صغير من جديد']],
+  [8, 12, ['كأنه يضغط زر إعادة!']],
+  [12, 17, ['ويسويها مرة ومرتين وعشر', 'نظرياً بدون نهاية']],
+  [17, 22, ['بس لا تتحمس، يموت عادي', 'لو أكلته سمكة أو مرض']],
+  [22, 27, ['والعلماء يدرسونه', 'يمكن يكشف لنا شي عن الشيخوخة']],
+  [27, 30, ['لو تقدر ترجع صغير، بترجع؟', 'قول لي بالتعليقات']]
+];
+function caption() {
+  for (const [a, b, lines] of CAPS) {
+    if (T < a || T >= b) continue;
+    const al = clamp((T - a) / 0.15) * clamp((b - T) / 0.1);
+    const size = 62, lh = 92, cy = 1370;
+    ctx.save(); ctx.globalAlpha = al;
+    ctx.font = `900 ${size}px Cairo`; ctx.direction = 'rtl';
+    const w = Math.min(980, Math.max(...lines.map(l => ctx.measureText(l).width)) + 80);
+    const h = lines.length * lh + 36;
+    ctx.fillStyle = 'rgba(0,0,0,0.58)'; ctx.beginPath(); ctx.roundRect(540 - w / 2, cy - h / 2, w, h, 34); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    lines.forEach((l, i) => {
+      let fit = 1; const m = ctx.measureText(l).width; if (m > 900) fit = 900 / m;
+      ctx.save(); ctx.translate(540, cy - h / 2 + 18 + lh * (i + 0.5)); ctx.scale(fit, fit); ctx.fillText(l, 0, 0); ctx.restore();
+    });
+    ctx.restore();
+  }
+}
+
+/* ---------- main ---------- */
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  bg();
+  // brand + progress
+  txt('ولا تعلم', 540, 175, 40, YEL, { glow: 'rgba(255,212,0,0.5)' });
+  ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fillRect(100, 118, 880, 8);
+  ctx.fillStyle = YEL; ctx.fillRect(100, 118, 880 * (T / DUR), 8);
+
+  /* titles */
+  let a;
+  a = win(0, 3); if (a > 0) { ctx.save(); ctx.globalAlpha = a; txt('كائن ما يموت', 540, 330, 118, '#fff', { t0: 0.2 }); txt('من الكبر؟', 540, 470, 150, YEL, { t0: 0.6, glow: 'rgba(255,212,0,0.45)' }); ctx.restore(); }
+  a = win(3, 8); if (a > 0) { ctx.save(); ctx.globalAlpha = a; txt('قنديل البحر الخالد', 540, 330, 112, '#fff', { t0: 3.1 }); txt('Turritopsis dohrnii', 540, 450, 50, CY, { t0: 3.5, dir: 'ltr', w: 700 }); ctx.restore(); }
+  a = win(8, 12); if (a > 0) { ctx.save(); ctx.globalAlpha = a; txt('يضغط زر', 540, 330, 120, '#fff', { t0: 8.1 }); txt('إعادة!', 540, 470, 150, YEL, { t0: 8.4, glow: 'rgba(255,212,0,0.45)' }); ctx.restore(); }
+  a = win(12, 17); if (a > 0) { ctx.save(); ctx.globalAlpha = a; txt('مرة ومرتين وعشر', 540, 330, 100, '#fff', { t0: 12.1 }); txt('بدون نهاية', 540, 470, 140, YEL, { t0: 12.6, glow: 'rgba(255,212,0,0.45)' }); ctx.restore(); }
+  a = win(17, 22); if (a > 0) { ctx.save(); ctx.globalAlpha = a; txt('بس لا تتحمس!', 540, 330, 120, '#fff', { t0: 17.1 }); txt('يموت عادي', 540, 470, 150, RED, { t0: 17.5, glow: 'rgba(255,93,93,0.5)' }); ctx.restore(); }
+  a = win(22, 27); if (a > 0) { ctx.save(); ctx.globalAlpha = a; txt('والعلماء', 540, 330, 120, '#fff', { t0: 22.1 }); txt('يدرسونه', 540, 470, 150, CY, { t0: 22.5, glow: 'rgba(127,232,255,0.45)' }); ctx.restore(); }
+  a = win(27, 30.01, 0.2); if (a > 0) { ctx.save(); ctx.globalAlpha = a; txt('لو ترجع صغير؟', 540, 330, 120, '#fff', { t0: 27.1 }); txt('بترجع؟', 540, 470, 160, YEL, { t0: 27.5, glow: 'rgba(255,212,0,0.45)' }); ctx.restore(); }
+
+  /* main jelly (0 - 12 and 17 - 20) */
+  const rise = seg(0, 1.1);
+  if (T < 3) jelly(540, lerp(1250, 900, rise) + Math.sin(T * 2) * 14, 230, { alpha: seg(0, 0.5) });
+  else if (T < 5) { const k = seg(3, 5); jelly(540, 900 + Math.sin(T * 2) * 14, 230, { age: k }); a = seg(3.4, 3.8); if (a > 0) { txt('كبر وتعب', 540, 1140, 56, '#cfd6e6', { t0: 3.5, w: 700 }); } }
+  else if (T < 8) {
+    const k = seg(5, 7.6);
+    const s = lerp(230, 80, k), y = lerp(900, 1075, k);
+    jelly(540, y, s, { age: 1, squish: k, alpha: 1 - seg(7.0, 7.9) });
+    polyp(540, 1190, 78, seg(7.0, 7.9), 0);
+  } else if (T < 12) {
+    polyp(540, 1190, 78, 1 - seg(11.0, 11.9), seg(9.4, 10.2));
+    const press = T > 9.2 && T < 9.5 ? 1 : 0;
+    const bpop = pop(8.2); if (bpop > 0) { ctx.save(); ctx.globalAlpha = clamp((T - 8.2) / 0.2) * (1 - seg(11.6, 12)); ctx.translate(540, 760); ctx.scale(bpop, bpop); replayBtn(0, 0, 105, press); ctx.restore(); }
+    if (T > 9.2) { const r = (T - 9.2) * 380; ctx.save(); ctx.globalAlpha = clamp(1 - (T - 9.2) / 0.9) * 0.7; ctx.strokeStyle = YEL; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(540, 760, 105 + r, 0, 7); ctx.stroke(); ctx.restore(); }
+    const g = seg(9.9, 11.9);
+    jelly(540, lerp(1120, 960, g), lerp(24, 205, g), { age: 1 - seg(10.4, 11.9), alpha: seg(9.9, 10.3) * (1 - seg(11.7, 12.2)) });
+  }
+  /* infinity loop (12 - 17) */
+  if (T >= 12 && T < 17.4) {
+    const al = win(12, 17.4, 0.4);
+    ctx.save(); ctx.globalAlpha = al; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(127,232,255,0.35)'; ctx.shadowColor = CY; ctx.shadowBlur = 24;
+    const prog = seg(12.2, 15.2);
+    ctx.beginPath(); for (let i = 0; i <= 200 * prog; i++) { const [px, py] = lemn(i / 200 * Math.PI * 2 - Math.PI / 2, 340); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke(); ctx.restore();
+    const [jx, jy] = lemn((T - 12) * 2.1 - Math.PI / 2, 340);
+    jelly(jx, jy - 20, 52, { alpha: al, ph: T });
+    const cnt = Math.floor(1 + (T - 12) * 2.2);
+    ctx.save(); ctx.globalAlpha = al;
+    if (T < 15.6) txt('×' + Math.min(cnt, 10), 540, 1190, 120, YEL, { dir: 'ltr', glow: 'rgba(255,212,0,0.5)' });
+    else txt('∞', 540, 1185, 190, YEL, { dir: 'ltr', t0: 15.6, glow: 'rgba(255,212,0,0.6)' });
+    ctx.restore();
+  }
+  /* predator (17 - 22) */
+  if (T >= 17 && T < 22) {
+    const jAl = seg(17, 17.6) * (1 - seg(19.8, 20.2));
+    jelly(540, 900 + Math.sin(T * 2) * 14, 200, { alpha: jAl });
+    const fx = lerp(1450, 380, seg(18.0, 19.8)) - (T > 19.8 ? (T - 19.8) * 520 : 0);
+    const fy = 905 + Math.sin(T * 5) * 12;
+    if (fx > -400) fish(fx, fy, 1.15);
+    if (T > 19.8) { for (let i = 0; i < 3; i++) { const r = (T - 19.8 - i * 0.12) * 420; if (r > 0) { ctx.save(); ctx.globalAlpha = clamp(1 - r / 360) * 0.7; ctx.strokeStyle = CY; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(540, 900, r, 0, 7); ctx.stroke(); ctx.restore(); } } }
+    const xp = pop(20.3);
+    if (xp > 0) { ctx.save(); ctx.globalAlpha = (1 - seg(21.6, 22)) * clamp((T - 20.3) / 0.15); ctx.translate(540, 900); ctx.scale(xp, xp); ctx.strokeStyle = RED; ctx.lineWidth = 34; ctx.lineCap = 'round'; ctx.shadowColor = RED; ctx.shadowBlur = 40;
+      ctx.beginPath(); ctx.moveTo(-95, -95); ctx.lineTo(95, 95); ctx.moveTo(95, -95); ctx.lineTo(-95, 95); ctx.stroke(); ctx.restore(); }
+    if (T > 20.5) txt('سمكة أو مرض', 540, 1150, 66, '#ffb3b3', { t0: 20.5, w: 700 });
+  }
+  /* science (22 - 27) */
+  if (T >= 22 && T < 27.2) { ctx.save(); ctx.globalAlpha = win(22, 27.2, 0.4); helix(); ctx.restore(); txt("أسرار الشيخوخة", 540, 1175, 62, CY, { t0: 23.2, w: 700, alpha: win(22, 27.2, 0.4) }); }
+  /* CTA (27 - 30) */
+  if (T >= 27) {
+    const al = seg(27.1, 27.6);
+    jelly(540, 840 + Math.sin(T * 2.2) * 12, 150, { alpha: al });
+    const bp = pop(28.0);
+    if (bp > 0) { ctx.save(); ctx.translate(540, 1115); ctx.scale(bp, bp); ctx.fillStyle = YEL; ctx.shadowColor = 'rgba(255,212,0,0.5)'; ctx.shadowBlur = 36;
+      ctx.beginPath(); ctx.roundRect(-250, -80, 500, 160, 46); ctx.fill(); ctx.beginPath(); ctx.moveTo(-60, 78); ctx.lineTo(-100, 130); ctx.lineTo(-10, 78); ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.restore(); txt('بترجع؟', 540, 1115, 100, '#111', { t0: 28.1 }); }
+  }
+
+  caption();
+}
+
+window.render = (t) => { T = t; draw(); return cv.toDataURL('image/jpeg', 0.92).split(',')[1]; };
+window.ready = document.fonts.load('900 60px Cairo', 'تدري').then(() => document.fonts.load('900 60px Cairo', 'A1')).then(() => document.fonts.ready).then(() => true);
+</script>
