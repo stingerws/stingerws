@@ -1,0 +1,11 @@
+{
+  "brand": "الملف الأسود",
+  "accent": "#f0b44c",
+  "srt": "video-002-msa.srt",
+  "voice": "voice-002.m4a",
+  "baseVideo": "scenes-no-captions.mp4",
+  "baseVolume": 0.3,
+  "musicVolume": 0,
+  "durationInSeconds": 61,
+  "hideChrome": true
+}

@@ -17,10 +17,14 @@ export type StoryProps = {
   musicVolume: number;
   /** Base motion-graphic video in public/ (optional). Render it WITHOUT burned-in captions. */
   baseVideo?: string;
+  /** Volume of the base video's own audio (its music), 0-1 */
+  baseVolume?: number;
+  /** Hide the brand name and progress bar (use when the base video already draws them) */
+  hideChrome?: boolean;
   durationInSeconds: number;
 };
 
-export const StoryCaptions: React.FC<StoryProps> = ({ brand, accent, srt, voice, music, musicVolume, baseVideo }) => {
+export const StoryCaptions: React.FC<StoryProps> = ({ brand, accent, srt, voice, music, musicVolume, baseVideo, baseVolume, hideChrome }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const { delayRender, continueRender, cancelRender } = useDelayRender();
@@ -42,10 +46,11 @@ export const StoryCaptions: React.FC<StoryProps> = ({ brand, accent, srt, voice,
 
   return (
     <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 40%, #2a1218 0%, #120709 55%, #040203 100%)" }}>
-      {baseVideo ? <Video src={staticFile(baseVideo)} style={{ width: "100%", height: "100%" }} /> : null}
+      {baseVideo ? <Video src={staticFile(baseVideo)} volume={baseVolume ?? 1} style={{ width: "100%", height: "100%" }} /> : null}
       {music ? <Audio src={staticFile(music)} volume={musicVolume} /> : null}
       {voice ? <Audio src={staticFile(voice)} /> : null}
 
+      {hideChrome ? null : (
       <div
         dir="rtl"
         lang="ar"
@@ -62,6 +67,8 @@ export const StoryCaptions: React.FC<StoryProps> = ({ brand, accent, srt, voice,
       >
         {brand}
       </div>
+      )}
+      {hideChrome ? null : (
       <div style={{ position: "absolute", top: 118, left: 100, width: 880, height: 8, background: "rgba(255,255,255,0.15)" }}>
         <div
           style={{
@@ -71,6 +78,7 @@ export const StoryCaptions: React.FC<StoryProps> = ({ brand, accent, srt, voice,
           }}
         />
       </div>
+      )}
 
       {captions ? <KaraokeCaptions captions={captions} accent={accent} /> : null}
     </AbsoluteFill>

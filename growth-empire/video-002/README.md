@@ -37,3 +37,7 @@
 
 **لتوليد صوت جديد بدون أخطاء:** ألصق **النص فقط** من `voice-part1.txt` و`voice-part2.txt`، ولا تلصق العناوين ولا الأوقات بين الأقواس (الموقع ينطقها).
 النسخة بالعامية السعودية: `video-002-no-voice.mp4` + الصوت المولّد من ملفي النص.
+
+## النسخة بترجمة متحركة (Remotion)
+`video-002-karaoke.mp4` (61 ثانية): نفس صوتك المرفوع (بعد قص الأوقات المنطوقة)، لكن الترجمة تُرسم في Remotion كلمة بكلمة، والكلمة المنطوقة تتلوّن بالذهبي. المشاهد في `growth-empire/remotion/public/scenes-no-captions.mp4` (بدون ترجمة محروقة)، والخصائص في `growth-empire/remotion/props/video-002.json`.
+إعادة التصيير: `cd growth-empire/remotion && node scripts/render.mjs out/video-002-karaoke.mp4 props/video-002.json`

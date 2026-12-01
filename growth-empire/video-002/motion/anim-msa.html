@@ -120,6 +120,7 @@ const CAPS = [
   [54, 60, ['باحثون: الصحافة ضخّمت دورهما', 'وقلّلت من دور الرجال. وأنت؟']]
 ];
 function caption() {
+  if (window.NO_CAPS) return;
   for (const [a, b, lines] of CAPS) {
     if (T < a || T >= b) continue;
     const al = clamp((T - a) / 0.2) * clamp((b - T) / 0.12), size = 60, lh = 90, cy = 1385;
