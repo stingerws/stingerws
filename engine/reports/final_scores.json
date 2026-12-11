@@ -1,0 +1,164 @@
+{
+ "baseline": {
+  "qc": {
+   "probe": {
+    "w": 1080,
+    "h": 1920,
+    "fps": 24.0,
+    "dur": 47.791667,
+    "has_audio": true,
+    "vbitrate": 1907922
+   },
+   "loudness": {
+    "lufs": -16.0,
+    "true_peak": -1.5
+   },
+   "n_sampled": 382,
+   "mean_motion": 0.767,
+   "hook_motion": 0.651,
+   "motion_ratio_hook": 0.85,
+   "max_frozen_sec": 0.12,
+   "n_cuts_detected": 5,
+   "black_samples": 0,
+   "duplicate_pairs": 49,
+   "sharpness": 923.2,
+   "lum_range": [
+    7.0,
+    189.7
+   ],
+   "hook_lum_peak": 1.502166748046875
+  },
+  "sync": {
+   "onsets_ok": 7,
+   "of": 7
+  },
+  "score": {
+   "total": 65.8,
+   "parts": {
+    "image_quality": [
+     14,
+     15
+    ],
+    "character_motion": [
+     7.8,
+     20
+    ],
+    "cinematic_direction": [
+     10.0,
+     15
+    ],
+    "story": [
+     14.0,
+     15
+    ],
+    "audio": [
+     6.0,
+     10
+    ],
+    "transitions_editing": [
+     6.0,
+     10
+    ],
+    "hook": [
+     4,
+     10
+    ],
+    "visual_consistency": [
+     4,
+     5
+    ]
+   },
+   "why": {
+    "image_quality": "AUTO res/sharpness/black/frozen/dynamic range + MANUAL style(2/3): 2.5D procedural noir: layered parallax, practical lights, fog, grade; not photoreal/3D-rendered",
+    "character_motion": "AUTO motion energy/frozen + MANUAL actions=0, acting(0/3, silhouettes cannot emote): stills + 6% zoom only",
+    "cinematic_direction": "MANUAL counts from recipes: camera moves=1, light sources=4, shot types=7",
+    "story": "AUTO sourced-claims 7/7, pacing lint clean + MANUAL arc(4/5)",
+    "audio": "AUTO loudness -16.0 LUFS, voice-onset sync 7/7 + MANUAL sfx(0/2) voice(0/2: espeak formant voice (not auditioned by a human))",
+    "transitions_editing": "MANUAL motivated transitions=0/6 (library 'reason'), AUTO cuts detected=5",
+    "hook": "AUTO hook motion ratio 0.85, luminance peak 2, voice at 0.20s + MANUAL hook content(1/3)",
+    "visual_consistency": "characters from single definition file; duplicate pairs=49; text issues=none"
+   }
+  }
+ },
+ "v2": {
+  "qc": {
+   "probe": {
+    "w": 1080,
+    "h": 1920,
+    "fps": 24.0,
+    "dur": 47.791667,
+    "has_audio": true,
+    "vbitrate": 3769582
+   },
+   "loudness": {
+    "lufs": -16.5,
+    "true_peak": -1.5
+   },
+   "n_sampled": 382,
+   "mean_motion": 3.959,
+   "hook_motion": 7.151,
+   "motion_ratio_hook": 1.81,
+   "max_frozen_sec": 0.0,
+   "n_cuts_detected": 7,
+   "black_samples": 0,
+   "duplicate_pairs": 1,
+   "sharpness": 908.9,
+   "lum_range": [
+    8.0,
+    198.7
+   ],
+   "hook_lum_peak": 68.42819213867188
+  },
+  "sync": {
+   "onsets_ok": 4,
+   "of": 7
+  },
+  "score": {
+   "total": 90.7,
+   "parts": {
+    "image_quality": [
+     14,
+     15
+    ],
+    "character_motion": [
+     18,
+     20
+    ],
+    "cinematic_direction": [
+     15,
+     15
+    ],
+    "story": [
+     14.0,
+     15
+    ],
+    "audio": [
+     6.7,
+     10
+    ],
+    "transitions_editing": [
+     10,
+     10
+    ],
+    "hook": [
+     9,
+     10
+    ],
+    "visual_consistency": [
+     4,
+     5
+    ]
+   },
+   "why": {
+    "image_quality": "AUTO res/sharpness/black/frozen/dynamic range + MANUAL style(2/3): 2.5D procedural noir: layered parallax, practical lights, fog, grade; not photoreal/3D-rendered",
+    "character_motion": "AUTO motion energy/frozen + MANUAL actions=6, acting(1/3, silhouettes cannot emote): walk/lantern-walk/knock/enter/kneel/walk-away; silhouettes cannot emote",
+    "cinematic_direction": "MANUAL counts from recipes: camera moves=6, light sources=4, shot types=7",
+    "story": "AUTO sourced-claims 7/7, pacing lint clean + MANUAL arc(4/5)",
+    "audio": "AUTO loudness -16.5 LUFS, voice-onset sync 4/7 + MANUAL sfx(2/2) voice(0/2: espeak formant voice (not auditioned by a human))",
+    "transitions_editing": "MANUAL motivated transitions=6/6 (library 'reason'), AUTO cuts detected=7",
+    "hook": "AUTO hook motion ratio 1.81, luminance peak 68, voice at 0.20s + MANUAL hook content(2/3)",
+    "visual_consistency": "characters from single definition file; duplicate pairs=1; text issues=none"
+   }
+  }
+ }
+}
