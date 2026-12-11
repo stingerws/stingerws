@@ -1,0 +1,8 @@
+{
+ "woman_wrap": {"role":"امرأة بملاية لف - ظل بلا وجه (إخفاء هوية الأشخاص الحقيقيين)","face":"none","costume":"wrap","headwear":"veil",
+   "palette":{"body":[12,12,18],"rim":[238,176,104]},
+   "proportions":{"torso":150,"neck":46,"head_r":36,"thigh":108,"shin":108,"upper_arm":72,"forearm":68,"limb":22}},
+ "officer_coat": {"role":"ضابط شرطة بالطربوش 1920 - ظل بلا وجه","face":"none","costume":"coat","headwear":"tarboosh",
+   "palette":{"body":[14,16,22],"rim":[238,176,104],"accent":[96,28,30]},
+   "proportions":{"torso":160,"neck":46,"head_r":38,"thigh":116,"shin":116,"upper_arm":76,"forearm":72,"limb":26}}
+}

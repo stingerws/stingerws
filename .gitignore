@@ -1,0 +1,5 @@
+engine/out/*/
+engine/out/*.log
+__pycache__/
+*.pyc
+engine/data/*.log

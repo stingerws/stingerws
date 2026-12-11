@@ -1,0 +1,19 @@
+{
+ "id": "raya_sakina_v1", "part": "crime", "title": "ريا وسكينة - الحي الذي اختفت فيه 17 امرأة",
+ "template": "true_story_short", "safety": {"faces": "none", "graphic": false, "real_people_depicted": "silhouettes only"},
+ "sources": [
+  {"id":"wiki","url":"https://en.wikipedia.org/wiki/Raya_and_Sakina","note":"17 women, Labban, Dec 1919 - Nov 1920; remains found 11 Dec 1920; first women executed by modern Egyptian state"},
+  {"id":"aljazeera","url":"https://www.aljazeera.net/doc/2019/10/24/ريّا-وسكينة-سفّاحتا-مصر-المقاومتان-للاستعمار","note":"documentary article"},
+  {"id":"youm7","url":"https://www.youm7.com/story/2025/12/19/أخطر-جرائم-ريا-وسكينة-وذكريات-الإعدام-فى-سجن-الحضرة/7239742","note":"press"}
+ ],
+ "excluded_claims": ["exact execution date (sources conflict: Jan 1921 vs Dec 1921)", "victim count beyond 17 (popular sources inflate)", "any graphic detail", "names of victims"],
+ "shots": [
+  {"kind":"gold","claim":"17 women disappeared in one district (Labban)","line":"سَبْعَ عَشْرَةَ امْرَأَةً… اخْتَفَيْنَ فِي حَيٍّ وَاحِدٍ.","caption":"١٧ امرأة… في حيّ واحد","sfx":["boom"],"transition":"match_cut"},
+  {"kind":"street","claim":"Alexandria, Labban district, 1919-1920 (over a century ago)","line":"الْإِسْكَنْدَرِيَّةُ، حَيُّ اللَّبَّانِ… قَبْلَ أَكْثَرَ مِنْ مِائَةِ عَامٍ.","caption":"الإسكندرية · حيّ اللبّان · 1920","transition":"dissolve"},
+  {"kind":"door","claim":"victims carried gold; many last seen with Raya or Sakina","line":"نِسَاءٌ يَحْمِلْنَ الذَّهَبَ… وَكَثِيرٌ مِنْهُنَّ شُوهِدْنَ آخِرَ مَرَّةٍ مَعَ رِيَّا أَوْ سَكِينَةَ.","caption":"آخر مرة شُوهدن مع ريّا أو سكينة","transition":"whip_pan"},
+  {"kind":"police","claim":"Dec 1920: human remains found on a roadside; the case began to unravel","line":"فِي دِيسَمْبَرَ، عُثِرَ عَلَى رُفَاتٍ بَشَرِيَّةٍ فِي الطَّرِيقِ… فَبَدَأَتْ خُيُوطُ الْقَضِيَّةِ تَنْكَشِفُ.","caption":"ديسمبر 1920 · العثور على رفات","transition":"whip_pan"},
+  {"kind":"floor","claim":"reports mention secret graves beneath house floors","line":"وَذَكَرَتْ تَقَارِيرُ اكْتِشَافَ مَقَابِرَ سِرِّيَّةٍ تَحْتَ أَرْضِيَّاتِ الْبُيُوتِ.","caption":"مقابر سرّية تحت الأرضيات (بحسب التقارير)","transition":"light_flash"},
+  {"kind":"verdict","claim":"first two women executed by the modern Egyptian state","line":"وَانْتَهَتِ الْقِصَّةُ بِإِعْدَامِ الشَّقِيقَتَيْنِ، أَوَّلِ امْرَأَتَيْنِ يُنَفَّذُ فِيهِمَا الْإِعْدَامُ فِي مِصْرَ الْحَدِيثَةِ.","caption":"أول امرأتين تُعدَمان في مصر الحديثة","transition":"dissolve"},
+  {"kind":"end","claim":"Sakina was questioned several times and escaped suspicion for about a year","line":"لَكِنْ… كَيْفَ نَجَتْ سَكِينَةُ مِنَ الشُّبُهَاتِ طَوَالَ عَامٍ؟","caption":"كيف نجت من الشبهات طوال عام؟","transition":"none"}
+ ]
+}

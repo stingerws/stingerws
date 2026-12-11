@@ -1,0 +1,14 @@
+{
+ "traveler": {
+  "role": "رجل المسافر (شخصية غير مسمّاة في الحديث) - تُرسم كظل بلا وجه",
+  "face": "none (silhouette) - Islamic-content rule: no faces for prophets/companions; unnamed figure kept faceless",
+  "palette": {"robe": [58,42,36], "robe_rim": [214,150,84], "headcloth": [226,214,190], "headcloth_shadow": [160,140,115], "skin_hint": [96,66,48], "sandal": [70,44,28]},
+  "proportions": {"torso": 150, "neck": 52, "head_r": 40, "thigh": 112, "shin": 112, "upper_arm": 78, "forearm": 74, "robe_flare": 62},
+  "forbidden_variation": ["robe color", "headcloth shape", "proportions"]
+ },
+ "dog": {
+  "role": "الكلب العطشان", "face": "stylised animal",
+  "palette": {"coat": [176,132,84], "coat_dark": [120,86,52], "tongue": [214,98,106], "rim": [255,214,150]},
+  "proportions": {"body_len": 190, "body_h": 78, "leg": 74, "head_r": 40}
+ }
+}

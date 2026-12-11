@@ -1,0 +1,18 @@
+{
+ "_doc": "Poses (degrees). thigh/arm: 0=down, +=forward. bend: knee/elbow flexion. lean: torso forward. tilt: head. Clips blend between named poses with easing + anticipation/overshoot handled in m4_motion.",
+ "poses": {
+  "stand":      {"lean":2,"tilt":0,"th_f":3,"bd_f":4,"th_b":-3,"bd_b":4,"ar_f":6,"ab_f":14,"ar_b":-4,"ab_b":10},
+  "slump_tired":{"lean":14,"tilt":16,"th_f":6,"bd_f":6,"th_b":-4,"bd_b":6,"ar_f":-8,"ab_f":10,"ar_b":-12,"ab_b":8},
+  "look_ahead": {"lean":6,"tilt":-8,"th_f":4,"bd_f":4,"th_b":-3,"bd_b":4,"ar_f":-6,"ab_f":10,"ar_b":-10,"ab_b":10},
+  "pull_a":     {"lean":-12,"tilt":0,"th_f":8,"bd_f":10,"th_b":-14,"bd_b":8,"ar_f":78,"ab_f":26,"ar_b":38,"ab_b":70},
+  "pull_b":     {"lean":-6,"tilt":0,"th_f":8,"bd_f":10,"th_b":-14,"bd_b":8,"ar_f":40,"ab_f":70,"ar_b":78,"ab_b":26},
+  "cup_drink":  {"lean":10,"tilt":-14,"th_f":6,"bd_f":6,"th_b":-4,"bd_b":6,"ar_f":38,"ab_f":105,"ar_b":32,"ab_b":105},
+  "relief":     {"lean":-4,"tilt":-18,"th_f":3,"bd_f":4,"th_b":-3,"bd_b":4,"ar_f":4,"ab_f":10,"ar_b":-4,"ab_b":10},
+  "kneel_reach":{"lean":18,"tilt":10,"th_f":88,"bd_f":88,"th_b":8,"bd_b":96,"ar_f":52,"ab_f":40,"ar_b":38,"ab_b":50},
+  "kneel_pour": {"lean":22,"tilt":18,"th_f":88,"bd_f":88,"th_b":8,"bd_b":96,"ar_f":66,"ab_f":28,"ar_b":58,"ab_b":40},
+  "dua":        {"lean":-2,"tilt":-22,"th_f":3,"bd_f":4,"th_b":-3,"bd_b":4,"ar_f":52,"ab_f":84,"ar_b":48,"ab_b":88}
+ },
+ "walk": {"stride_hz": 1.05, "thigh_amp": 27, "knee_bend": 38, "arm_amp": 20, "bob_px": 9, "lean": 5,
+          "tired": {"stride_hz": 0.85, "thigh_amp": 21, "knee_bend": 28, "arm_amp": 9, "bob_px": 6, "lean": 13}},
+ "dog": {"lie": {"lying":1.0}, "pant_hz": 2.6, "tail_hz": 3.2}
+}

@@ -1,0 +1,4 @@
+{
+ "islamic_hadith_short": {"aspect": "9:16", "size": [1080,1920], "fps": 24, "target_sec": [20,30], "faces": "none", "music": "ambient_drone_no_percussion", "voice": "narrator_ar_diacritized", "captions": true, "shots": 6},
+ "true_story_short": {"aspect": "9:16", "size": [1080,1920], "fps": 24, "target_sec": [25,45], "faces": "stylised", "music": "ambient", "voice": "narrator_ar", "captions": true, "shots": 7}
+}

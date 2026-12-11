@@ -1,0 +1,5 @@
+{
+ "hadith_micro_story": ["hook-question", "need/struggle", "discovery of solution", "complication (another in need)", "selfless act", "divine reward/lesson", "one-line takeaway"],
+ "true_story": ["hook-outcome", "context in one sentence", "turning point", "consequence", "lesson"],
+ "rules": ["الهوك خلال أول ثانيتين", "فكرة واحدة لكل لقطة", "ثلاث كلمات/ثانية كحد أقصى للتعليق", "الخاتمة قبل النهاية بثانيتين على الأقل"]
+}
