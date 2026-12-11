@@ -12,6 +12,8 @@ def tts_line(idx, text, outdir, speed=165):
     run(["ffmpeg","-y","-i",str(raw),"-ar",str(SR),"-ac","1","-af",
          "highpass=f=90,lowpass=f=7600,equalizer=f=180:t=q:w=1:g=3,equalizer=f=3200:t=q:w=1.2:g=-2,acompressor=threshold=-20dB:ratio=3,aecho=0.8:0.6:45|90:0.22|0.12,silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse",str(out)])
     return out, backend
+def normalize_voice(a,target_rms=0.11,peak=0.85):
+    r=float(np.sqrt((a**2).mean())+1e-9); g=min(target_rms/r,peak/(float(abs(a).max())+1e-9)); return a*g
 def read(p):
     with wave.open(str(p)) as w: n=w.getnframes(); d=np.frombuffer(w.readframes(n),dtype=np.int16).astype("float32")/32768
     return d
@@ -60,7 +62,7 @@ def drone(total,swell_pts):
         x+=a*np.sin(2*np.pi*f*t+np.sin(2*np.pi*0.07*t)*0.8)
     pulse=0.75+0.25*np.maximum(0,np.sin(2*np.pi*0.83*t))**4   # slow heartbeat swell
     env=np.interp(t,[p[0] for p in swell_pts],[p[1] for p in swell_pts]).astype("float32")
-    return x*pulse*env*0.35
+    return x*pulse*env*0.11
 def mix(total, voice_events, sfx_events, swell_pts, out_wav, seed=3):
     rng=np.random.default_rng(seed); n=int(total*SR+SR)
     voice=np.zeros(n,dtype="float32"); fx=np.zeros(n,dtype="float32")
@@ -71,7 +73,7 @@ def mix(total, voice_events, sfx_events, swell_pts, out_wav, seed=3):
     amb=ambience(total+1,rng); dr=drone(total+1,swell_pts)
     # sidechain ducking from voice envelope
     ve=np.abs(voice); ve=filt(ve,"low",6,1); ve=np.clip(ve/ (ve.max()+1e-9)*2.2,0,1)
-    duck=1-0.62*ve
+    duck=1-0.7*ve
     bed=(amb*0.9+dr)*duck
     out=voice*1.0+fx*0.8+bed
     # fade in/out

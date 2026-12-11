@@ -28,11 +28,11 @@ def analyse(p, timeline=None):
     # duplicate detection: perceptual hash on 8x8 means
     hs=[]; 
     for fr in F[::4]:
-        im=np.asarray(Image.fromarray(fr.astype("uint8")).resize((8,8),Image.BILINEAR).convert("L")).astype("float32"); hs.append((im>im.mean()).flatten())
+        im=np.asarray(Image.fromarray(fr.astype("uint8")).resize((16,16),Image.BILINEAR).convert("L")).astype("float32"); hs.append((im>im.mean()).flatten())
     dups=0
     for i in range(len(hs)):
         for j in range(i+8,len(hs)):   # >=8 samples (4s) apart yet visually identical
-            if (hs[i]!=hs[j]).sum()<=3: dups+=1
+            if (hs[i]!=hs[j]).sum()<=8: dups+=1
     # sharpness
     import numpy.fft
     lap=[]; 
@@ -58,6 +58,6 @@ def audio_sync(mix_wav, timeline):
     if w.getnchannels()==2: d=d.reshape(-1,2).mean(axis=1)
     ok=0
     for s in timeline:
-        a=int(s["voice_start"]*sr); pre=np.sqrt(np.mean(d[max(0,a-int(.25*sr)):a-int(.02*sr)]**2)+1e-12); post=np.sqrt(np.mean(d[a+int(.05*sr):a+int(.45*sr)]**2)+1e-12)
+        a=int(s["voice_start"]*sr); seg=d[max(0,a-int(.25*sr)):max(1,a-int(.02*sr))]; pre=np.sqrt(np.mean(seg**2)+1e-12) if len(seg)>10 else 1e-3; post=np.sqrt(np.mean(d[a+int(.05*sr):a+int(.45*sr)]**2)+1e-12)
         ok+= post>pre*1.25
     return dict(onsets_ok=int(ok),of=len(timeline))

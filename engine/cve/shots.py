@@ -55,7 +55,7 @@ def cfg_street(dur):
         hx,hy=S.__dict__.get("_dummy",(0,0)),0
         return [w]
     sp=S.walk_speed(1.0,108,27)*0.98
-    cam=lambda t:(x0+sp*t+170+60*M.inout(t/dur),-150,1.3-0.16*M.inout(t/dur),3.5)
+    cam=lambda t:(x0+sp*t+170+60*M.inout(t/dur),-150,1.62-0.2*M.inout(t/dur),3.5)
     c=dict(cam=cam,mood=dict(dawn=0.0,fog=0.75),actors=actors,seed=1.3)
     return c
 def cfg_door(dur):
@@ -83,7 +83,7 @@ def cfg_door(dur):
             for a in actors(t):
                 h=tr(*a["J"]["hf"]); tw=0.5+0.5*math.sin(t*9)
                 glows.append((h[0],h[1],70*S.__dict__.get('Z',1)+40,(255,214,120),0.9*tw+0.2,1.0))
-    cam=lambda t:(DOOR-420+60*M.smooth(t/dur),-170,1.3+0.18*M.inout(t/dur),2.5)
+    cam=lambda t:(DOOR-420+60*M.smooth(t/dur),-170,1.5+0.2*M.inout(t/dur),2.5)
     return dict(cam=cam,mood=dict(dawn=0.0,fog=0.7),actors=actors,door_open=None,extra=extra,seed=2.1,_door=door_open)
 def cfg_police(dur):
     X0=4200.0
@@ -100,7 +100,7 @@ def cfg_police(dur):
         a=tr(X0+380,0); b=tr(X0+300,-34)
         d.ellipse([(a[0]-70)*k,(a[1]-40)*k,(a[0]+70)*k,(a[1]+8)*k],fill=(16,14,18))  # dark bundle (implied, nothing graphic)
         glows.append((a[0],a[1]-10,260,(255,190,120),0.45*M.smooth((t-0.8)/1.4),0.45))
-    cam=lambda t:(X0+(-120+240*M.inout(t/dur)),-150,1.2+0.2*M.inout(t/dur),4.5)
+    cam=lambda t:(X0+(-120+240*M.inout(t/dur)),-150,1.45+0.2*M.inout(t/dur),4.5)
     return dict(cam=cam,mood=dict(dawn=0.0,fog=0.95),actors=actors,extra=extra,seed=3.7,lamp_gain=0.55,fog_speed=36)
 def cfg_floor(dur):
     # interior: warm room, floorboards, camera dolly across; one board slightly raised

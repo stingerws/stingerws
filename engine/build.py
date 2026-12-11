@@ -15,7 +15,7 @@ def main(story_name, baseline=False, name=None):
     name=name or (story_name+("_baseline" if baseline else "_v1")); work=ROOT/"out"/name; work.mkdir(parents=True,exist_ok=True)
     story=m2_story.load(story_name); voice_wavs=[]; backends=set(); durs=[]
     for i,sh in enumerate(story["shots"]):
-        p,b=V.tts_line(i,sh["line"],work/"voice"); voice_wavs.append(V.read(p)); backends.add(b); durs.append(len(voice_wavs[-1])/V.SR)
+        p,b=V.tts_line(i,sh["line"],work/"voice"); voice_wavs.append(V.normalize_voice(V.read(p))); backends.add(b); durs.append(len(voice_wavs[-1])/V.SR)
     tl,total=E.build_timeline(story,durs)
     issues=m2_story.lint(story,[s["voice_dur"] for s in tl]); print("lint:",issues or "clean"); print("timeline:",[(s["kind"],round(s["start"],2),round(s["dur"],2)) for s in tl],"total",round(total,2))
     # ---- audio events ----

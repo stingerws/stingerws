@@ -32,7 +32,7 @@ def caption(img, text, u, size=60):
         if d.textlength(shape(trial),font=font(size))>W-180 and cur: lines.append(cur); cur=w
         else: cur=trial
     lines.append(cur)
-    y0=1330+int((1-a)*18)-(len(lines)-1)*40
+    y0=1400+int((1-a)*18)-(len(lines)-1)*40
     for j,ln in enumerate(lines):
         sh=shape(ln); tw=d.textlength(sh,font=font(size)); x=(W-tw)/2; y=y0+j*86
         d.rounded_rectangle([x-30,y-14,x+tw+30,y+size+30],radius=26,fill=(0,0,0,int(120*a)))
@@ -90,7 +90,7 @@ def _work(f): return np.asarray(frame_at(_G["tl"],f/FPS,_G["baseline"],_G["still
 def render_video(tl,total,out_silent,baseline=False,stills=None,workers=4):
     import multiprocessing as mp
     n=int(total*FPS); cmd=["ffmpeg","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-",
-        "-vf","format=yuv420p","-c:v","libx264","-crf","15","-preset","medium","-pix_fmt","yuv420p",str(out_silent)]
+        "-vf","format=yuv420p","-c:v","libx264","-crf","22","-maxrate","9M","-bufsize","18M","-preset","medium","-pix_fmt","yuv420p",str(out_silent)]
     pr=subprocess.Popen(cmd,stdin=subprocess.PIPE,stderr=subprocess.DEVNULL)
     ctx=mp.get_context("fork")
     with ctx.Pool(workers,initializer=_init,initargs=(tl,baseline,stills)) as pool:

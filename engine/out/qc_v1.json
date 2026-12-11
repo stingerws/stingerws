@@ -1,0 +1,35 @@
+{
+ "qc": {
+  "probe": {
+   "w": 1080,
+   "h": 1920,
+   "fps": 24.0,
+   "dur": 47.791667,
+   "has_audio": true,
+   "vbitrate": 3732566
+  },
+  "loudness": {
+   "lufs": -17.3,
+   "true_peak": -0.6
+  },
+  "n_sampled": 382,
+  "mean_motion": 3.689,
+  "hook_motion": 7.092,
+  "motion_ratio_hook": 1.92,
+  "max_frozen_sec": 0.0,
+  "n_cuts_detected": 7,
+  "black_samples": 0,
+  "duplicate_pairs": 47,
+  "sharpness": 883.1,
+  "lum_range": [
+   8.0,
+   201.7
+  ],
+  "hook_lum_peak": 68.33451843261719
+ },
+ "sync": {
+  "onsets_ok": 0,
+  "of": 7
+ },
+ "text": []
+}
