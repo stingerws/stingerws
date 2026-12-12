@@ -1,0 +1,88 @@
+{
+  "neutral": {
+    "brow_raise": 0.0,
+    "brow_tilt": 0.0,
+    "eye_open": 1.0,
+    "mouth_curve": 0.1,
+    "mouth_open": 0.0
+  },
+  "happy": {
+    "brow_raise": 0.3,
+    "brow_tilt": 0.0,
+    "eye_open": 0.9,
+    "mouth_curve": 1.0,
+    "mouth_open": 0.0
+  },
+  "angry": {
+    "brow_raise": -0.2,
+    "brow_tilt": -1.0,
+    "eye_open": 0.75,
+    "mouth_curve": -0.8,
+    "mouth_open": 0.0
+  },
+  "sad": {
+    "brow_raise": 0.1,
+    "brow_tilt": 1.0,
+    "eye_open": 0.8,
+    "mouth_curve": -1.0,
+    "mouth_open": 0.0
+  },
+  "excited": {
+    "brow_raise": 0.9,
+    "brow_tilt": 0.0,
+    "eye_open": 1.25,
+    "mouth_curve": 1.0,
+    "mouth_open": 0.6
+  },
+  "shocked": {
+    "brow_raise": 1.0,
+    "brow_tilt": 0.0,
+    "eye_open": 1.4,
+    "mouth_curve": 0.0,
+    "mouth_open": 0.9
+  },
+  "confused": {
+    "brow_raise": 0.5,
+    "brow_tilt": 0.6,
+    "eye_open": 1.0,
+    "mouth_curve": -0.3,
+    "mouth_open": 0.1
+  },
+  "thinking": {
+    "brow_raise": 0.3,
+    "brow_tilt": 0.3,
+    "eye_open": 0.9,
+    "mouth_curve": -0.1,
+    "mouth_open": 0.0,
+    "look_up": 1
+  },
+  "laughing": {
+    "brow_raise": 0.5,
+    "brow_tilt": 0.0,
+    "eye_open": 0.0,
+    "mouth_curve": 1.0,
+    "mouth_open": 0.8
+  },
+  "crying": {
+    "brow_raise": 0.1,
+    "brow_tilt": 1.0,
+    "eye_open": 0.4,
+    "mouth_curve": -1.0,
+    "mouth_open": 0.5,
+    "tears": 1
+  },
+  "fearful": {
+    "brow_raise": 0.9,
+    "brow_tilt": 0.9,
+    "eye_open": 1.3,
+    "mouth_curve": -0.5,
+    "mouth_open": 0.35
+  },
+  "determined": {
+    "brow_raise": -0.3,
+    "brow_tilt": -0.6,
+    "eye_open": 0.9,
+    "mouth_curve": 0.4,
+    "mouth_open": 0.0
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "series": "Stinger Street",
+  "language": "en",
+  "fps": 12,
+  "width": 960,
+  "height": 540,
+  "supersample": 2,
+  "identity_threshold": 0.95,
+  "backends": {
+    "blender": "auto",
+    "opentoonz": "auto",
+    "piper": "auto"
+  },
+  "piper_model_dir": "assets/voices"
+}

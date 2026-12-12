@@ -1,0 +1,28 @@
+[
+  {
+    "ep": 1,
+    "title": "Build A Kite That Can Fly",
+    "idea": "build a kite that can fly in the rain",
+    "lesson": "Every failure is a step toward the answer.",
+    "locations": [
+      "park",
+      "street",
+      "cafe",
+      "home",
+      "park"
+    ]
+  },
+  {
+    "ep": 2,
+    "title": "Rescue The Lost Puppy Before Sunset",
+    "idea": "rescue the lost puppy before sunset",
+    "lesson": "Good plans make big ideas fly.",
+    "locations": [
+      "park",
+      "street",
+      "cafe",
+      "home",
+      "park"
+    ]
+  }
+]

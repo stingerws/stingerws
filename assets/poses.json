@@ -1,0 +1,16 @@
+{
+  "poses": [
+    "idle",
+    "walk",
+    "run",
+    "sit",
+    "stand",
+    "jump",
+    "wave",
+    "point",
+    "celebrate",
+    "listen",
+    "talk",
+    "think"
+  ]
+}

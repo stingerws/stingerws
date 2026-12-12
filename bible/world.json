@@ -1,0 +1,151 @@
+{
+  "locations": {
+    "park": {
+      "kind": "outdoor",
+      "name": "Olive Park",
+      "description": "Green park with a big oak, a bench and a pond path",
+      "palette": {
+        "ground": "#6FAE55",
+        "far": "#9CC7A0",
+        "mid": "#5E9A4E"
+      },
+      "weather": "light breeze",
+      "motion": [
+        "clouds",
+        "trees_sway",
+        "birds",
+        "leaves",
+        "crowd"
+      ],
+      "camera_profile": "wide establishing, low crane in",
+      "color_profile": "fresh greens, warm sun"
+    },
+    "street": {
+      "kind": "outdoor",
+      "name": "Stinger Street",
+      "description": "Main street of the neighborhood: shops, houses, parked cars",
+      "palette": {
+        "ground": "#8A8D96",
+        "far": "#B7C3D6",
+        "mid": "#D9B38C"
+      },
+      "weather": "clear",
+      "motion": [
+        "clouds",
+        "cars",
+        "birds",
+        "crowd"
+      ],
+      "camera_profile": "tracking along sidewalk",
+      "color_profile": "warm sandstone, cool sky"
+    },
+    "school": {
+      "kind": "outdoor",
+      "name": "Cedar Elementary",
+      "description": "Red-brick school with a flagpole and yard",
+      "palette": {
+        "ground": "#A9A07A",
+        "far": "#AFC8DE",
+        "mid": "#B5573C"
+      },
+      "weather": "clear",
+      "motion": [
+        "clouds",
+        "flag",
+        "birds",
+        "crowd"
+      ],
+      "camera_profile": "medium, symmetrical framing",
+      "color_profile": "brick red, playground yellow"
+    },
+    "home": {
+      "kind": "indoor",
+      "name": "Hamza's Workshop House",
+      "description": "Cozy living room opening onto a cluttered workshop",
+      "palette": {
+        "ground": "#9A6B45",
+        "far": "#E8D9BE",
+        "mid": "#C9A37A"
+      },
+      "weather": "n/a (window shows sky)",
+      "motion": [
+        "window_light",
+        "dust"
+      ],
+      "camera_profile": "intimate, close and medium",
+      "color_profile": "warm wood, amber lamplight"
+    },
+    "cafe": {
+      "kind": "indoor",
+      "name": "Cafe Zaytoun",
+      "description": "Small corner cafe with a counter, tables and hanging lamps",
+      "palette": {
+        "ground": "#7C5A44",
+        "far": "#F0DFC6",
+        "mid": "#B9805A"
+      },
+      "weather": "n/a",
+      "motion": [
+        "window_light",
+        "steam",
+        "crowd"
+      ],
+      "camera_profile": "medium, shallow depth feel",
+      "color_profile": "coffee browns, cream"
+    }
+  },
+  "lighting": {
+    "morning": {
+      "sky": [
+        "#8EC9F2",
+        "#FDE7C2"
+      ],
+      "tint": [
+        255,
+        214,
+        160
+      ],
+      "alpha": 0.1
+    },
+    "noon": {
+      "sky": [
+        "#4FA3E8",
+        "#BFE4FA"
+      ],
+      "tint": [
+        255,
+        255,
+        255
+      ],
+      "alpha": 0.0
+    },
+    "sunset": {
+      "sky": [
+        "#5E6FB8",
+        "#FFB070"
+      ],
+      "tint": [
+        255,
+        140,
+        70
+      ],
+      "alpha": 0.2
+    },
+    "evening": {
+      "sky": [
+        "#1E2A5A",
+        "#6E5A9A"
+      ],
+      "tint": [
+        60,
+        70,
+        150
+      ],
+      "alpha": 0.28
+    }
+  },
+  "cities": [
+    "Stinger Street neighborhood, a small coastal town"
+  ],
+  "continuity": "Locations never change layout between episodes."
+}

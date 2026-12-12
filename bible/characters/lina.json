@@ -1,0 +1,88 @@
+{
+  "identity": {
+    "name": "Lina",
+    "age": 9,
+    "role": "Co-lead - bold, practical problem solver",
+    "personality": "Confident, witty, loyal, a little bossy",
+    "goals": "Prove her plans work",
+    "fears": "Being ignored",
+    "strengths": "Logic, courage, humor",
+    "weaknesses": "Stubborn, hates admitting mistakes",
+    "relationships": {
+      "rami": "best friend",
+      "hamza": "adopted grandpa figure"
+    }
+  },
+  "appearance": {
+    "face_shape": "oval",
+    "skin_tone": "warm tan",
+    "skin_hex": "#E8B48A",
+    "eye_shape": "almond",
+    "eye_color": "hazel",
+    "eye_hex": "#8E6B2E",
+    "eyebrows": "thin, sharp",
+    "nose": "small, upturned",
+    "lips": "full, expressive",
+    "hair_color": "black",
+    "hair_hex": "#17151C",
+    "hair_style": "ponytail",
+    "hair_length": "long (tied)",
+    "height_cm": 132,
+    "weight_kg": 29,
+    "proportions": "big head (27%), slim limbs, upright posture",
+    "distinctive": "Red hair tie, freckles across nose, red jacket",
+    "head_ratio": 0.27,
+    "glasses": false
+  },
+  "outfit": {
+    "top": "jacket",
+    "top_hex": "#D63C3C",
+    "detail_hex": "#9E2424",
+    "pants_hex": "#3E3E52",
+    "shoes_hex": "#7B3F1E"
+  },
+  "voice": {
+    "pitch": 275,
+    "speed": 1.12,
+    "piper_model": ""
+  },
+  "motion": {
+    "walking_style": "confident, long strides, head high",
+    "running_style": "sprinter, tight arms",
+    "body_language": "arms crossed when skeptical, hands on hips when sure",
+    "hand_gestures": "sharp, precise pointing",
+    "facial_motion": "smirks, one-sided brow raise",
+    "eye_movement": "steady, direct gaze",
+    "head_movement": "chin tilts, slow nods",
+    "emotional_patterns": "anger -> stands taller; sadness -> turns away",
+    "walk_speed": 165,
+    "walk_bob": 5,
+    "arm_swing": 26,
+    "stride": 38,
+    "gesture_amp": 0.9,
+    "idle_sway": 1.5,
+    "blink_rate": 0.35
+  },
+  "id": "lina",
+  "master_prompt": "MASTER IDENTITY Lina (9y): oval face, warm tan skin (#E8B48A), almond hazel eyes (#8E6B2E), thin, sharp eyebrows, small, upturned nose, full, expressive lips, black (#17151C) long (tied) hair styled ponytail, 132cm 29kg, big head (27%), slim limbs, upright posture. Distinctive: Red hair tie, freckles across nose, red jacket. Outfit: jacket #D63C3C, pants #3E3E52, shoes #7B3F1E. NEVER change face, eye color, hair, proportions or costume.",
+  "turnaround": {
+    "front": "Lina, facing camera, symmetrical. oval face, black ponytail hair, jacket #D63C3C, Red hair tie, freckles across nose, red jacket.",
+    "back": "Lina, back of head and torso, no face visible. oval face, black ponytail hair, jacket #D63C3C, Red hair tie, freckles across nose, red jacket.",
+    "left": "Lina, pure left profile. oval face, black ponytail hair, jacket #D63C3C, Red hair tie, freckles across nose, red jacket.",
+    "right": "Lina, pure right profile. oval face, black ponytail hair, jacket #D63C3C, Red hair tie, freckles across nose, red jacket.",
+    "front_45": "Lina, three-quarter front view. oval face, black ponytail hair, jacket #D63C3C, Red hair tie, freckles across nose, red jacket.",
+    "back_45": "Lina, three-quarter back view. oval face, black ponytail hair, jacket #D63C3C, Red hair tie, freckles across nose, red jacket.",
+    "top": "Lina, top-down view of head and shoulders. oval face, black ponytail hair, jacket #D63C3C, Red hair tie, freckles across nose, red jacket.",
+    "low": "Lina, low camera angle looking up, chin prominent. oval face, black ponytail hair, jacket #D63C3C, Red hair tie, freckles across nose, red jacket."
+  },
+  "identity_lock": {
+    "skin_hex": "#E8B48A",
+    "eye_hex": "#8E6B2E",
+    "hair_hex": "#17151C",
+    "hair_style": "ponytail",
+    "head_ratio": 0.27,
+    "height_cm": 132,
+    "top_hex": "#D63C3C",
+    "pants_hex": "#3E3E52"
+  }
+}

@@ -1,0 +1,1030 @@
+{
+  "episode": 1,
+  "title": "Build A Kite That Can Fly",
+  "idea": "build a kite that can fly in the rain",
+  "lesson": "Every failure is a step toward the answer.",
+  "scenes": [
+    {
+      "id": 1,
+      "location": "park",
+      "time": "morning",
+      "purpose": "Introduce the goal and the friends' dynamic",
+      "emotional_objective": "curiosity and playful doubt",
+      "mood": "warm",
+      "camera_plan": "Establish with crane, then rotate coverage (no shot type repeats back-to-back)",
+      "lighting_plan": "morning profile",
+      "animation_plan": "Bible poses + per-character motion blueprint, mouth driven by audio envelope",
+      "audio_plan": "warm music bed, park ambience, footsteps on movement, whoosh on transitions",
+      "shots": [
+        {
+          "id": 1,
+          "shot_type": "crane",
+          "duration": 3.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "walk",
+              "expr": "happy",
+              "x0": -140,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "walk",
+              "expr": "happy",
+              "x0": 30,
+              "x1": 820,
+              "facing": 1
+            }
+          ],
+          "dialogue": null,
+          "transition_in": "fade",
+          "focus": "rami",
+          "narrative": "establishing"
+        },
+        {
+          "id": 2,
+          "shot_type": "medium",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "jump",
+              "expr": "excited",
+              "x0": 560,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "listen",
+              "expr": "happy",
+              "x0": 820,
+              "x1": 820,
+              "facing": -1
+            }
+          ],
+          "dialogue": {
+            "char": "rami",
+            "text": "Lina! Today we are going to build a kite that can fly in the rain!"
+          },
+          "transition_in": "match_cut",
+          "focus": "rami",
+          "narrative": "dialogue"
+        },
+        {
+          "id": 3,
+          "shot_type": "over_shoulder",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "listen",
+              "expr": "neutral",
+              "x0": 560,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "listen",
+              "expr": "confused",
+              "x0": 820,
+              "x1": 820,
+              "facing": -1
+            }
+          ],
+          "dialogue": {
+            "char": "lina",
+            "text": "Build a kite that can fly in the rain? That sounds impossible, Rami."
+          },
+          "transition_in": "cut",
+          "focus": "lina",
+          "narrative": "dialogue"
+        },
+        {
+          "id": 4,
+          "shot_type": "closeup",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "point",
+              "expr": "determined",
+              "x0": 560,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "listen",
+              "expr": "neutral",
+              "x0": 820,
+              "x1": 820,
+              "facing": -1
+            }
+          ],
+          "dialogue": {
+            "char": "rami",
+            "text": "Impossible is just a word for not done yet!"
+          },
+          "transition_in": "cut",
+          "focus": "rami",
+          "narrative": "dialogue"
+        },
+        {
+          "id": 5,
+          "shot_type": "medium",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "listen",
+              "expr": "neutral",
+              "x0": 560,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "talk",
+              "expr": "determined",
+              "x0": 820,
+              "x1": 820,
+              "facing": -1
+            }
+          ],
+          "dialogue": {
+            "char": "lina",
+            "text": "Fine. But we do it my way. Step one, a plan."
+          },
+          "transition_in": "match_cut",
+          "focus": "lina",
+          "narrative": "dialogue"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "location": "street",
+      "time": "noon",
+      "purpose": "Gather resources; show the neighborhood and their energy",
+      "emotional_objective": "excitement and momentum",
+      "mood": "warm",
+      "camera_plan": "Establish with tracking, then rotate coverage (no shot type repeats back-to-back)",
+      "lighting_plan": "noon profile",
+      "animation_plan": "Bible poses + per-character motion blueprint, mouth driven by audio envelope",
+      "audio_plan": "warm music bed, street ambience, footsteps on movement, whoosh on transitions",
+      "shots": [
+        {
+          "id": 6,
+          "shot_type": "tracking",
+          "duration": 3.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "walk",
+              "expr": "excited",
+              "x0": 150,
+              "x1": 750,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "walk",
+              "expr": "excited",
+              "x0": 240,
+              "x1": 900,
+              "facing": 1
+            }
+          ],
+          "dialogue": null,
+          "transition_in": "whip",
+          "focus": "rami",
+          "narrative": "establishing"
+        },
+        {
+          "id": 7,
+          "shot_type": "over_shoulder",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "walk",
+              "expr": "happy",
+              "x0": 360,
+              "x1": 820,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "walk",
+              "expr": "happy",
+              "x0": 620,
+              "x1": 1080,
+              "facing": 1
+            }
+          ],
+          "dialogue": {
+            "char": "rami",
+            "text": "First we need parts. Everyone on the street has treasure!"
+          },
+          "transition_in": "match_cut",
+          "focus": "rami",
+          "narrative": "dialogue"
+        },
+        {
+          "id": 8,
+          "shot_type": "closeup",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "walk",
+              "expr": "happy",
+              "x0": 360,
+              "x1": 820,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "walk",
+              "expr": "confused",
+              "x0": 620,
+              "x1": 1080,
+              "facing": 1
+            }
+          ],
+          "dialogue": {
+            "char": "lina",
+            "text": "Treasure? You mean junk."
+          },
+          "transition_in": "cut",
+          "focus": "lina",
+          "narrative": "dialogue"
+        },
+        {
+          "id": 9,
+          "shot_type": "pov",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "run",
+              "expr": "excited",
+              "x0": 360,
+              "x1": 820,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "run",
+              "expr": "excited",
+              "x0": 620,
+              "x1": 1080,
+              "facing": 1
+            }
+          ],
+          "dialogue": {
+            "char": "rami",
+            "text": "Hurry, before the shops close!"
+          },
+          "transition_in": "cut",
+          "focus": "lina",
+          "narrative": "dialogue"
+        },
+        {
+          "id": 10,
+          "shot_type": "orbit",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "run",
+              "expr": "excited",
+              "x0": 360,
+              "x1": 820,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "run",
+              "expr": "angry",
+              "x0": 620,
+              "x1": 1080,
+              "facing": 1
+            }
+          ],
+          "dialogue": {
+            "char": "lina",
+            "text": "Wait up! I have the list!"
+          },
+          "transition_in": "match_cut",
+          "focus": "lina",
+          "narrative": "dialogue"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "location": "cafe",
+      "time": "noon",
+      "purpose": "Complication: the first attempt fails",
+      "emotional_objective": "tension rising to disappointment",
+      "mood": "tense",
+      "camera_plan": "Establish with wide, then rotate coverage (no shot type repeats back-to-back)",
+      "lighting_plan": "noon profile",
+      "animation_plan": "Bible poses + per-character motion blueprint, mouth driven by audio envelope",
+      "audio_plan": "tense music bed, cafe ambience, footsteps on movement, whoosh on transitions",
+      "shots": [
+        {
+          "id": 11,
+          "shot_type": "wide",
+          "duration": 3.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "walk",
+              "expr": "happy",
+              "x0": -140,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "walk",
+              "expr": "happy",
+              "x0": 30,
+              "x1": 820,
+              "facing": 1
+            }
+          ],
+          "dialogue": null,
+          "transition_in": "zoom",
+          "focus": "rami",
+          "narrative": "establishing"
+        },
+        {
+          "id": 12,
+          "shot_type": "pov",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "listen",
+              "expr": "neutral",
+              "x0": 560,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "talk",
+              "expr": "neutral",
+              "x0": 820,
+              "x1": 820,
+              "facing": -1
+            }
+          ],
+          "dialogue": {
+            "char": "lina",
+            "text": "That is the third test. Is it working yet?"
+          },
+          "transition_in": "match_cut",
+          "focus": "rami",
+          "narrative": "dialogue"
+        },
+        {
+          "id": 13,
+          "shot_type": "orbit",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "talk",
+              "expr": "happy",
+              "x0": 560,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "listen",
+              "expr": "happy",
+              "x0": 820,
+              "x1": 820,
+              "facing": -1
+            }
+          ],
+          "dialogue": {
+            "char": "rami",
+            "text": "It is... almost working!"
+          },
+          "transition_in": "cut",
+          "focus": "rami",
+          "narrative": "dialogue"
+        },
+        {
+          "id": 14,
+          "shot_type": "dolly_in",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "listen",
+              "expr": "neutral",
+              "x0": 560,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "point",
+              "expr": "angry",
+              "x0": 820,
+              "x1": 820,
+              "facing": -1
+            }
+          ],
+          "dialogue": {
+            "char": "lina",
+            "text": "Almost is not working."
+          },
+          "transition_in": "cut",
+          "focus": "lina",
+          "narrative": "dialogue"
+        },
+        {
+          "id": 15,
+          "shot_type": "extreme_closeup",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "listen",
+              "expr": "fearful",
+              "x0": 560,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "listen",
+              "expr": "neutral",
+              "x0": 820,
+              "x1": 820,
+              "facing": -1
+            }
+          ],
+          "dialogue": {
+            "char": "rami",
+            "text": "Wait. Do you hear that strange noise?"
+          },
+          "transition_in": "match_cut",
+          "focus": "rami",
+          "narrative": "dialogue"
+        },
+        {
+          "id": 16,
+          "shot_type": "dolly_in",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "listen",
+              "expr": "shocked",
+              "x0": 560,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "jump",
+              "expr": "shocked",
+              "x0": 820,
+              "x1": 820,
+              "facing": -1
+            }
+          ],
+          "dialogue": {
+            "char": "lina",
+            "text": "Rami, duck!"
+          },
+          "transition_in": "cut",
+          "focus": "lina",
+          "narrative": "dialogue"
+        },
+        {
+          "id": 17,
+          "shot_type": "dolly_out",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "stand",
+              "expr": "sad",
+              "x0": 560,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "listen",
+              "expr": "neutral",
+              "x0": 820,
+              "x1": 820,
+              "facing": -1
+            }
+          ],
+          "dialogue": {
+            "char": "rami",
+            "text": "It broke. Everything we built is broken."
+          },
+          "transition_in": "cut",
+          "focus": "rami",
+          "narrative": "dialogue"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "location": "home",
+      "time": "evening",
+      "purpose": "Low point and mentor guidance",
+      "emotional_objective": "sadness turning into resolve",
+      "mood": "sad",
+      "camera_plan": "Establish with dolly_in, then rotate coverage (no shot type repeats back-to-back)",
+      "lighting_plan": "evening profile",
+      "animation_plan": "Bible poses + per-character motion blueprint, mouth driven by audio envelope",
+      "audio_plan": "sad music bed, home ambience, footsteps on movement, whoosh on transitions",
+      "shots": [
+        {
+          "id": 18,
+          "shot_type": "dolly_in",
+          "duration": 3.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "stand",
+              "expr": "sad",
+              "x0": 560,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "stand",
+              "expr": "sad",
+              "x0": 820,
+              "x1": 820,
+              "facing": 1
+            },
+            {
+              "id": "hamza",
+              "pose": "sit",
+              "expr": "neutral",
+              "x0": 1090,
+              "x1": 1090,
+              "facing": -1
+            }
+          ],
+          "dialogue": null,
+          "transition_in": "morph",
+          "focus": "rami",
+          "narrative": "establishing"
+        },
+        {
+          "id": 19,
+          "shot_type": "medium",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "listen",
+              "expr": "neutral",
+              "x0": 560,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "listen",
+              "expr": "neutral",
+              "x0": 820,
+              "x1": 820,
+              "facing": 1
+            },
+            {
+              "id": "hamza",
+              "pose": "talk",
+              "expr": "neutral",
+              "x0": 1090,
+              "x1": 1090,
+              "facing": -1
+            }
+          ],
+          "dialogue": {
+            "char": "hamza",
+            "text": "Why the long faces, you two?"
+          },
+          "transition_in": "match_cut",
+          "focus": "hamza",
+          "narrative": "dialogue"
+        },
+        {
+          "id": 20,
+          "shot_type": "dolly_out",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "stand",
+              "expr": "crying",
+              "x0": 560,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "listen",
+              "expr": "neutral",
+              "x0": 820,
+              "x1": 820,
+              "facing": -1
+            },
+            {
+              "id": "hamza",
+              "pose": "sit",
+              "expr": "neutral",
+              "x0": 1090,
+              "x1": 1090,
+              "facing": -1
+            }
+          ],
+          "dialogue": {
+            "char": "rami",
+            "text": "We tried to build a kite that can fly in the rain, and we failed."
+          },
+          "transition_in": "cut",
+          "focus": "rami",
+          "narrative": "dialogue"
+        },
+        {
+          "id": 21,
+          "shot_type": "orbit",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "listen",
+              "expr": "happy",
+              "x0": 560,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "listen",
+              "expr": "happy",
+              "x0": 820,
+              "x1": 820,
+              "facing": 1
+            },
+            {
+              "id": "hamza",
+              "pose": "talk",
+              "expr": "happy",
+              "x0": 1090,
+              "x1": 1090,
+              "facing": -1
+            }
+          ],
+          "dialogue": {
+            "char": "hamza",
+            "text": "Failing only means you found one way that does not work."
+          },
+          "transition_in": "cut",
+          "focus": "hamza",
+          "narrative": "dialogue"
+        },
+        {
+          "id": 22,
+          "shot_type": "closeup",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "listen",
+              "expr": "neutral",
+              "x0": 560,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "listen",
+              "expr": "neutral",
+              "x0": 820,
+              "x1": 820,
+              "facing": 1
+            },
+            {
+              "id": "hamza",
+              "pose": "think",
+              "expr": "thinking",
+              "x0": 1090,
+              "x1": 1090,
+              "facing": -1
+            }
+          ],
+          "dialogue": {
+            "char": "hamza",
+            "text": "I will not fix it for you. But what did it teach you?"
+          },
+          "transition_in": "match_cut",
+          "focus": "hamza",
+          "narrative": "dialogue"
+        },
+        {
+          "id": 23,
+          "shot_type": "tracking",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "listen",
+              "expr": "neutral",
+              "x0": 560,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "think",
+              "expr": "thinking",
+              "x0": 820,
+              "x1": 820,
+              "facing": -1
+            },
+            {
+              "id": "hamza",
+              "pose": "sit",
+              "expr": "neutral",
+              "x0": 1090,
+              "x1": 1090,
+              "facing": -1
+            }
+          ],
+          "dialogue": {
+            "char": "lina",
+            "text": "We rushed. We never planned the test."
+          },
+          "transition_in": "cut",
+          "focus": "lina",
+          "narrative": "dialogue"
+        },
+        {
+          "id": 24,
+          "shot_type": "medium",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "point",
+              "expr": "determined",
+              "x0": 560,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "listen",
+              "expr": "neutral",
+              "x0": 820,
+              "x1": 820,
+              "facing": -1
+            },
+            {
+              "id": "hamza",
+              "pose": "sit",
+              "expr": "neutral",
+              "x0": 1090,
+              "x1": 1090,
+              "facing": -1
+            }
+          ],
+          "dialogue": {
+            "char": "rami",
+            "text": "Then tomorrow we start again. Properly."
+          },
+          "transition_in": "cut",
+          "focus": "rami",
+          "narrative": "dialogue"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "location": "park",
+      "time": "sunset",
+      "purpose": "Resolution and lesson",
+      "emotional_objective": "joy and pride",
+      "mood": "warm",
+      "camera_plan": "Establish with crane, then rotate coverage (no shot type repeats back-to-back)",
+      "lighting_plan": "sunset profile",
+      "animation_plan": "Bible poses + per-character motion blueprint, mouth driven by audio envelope",
+      "audio_plan": "warm music bed, park ambience, footsteps on movement, whoosh on transitions",
+      "shots": [
+        {
+          "id": 25,
+          "shot_type": "crane",
+          "duration": 3.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "walk",
+              "expr": "happy",
+              "x0": -140,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "walk",
+              "expr": "happy",
+              "x0": 30,
+              "x1": 820,
+              "facing": 1
+            },
+            {
+              "id": "hamza",
+              "pose": "walk",
+              "expr": "happy",
+              "x0": 210,
+              "x1": 1090,
+              "facing": 1
+            }
+          ],
+          "dialogue": null,
+          "transition_in": "flash",
+          "focus": "rami",
+          "narrative": "establishing"
+        },
+        {
+          "id": 26,
+          "shot_type": "pov",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "celebrate",
+              "expr": "excited",
+              "x0": 560,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "listen",
+              "expr": "happy",
+              "x0": 820,
+              "x1": 820,
+              "facing": -1
+            },
+            {
+              "id": "hamza",
+              "pose": "listen",
+              "expr": "happy",
+              "x0": 1090,
+              "x1": 1090,
+              "facing": -1
+            }
+          ],
+          "dialogue": {
+            "char": "rami",
+            "text": "It works! Lina, look at it go!"
+          },
+          "transition_in": "match_cut",
+          "focus": "lina",
+          "narrative": "dialogue"
+        },
+        {
+          "id": 27,
+          "shot_type": "orbit",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "listen",
+              "expr": "happy",
+              "x0": 560,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "talk",
+              "expr": "happy",
+              "x0": 820,
+              "x1": 820,
+              "facing": -1
+            },
+            {
+              "id": "hamza",
+              "pose": "listen",
+              "expr": "happy",
+              "x0": 1090,
+              "x1": 1090,
+              "facing": -1
+            }
+          ],
+          "dialogue": {
+            "char": "lina",
+            "text": "We did it. Together."
+          },
+          "transition_in": "cut",
+          "focus": "lina",
+          "narrative": "dialogue"
+        },
+        {
+          "id": 28,
+          "shot_type": "dolly_in",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "listen",
+              "expr": "happy",
+              "x0": 560,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "listen",
+              "expr": "happy",
+              "x0": 820,
+              "x1": 820,
+              "facing": 1
+            },
+            {
+              "id": "hamza",
+              "pose": "talk",
+              "expr": "laughing",
+              "x0": 1090,
+              "x1": 1090,
+              "facing": -1
+            }
+          ],
+          "dialogue": {
+            "char": "hamza",
+            "text": "Every failure is a step toward the answer."
+          },
+          "transition_in": "cut",
+          "focus": "hamza",
+          "narrative": "dialogue"
+        },
+        {
+          "id": 29,
+          "shot_type": "closeup",
+          "duration": 2.4,
+          "chars": [
+            {
+              "id": "rami",
+              "pose": "jump",
+              "expr": "excited",
+              "x0": 560,
+              "x1": 560,
+              "facing": 1
+            },
+            {
+              "id": "lina",
+              "pose": "listen",
+              "expr": "happy",
+              "x0": 820,
+              "x1": 820,
+              "facing": -1
+            },
+            {
+              "id": "hamza",
+              "pose": "listen",
+              "expr": "happy",
+              "x0": 1090,
+              "x1": 1090,
+              "facing": -1
+            }
+          ],
+          "dialogue": {
+            "char": "rami",
+            "text": "Next time, an even bigger idea!"
+          },
+          "transition_in": "match_cut",
+          "focus": "rami",
+          "narrative": "dialogue"
+        }
+      ]
+    }
+  ],
+  "continuity_reads": []
+}

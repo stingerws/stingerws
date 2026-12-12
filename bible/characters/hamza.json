@@ -1,0 +1,88 @@
+{
+  "identity": {
+    "name": "Grandpa Hamza",
+    "age": 68,
+    "role": "Mentor - retired mechanic and storyteller",
+    "personality": "Calm, wise, gently funny",
+    "goals": "Pass on his workshop wisdom",
+    "fears": "Being forgotten",
+    "strengths": "Patience, craftsmanship",
+    "weaknesses": "Slow to move, stubbornly old-fashioned",
+    "relationships": {
+      "rami": "grandson",
+      "lina": "neighbor kid he treats as family"
+    }
+  },
+  "appearance": {
+    "face_shape": "square",
+    "skin_tone": "medium brown",
+    "skin_hex": "#B97F52",
+    "eye_shape": "narrow, kind",
+    "eye_color": "dark brown",
+    "eye_hex": "#3A2416",
+    "eyebrows": "bushy white",
+    "nose": "broad",
+    "lips": "hidden by moustache",
+    "hair_color": "silver",
+    "hair_hex": "#C9CCD2",
+    "hair_style": "gray_side",
+    "hair_length": "short, receding",
+    "height_cm": 172,
+    "weight_kg": 80,
+    "proportions": "head 20% of height, broad shoulders, slight stoop",
+    "distinctive": "Round glasses, full silver beard, green knitted sweater",
+    "head_ratio": 0.2,
+    "glasses": true
+  },
+  "outfit": {
+    "top": "sweater",
+    "top_hex": "#4C8B58",
+    "detail_hex": "#3A6E44",
+    "pants_hex": "#5A4A3A",
+    "shoes_hex": "#2B2B2B"
+  },
+  "voice": {
+    "pitch": 120,
+    "speed": 0.85,
+    "piper_model": ""
+  },
+  "motion": {
+    "walking_style": "slow, deliberate, slight stoop",
+    "running_style": "never runs - hurried shuffle",
+    "body_language": "hands clasped behind back, leans back to think",
+    "hand_gestures": "slow, open palms",
+    "facial_motion": "subtle, brow lifts",
+    "eye_movement": "slow, warm gaze",
+    "head_movement": "gentle nods",
+    "emotional_patterns": "joy -> deep chuckle, shoulders shake; worry -> strokes beard",
+    "walk_speed": 85,
+    "walk_bob": 3,
+    "arm_swing": 14,
+    "stride": 22,
+    "gesture_amp": 0.6,
+    "idle_sway": 1,
+    "blink_rate": 0.25
+  },
+  "id": "hamza",
+  "master_prompt": "MASTER IDENTITY Grandpa Hamza (68y): square face, medium brown skin (#B97F52), narrow, kind dark brown eyes (#3A2416), bushy white eyebrows, broad nose, hidden by moustache lips, silver (#C9CCD2) short, receding hair styled gray_side, 172cm 80kg, head 20% of height, broad shoulders, slight stoop. Distinctive: Round glasses, full silver beard, green knitted sweater. Outfit: sweater #4C8B58, pants #5A4A3A, shoes #2B2B2B. NEVER change face, eye color, hair, proportions or costume.",
+  "turnaround": {
+    "front": "Grandpa Hamza, facing camera, symmetrical. square face, silver gray_side hair, sweater #4C8B58, Round glasses, full silver beard, green knitted sweater.",
+    "back": "Grandpa Hamza, back of head and torso, no face visible. square face, silver gray_side hair, sweater #4C8B58, Round glasses, full silver beard, green knitted sweater.",
+    "left": "Grandpa Hamza, pure left profile. square face, silver gray_side hair, sweater #4C8B58, Round glasses, full silver beard, green knitted sweater.",
+    "right": "Grandpa Hamza, pure right profile. square face, silver gray_side hair, sweater #4C8B58, Round glasses, full silver beard, green knitted sweater.",
+    "front_45": "Grandpa Hamza, three-quarter front view. square face, silver gray_side hair, sweater #4C8B58, Round glasses, full silver beard, green knitted sweater.",
+    "back_45": "Grandpa Hamza, three-quarter back view. square face, silver gray_side hair, sweater #4C8B58, Round glasses, full silver beard, green knitted sweater.",
+    "top": "Grandpa Hamza, top-down view of head and shoulders. square face, silver gray_side hair, sweater #4C8B58, Round glasses, full silver beard, green knitted sweater.",
+    "low": "Grandpa Hamza, low camera angle looking up, chin prominent. square face, silver gray_side hair, sweater #4C8B58, Round glasses, full silver beard, green knitted sweater."
+  },
+  "identity_lock": {
+    "skin_hex": "#B97F52",
+    "eye_hex": "#3A2416",
+    "hair_hex": "#C9CCD2",
+    "hair_style": "gray_side",
+    "head_ratio": 0.2,
+    "height_cm": 172,
+    "top_hex": "#4C8B58",
+    "pants_hex": "#5A4A3A"
+  }
+}

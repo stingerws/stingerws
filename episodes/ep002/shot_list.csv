@@ -1,0 +1,32 @@
+shot,scene,location,type,duration_s,speaker,transition_in,text
+1,1,park,crane,3.4,,fade,
+2,1,park,medium,2.4,rami,match_cut,Lina! Today we are going to rescue the lost puppy before sunset!
+3,1,park,over_shoulder,2.4,lina,cut,"Rescue the lost puppy before sunset? That sounds impossible, Rami."
+4,1,park,closeup,2.4,rami,cut,Remember when we tried to build a kite that can fly in the rain? This is bigger!
+5,1,park,medium,2.4,lina,match_cut,"That one ended with soggy socks, Rami."
+6,1,park,pov,2.4,rami,cut,Impossible is just a word for not done yet!
+7,1,park,orbit,2.4,lina,cut,"Fine. But we do it my way. Step one, a plan."
+8,2,street,tracking,3.4,,zoom,
+9,2,street,over_shoulder,2.4,rami,match_cut,First we need parts. Everyone on the street has treasure!
+10,2,street,closeup,2.4,lina,cut,Treasure? You mean junk.
+11,2,street,pov,2.4,rami,cut,"Hurry, before the shops close!"
+12,2,street,orbit,2.4,lina,match_cut,Wait up! I have the list!
+13,3,cafe,wide,3.4,,morph,
+14,3,cafe,dolly_in,2.4,lina,match_cut,That is the third test. Is it working yet?
+15,3,cafe,medium,2.4,rami,cut,It is... almost working!
+16,3,cafe,pov,2.4,lina,cut,Almost is not working.
+17,3,cafe,extreme_closeup,2.4,rami,match_cut,Wait. Do you hear that strange noise?
+18,3,cafe,dolly_in,2.4,lina,cut,"Rami, duck!"
+19,3,cafe,dolly_out,2.4,rami,cut,It broke. Everything we built is broken.
+20,4,home,dolly_in,3.4,,flash,
+21,4,home,orbit,2.4,hamza,match_cut,"Why the long faces, you two?"
+22,4,home,dolly_out,2.4,rami,cut,"We tried to rescue the lost puppy before sunset, and we failed."
+23,4,home,closeup,2.4,hamza,cut,Failing only means you found one way that does not work.
+24,4,home,tracking,2.4,hamza,match_cut,I will not fix it for you. But what did it teach you?
+25,4,home,closeup,2.4,lina,cut,We rushed. We never planned the test.
+26,4,home,tracking,2.4,rami,cut,Then tomorrow we start again. Properly.
+27,5,park,crane,3.4,,motion_blur,
+28,5,park,pov,2.4,rami,match_cut,"It works! Lina, look at it go!"
+29,5,park,orbit,2.4,lina,cut,We did it. Together.
+30,5,park,dolly_in,2.4,hamza,cut,Good plans make big ideas fly.
+31,5,park,tracking,2.4,rami,match_cut,"Next time, an even bigger idea!"

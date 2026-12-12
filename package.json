@@ -1,0 +1,1 @@
+{ "name": "stinger-studio", "private": true, "scripts": { "start": "python run.py", "doctor": "python run.py doctor" } }

@@ -1,0 +1,103 @@
+"""Seed data for the permanent Character Bible and World Bible.
+Written to disk by `bible.init_bible()`; after that the JSON files are the source of truth."""
+
+CHARACTERS = {
+ "rami": {
+  "identity": {"name": "Rami", "age": 10, "role": "Lead - curious young inventor",
+   "personality": "Curious, optimistic, impulsive, kind-hearted", "goals": "Invent something that helps the whole street",
+   "fears": "Letting his friends down", "strengths": "Creativity, persistence", "weaknesses": "Skips planning, impatient",
+   "relationships": {"lina": "best friend / rival in ideas", "hamza": "grandfather and mentor"}},
+  "appearance": {"face_shape": "round", "skin_tone": "olive", "skin_hex": "#D9A066", "eye_shape": "large round",
+   "eye_color": "brown", "eye_hex": "#6B3A1E", "eyebrows": "thick, slightly arched", "nose": "small button", "lips": "thin, wide smile",
+   "hair_color": "dark brown", "hair_hex": "#3B2314", "hair_style": "short_spiky", "hair_length": "short",
+   "height_cm": 140, "weight_kg": 34, "proportions": "big head (26% of height), short legs, energetic posture",
+   "distinctive": "Cowlick on the crown, gap between front teeth, yellow hoodie always on", "head_ratio": 0.26, "glasses": False},
+  "outfit": {"top": "hoodie", "top_hex": "#F2C230", "detail_hex": "#D79F12", "pants_hex": "#2F5D9B", "shoes_hex": "#F4F4F4"},
+  "voice": {"pitch": 235, "speed": 1.05, "piper_model": ""},
+  "motion": {"walking_style": "bouncy, quick steps", "running_style": "arms pumping, leaning far forward",
+   "body_language": "open, expressive, leans toward whoever speaks", "hand_gestures": "big, fast, both hands",
+   "facial_motion": "highly animated brows", "eye_movement": "darts around, wide when excited",
+   "head_movement": "fast nods", "emotional_patterns": "excitement -> bounces; fear -> freezes then shrinks",
+   "walk_speed": 150, "walk_bob": 9, "arm_swing": 38, "stride": 30, "gesture_amp": 1.3, "idle_sway": 3, "blink_rate": 0.5}},
+ "lina": {
+  "identity": {"name": "Lina", "age": 9, "role": "Co-lead - bold, practical problem solver",
+   "personality": "Confident, witty, loyal, a little bossy", "goals": "Prove her plans work", "fears": "Being ignored",
+   "strengths": "Logic, courage, humor", "weaknesses": "Stubborn, hates admitting mistakes",
+   "relationships": {"rami": "best friend", "hamza": "adopted grandpa figure"}},
+  "appearance": {"face_shape": "oval", "skin_tone": "warm tan", "skin_hex": "#E8B48A", "eye_shape": "almond",
+   "eye_color": "hazel", "eye_hex": "#8E6B2E", "eyebrows": "thin, sharp", "nose": "small, upturned", "lips": "full, expressive",
+   "hair_color": "black", "hair_hex": "#17151C", "hair_style": "ponytail", "hair_length": "long (tied)",
+   "height_cm": 132, "weight_kg": 29, "proportions": "big head (27%), slim limbs, upright posture",
+   "distinctive": "Red hair tie, freckles across nose, red jacket", "head_ratio": 0.27, "glasses": False},
+  "outfit": {"top": "jacket", "top_hex": "#D63C3C", "detail_hex": "#9E2424", "pants_hex": "#3E3E52", "shoes_hex": "#7B3F1E"},
+  "voice": {"pitch": 275, "speed": 1.12, "piper_model": ""},
+  "motion": {"walking_style": "confident, long strides, head high", "running_style": "sprinter, tight arms",
+   "body_language": "arms crossed when skeptical, hands on hips when sure", "hand_gestures": "sharp, precise pointing",
+   "facial_motion": "smirks, one-sided brow raise", "eye_movement": "steady, direct gaze",
+   "head_movement": "chin tilts, slow nods", "emotional_patterns": "anger -> stands taller; sadness -> turns away",
+   "walk_speed": 165, "walk_bob": 5, "arm_swing": 26, "stride": 38, "gesture_amp": 0.9, "idle_sway": 1.5, "blink_rate": 0.35}},
+ "hamza": {
+  "identity": {"name": "Grandpa Hamza", "age": 68, "role": "Mentor - retired mechanic and storyteller",
+   "personality": "Calm, wise, gently funny", "goals": "Pass on his workshop wisdom", "fears": "Being forgotten",
+   "strengths": "Patience, craftsmanship", "weaknesses": "Slow to move, stubbornly old-fashioned",
+   "relationships": {"rami": "grandson", "lina": "neighbor kid he treats as family"}},
+  "appearance": {"face_shape": "square", "skin_tone": "medium brown", "skin_hex": "#B97F52", "eye_shape": "narrow, kind",
+   "eye_color": "dark brown", "eye_hex": "#3A2416", "eyebrows": "bushy white", "nose": "broad", "lips": "hidden by moustache",
+   "hair_color": "silver", "hair_hex": "#C9CCD2", "hair_style": "gray_side", "hair_length": "short, receding",
+   "height_cm": 172, "weight_kg": 80, "proportions": "head 20% of height, broad shoulders, slight stoop",
+   "distinctive": "Round glasses, full silver beard, green knitted sweater", "head_ratio": 0.2, "glasses": True},
+  "outfit": {"top": "sweater", "top_hex": "#4C8B58", "detail_hex": "#3A6E44", "pants_hex": "#5A4A3A", "shoes_hex": "#2B2B2B"},
+  "voice": {"pitch": 120, "speed": 0.85, "piper_model": ""},
+  "motion": {"walking_style": "slow, deliberate, slight stoop", "running_style": "never runs - hurried shuffle",
+   "body_language": "hands clasped behind back, leans back to think", "hand_gestures": "slow, open palms",
+   "facial_motion": "subtle, brow lifts", "eye_movement": "slow, warm gaze", "head_movement": "gentle nods",
+   "emotional_patterns": "joy -> deep chuckle, shoulders shake; worry -> strokes beard",
+   "walk_speed": 85, "walk_bob": 3, "arm_swing": 14, "stride": 22, "gesture_amp": 0.6, "idle_sway": 1, "blink_rate": 0.25}},
+}
+
+EXPRESSIONS = {  # brow_raise, brow_tilt(+sad/-angry), eye_open, mouth_curve, mouth_open, extras
+ "neutral":   {"brow_raise": 0.0, "brow_tilt": 0.0, "eye_open": 1.0, "mouth_curve": 0.1, "mouth_open": 0.0},
+ "happy":     {"brow_raise": 0.3, "brow_tilt": 0.0, "eye_open": 0.9, "mouth_curve": 1.0, "mouth_open": 0.0},
+ "angry":     {"brow_raise": -0.2, "brow_tilt": -1.0, "eye_open": 0.75, "mouth_curve": -0.8, "mouth_open": 0.0},
+ "sad":       {"brow_raise": 0.1, "brow_tilt": 1.0, "eye_open": 0.8, "mouth_curve": -1.0, "mouth_open": 0.0},
+ "excited":   {"brow_raise": 0.9, "brow_tilt": 0.0, "eye_open": 1.25, "mouth_curve": 1.0, "mouth_open": 0.6},
+ "shocked":   {"brow_raise": 1.0, "brow_tilt": 0.0, "eye_open": 1.4, "mouth_curve": 0.0, "mouth_open": 0.9},
+ "confused":  {"brow_raise": 0.5, "brow_tilt": 0.6, "eye_open": 1.0, "mouth_curve": -0.3, "mouth_open": 0.1},
+ "thinking":  {"brow_raise": 0.3, "brow_tilt": 0.3, "eye_open": 0.9, "mouth_curve": -0.1, "mouth_open": 0.0, "look_up": 1},
+ "laughing":  {"brow_raise": 0.5, "brow_tilt": 0.0, "eye_open": 0.0, "mouth_curve": 1.0, "mouth_open": 0.8},
+ "crying":    {"brow_raise": 0.1, "brow_tilt": 1.0, "eye_open": 0.4, "mouth_curve": -1.0, "mouth_open": 0.5, "tears": 1},
+ "fearful":   {"brow_raise": 0.9, "brow_tilt": 0.9, "eye_open": 1.3, "mouth_curve": -0.5, "mouth_open": 0.35},
+ "determined":{"brow_raise": -0.3, "brow_tilt": -0.6, "eye_open": 0.9, "mouth_curve": 0.4, "mouth_open": 0.0},
+}
+
+POSES = ["idle", "walk", "run", "sit", "stand", "jump", "wave", "point", "celebrate", "listen", "talk", "think"]
+
+LOCATIONS = {
+ "park":   {"kind": "outdoor", "name": "Olive Park", "description": "Green park with a big oak, a bench and a pond path",
+            "palette": {"ground": "#6FAE55", "far": "#9CC7A0", "mid": "#5E9A4E"},
+            "weather": "light breeze", "motion": ["clouds", "trees_sway", "birds", "leaves", "crowd"],
+            "camera_profile": "wide establishing, low crane in", "color_profile": "fresh greens, warm sun"},
+ "street": {"kind": "outdoor", "name": "Stinger Street", "description": "Main street of the neighborhood: shops, houses, parked cars",
+            "palette": {"ground": "#8A8D96", "far": "#B7C3D6", "mid": "#D9B38C"},
+            "weather": "clear", "motion": ["clouds", "cars", "birds", "crowd"],
+            "camera_profile": "tracking along sidewalk", "color_profile": "warm sandstone, cool sky"},
+ "school": {"kind": "outdoor", "name": "Cedar Elementary", "description": "Red-brick school with a flagpole and yard",
+            "palette": {"ground": "#A9A07A", "far": "#AFC8DE", "mid": "#B5573C"},
+            "weather": "clear", "motion": ["clouds", "flag", "birds", "crowd"],
+            "camera_profile": "medium, symmetrical framing", "color_profile": "brick red, playground yellow"},
+ "home":   {"kind": "indoor", "name": "Hamza's Workshop House", "description": "Cozy living room opening onto a cluttered workshop",
+            "palette": {"ground": "#9A6B45", "far": "#E8D9BE", "mid": "#C9A37A"},
+            "weather": "n/a (window shows sky)", "motion": ["window_light", "dust"],
+            "camera_profile": "intimate, close and medium", "color_profile": "warm wood, amber lamplight"},
+ "cafe":   {"kind": "indoor", "name": "Cafe Zaytoun", "description": "Small corner cafe with a counter, tables and hanging lamps",
+            "palette": {"ground": "#7C5A44", "far": "#F0DFC6", "mid": "#B9805A"},
+            "weather": "n/a", "motion": ["window_light", "steam", "crowd"],
+            "camera_profile": "medium, shallow depth feel", "color_profile": "coffee browns, cream"},
+}
+
+LIGHTING = {  # sky_top, sky_bottom, tint rgb, tint alpha, sun
+ "morning": {"sky": ["#8EC9F2", "#FDE7C2"], "tint": [255, 214, 160], "alpha": 0.10},
+ "noon":    {"sky": ["#4FA3E8", "#BFE4FA"], "tint": [255, 255, 255], "alpha": 0.0},
+ "sunset":  {"sky": ["#5E6FB8", "#FFB070"], "tint": [255, 140, 70], "alpha": 0.20},
+ "evening": {"sky": ["#1E2A5A", "#6E5A9A"], "tint": [60, 70, 150], "alpha": 0.28},
+}
