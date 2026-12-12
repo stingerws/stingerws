@@ -1,0 +1,396 @@
+{
+ "defaults": {
+  "hero": "سلمى",
+  "hero_en": "Salma",
+  "captor": "أبي رشيد",
+  "captor_en": "Abu Rashid",
+  "boy": "هيثم",
+  "boy_en": "Haitham",
+  "place": "الشمال",
+  "place_en": "the north"
+ },
+ "shots": [
+  {
+   "id": 1,
+   "t0": 0.0,
+   "dur": 2.0,
+   "type": "wide",
+   "camera": "low angle from the floor, slow push-in",
+   "subject": "low-angle wide: a 12-year-old girl, dark navy cloth wrap covering her hair and lower face (only eyes and nose visible), loose messy dark-brown strands, large amber-brown eyes, ochre dirt streaks on cheeks, thin braid tied with a small pink bow, ragged dark clothes cowering with a group of children beside a heavy rusted iron cell door",
+   "setting": "stone cell, rusty door with padlock",
+   "light": "blown-out warm window light from the left, deep teal shadows"
+  },
+  {
+   "id": 2,
+   "t0": 2.0,
+   "dur": 2.0,
+   "type": "extreme_closeup",
+   "camera": "slow push-in, hair strands drift",
+   "subject": "extreme close-up of a 12-year-old girl, dark navy cloth wrap covering her hair and lower face (only eyes and nose visible), loose messy dark-brown strands, large amber-brown eyes, ochre dirt streaks on cheeks, thin braid tied with a small pink bow, ragged dark clothes, terrified wide eyes looking sideways",
+   "setting": "deep blue dusk background, out of focus",
+   "light": "warm amber rim light on the cheek, cold blue ambient"
+  },
+  {
+   "id": 3,
+   "t0": 4.0,
+   "dur": 2.0,
+   "type": "over_shoulder",
+   "camera": "slight handheld sway",
+   "subject": "over-the-shoulder: two hooded men in pale shawls peering toward a barred gate, children behind them",
+   "setting": "prison courtyard gate with iron bars",
+   "light": "cyan moonlight through the bars, black shadows"
+  },
+  {
+   "id": 4,
+   "t0": 6.0,
+   "dur": 2.0,
+   "type": "insert",
+   "camera": "tilt down following steps",
+   "subject": "ground-level insert: small bare children's feet stepping on dusty rocks",
+   "setting": "dirt path in shadow",
+   "light": "low teal light, dust"
+  },
+  {
+   "id": 5,
+   "t0": 8.0,
+   "dur": 2.0,
+   "type": "insert",
+   "camera": "locked-off, subtle dust drift",
+   "subject": "close insert: a small hand gripping the rusted edge of a truck bed, a thin braid with a pink bow hanging beside it",
+   "setting": "truck bed edge",
+   "light": "dim teal light with faint warm kicker"
+  },
+  {
+   "id": 6,
+   "t0": 10.0,
+   "dur": 2.0,
+   "type": "wide",
+   "camera": "slow dolly back, silhouettes sway",
+   "subject": "interior of rusty cream-grey prison truck with a barred rear slot window, orange rust streaks, red tail lights, padlocked rear doors, looking out the open rear arch: silhouettes of captives and a guard, wood-slat floor",
+   "setting": "truck interior, bright arch of desert dawn",
+   "light": "blown-out golden backlight, silhouettes, floor slats lit"
+  },
+  {
+   "id": 7,
+   "t0": 12.0,
+   "dur": 2.0,
+   "type": "wide",
+   "camera": "static, tiny barred windows flicker",
+   "subject": "pitch-dark truck interior, only two small barred windows glowing",
+   "setting": "truck interior",
+   "light": "almost black, faint amber glow from the bars"
+  },
+  {
+   "id": 8,
+   "t0": 14.0,
+   "dur": 2.0,
+   "type": "wide",
+   "camera": "slow lateral drift with parallax",
+   "subject": "exterior establishing: rusty cream-grey prison truck with a barred rear slot window, orange rust streaks, red tail lights, padlocked rear doors grinding through an ochre canyon, dust trail",
+   "setting": "rocky canyon, tall rock spires, sepia haze",
+   "light": "low warm sun, long shadows, dusty air"
+  },
+  {
+   "id": 9,
+   "t0": 16.0,
+   "dur": 2.0,
+   "type": "wide",
+   "camera": "slow push-in from behind",
+   "subject": "rusty cream-grey prison truck with a barred rear slot window, orange rust streaks, red tail lights, padlocked rear doors seen from behind on a desolate mountain road, red tail lights",
+   "setting": "rocky pass, boulders in the foreground",
+   "light": "warm side-light, teal distance"
+  },
+  {
+   "id": 10,
+   "t0": 18.0,
+   "dur": 2.0,
+   "type": "wide",
+   "camera": "truck approaches camera, rocks in foreground",
+   "subject": "rusty cream-grey prison truck with a barred rear slot window, orange rust streaks, red tail lights, padlocked rear doors driving toward camera as masked captors in beige-olive field clothes, cloth face wraps, leather straps, rifles slung rise from behind boulders",
+   "setting": "narrow canyon road",
+   "light": "hard warm sun, dust backlit"
+  },
+  {
+   "id": 11,
+   "t0": 20.0,
+   "dur": 2.0,
+   "type": "medium",
+   "camera": "handheld shake, panic",
+   "subject": "inside the dark truck: children and a 12-year-old girl, dark navy cloth wrap covering her hair and lower face (only eyes and nose visible), loose messy dark-brown strands, large amber-brown eyes, ochre dirt streaks on cheeks, thin braid tied with a small pink bow, ragged dark clothes thrown sideways in panic",
+   "setting": "truck interior",
+   "light": "dim teal, a single bar of light across the floor"
+  },
+  {
+   "id": 12,
+   "t0": 22.0,
+   "dur": 2.0,
+   "type": "medium",
+   "camera": "slow push-in",
+   "subject": "children crouched on the truck floor, a 12-year-old girl, dark navy cloth wrap covering her hair and lower face (only eyes and nose visible), loose messy dark-brown strands, large amber-brown eyes, ochre dirt streaks on cheeks, thin braid tied with a small pink bow, ragged dark clothes at the centre hugging her knees, one masked silhouette at the edge",
+   "setting": "truck interior",
+   "light": "dark, cool, thin amber from barred window"
+  },
+  {
+   "id": 13,
+   "t0": 24.0,
+   "dur": 4.0,
+   "type": "extreme_closeup",
+   "camera": "very slow push-in; eyes look down then lift",
+   "subject": "extreme close-up of a 12-year-old girl, dark navy cloth wrap covering her hair and lower face (only eyes and nose visible), loose messy dark-brown strands, large amber-brown eyes, ochre dirt streaks on cheeks, thin braid tied with a small pink bow, ragged dark clothes, hood low over her brow, lashes wet, eyes lowered then rising",
+   "setting": "barred window glowing orange-pink at dusk behind, heavily blurred",
+   "light": "soft dim face light, amber bar-glow bokeh"
+  },
+  {
+   "id": 14,
+   "t0": 28.0,
+   "dur": 2.0,
+   "type": "insert",
+   "camera": "impact shake, debris",
+   "subject": "close insert: a rusted padlock on the truck door smashed by a gun butt, flakes of rust flying",
+   "setting": "rust-peeled door",
+   "light": "harsh warm light, blue shadow"
+  },
+  {
+   "id": 15,
+   "t0": 30.0,
+   "dur": 2.0,
+   "type": "wide",
+   "camera": "push-in on silhouettes",
+   "subject": "backlit silhouettes of two men and children walking out into blinding desert light",
+   "setting": "from inside the truck, dark foreground sacks",
+   "light": "overexposed warm backlight"
+  },
+  {
+   "id": 16,
+   "t0": 32.0,
+   "dur": 2.0,
+   "type": "wide",
+   "camera": "static with small handheld drift",
+   "subject": "rear of the truck with doors open: two masked captors in beige-olive field clothes, cloth face wraps, leather straps, rifles slung flanking seated children on the tailgate, canyon behind",
+   "setting": "sunlit canyon, dust haze",
+   "light": "warm afternoon sun, hard shadows"
+  },
+  {
+   "id": 17,
+   "t0": 34.0,
+   "dur": 2.0,
+   "type": "pov",
+   "camera": "slow sway",
+   "subject": "POV from inside the truck: dark rounded silhouettes of huddled sacks and bodies in the foreground, canyon seen through the opening",
+   "setting": "canyon, teal-grey mountains",
+   "light": "cool dim interior, bright opening"
+  },
+  {
+   "id": 18,
+   "t0": 36.0,
+   "dur": 2.0,
+   "type": "medium",
+   "camera": "tracking left, quick",
+   "subject": "a thin 11-year-old boy, curly dark hair, bare chest under a torn light shirt, plaid wrap skirt, barefoot scrambling toward the truck opening to flee, others recoiling",
+   "setting": "truck interior opening",
+   "light": "cold blue, rim of warm light"
+  },
+  {
+   "id": 19,
+   "t0": 38.0,
+   "dur": 2.0,
+   "type": "medium",
+   "camera": "slow-motion drop, dust cloud",
+   "subject": "a thin 11-year-old boy, curly dark hair, bare chest under a torn light shirt, plaid wrap skirt, barefoot falling from the truck into the dust, pink-bowed girl's hand reaching",
+   "setting": "dusty ground",
+   "light": "hard backlight through dust"
+  },
+  {
+   "id": 20,
+   "t0": 40.0,
+   "dur": 2.0,
+   "type": "insert",
+   "camera": "locked-off, slight tremble",
+   "subject": "close insert: hands clutching a child close, a small pink hair bow in frame",
+   "setting": "dark fabric folds",
+   "light": "dim, amber speck of light"
+  },
+  {
+   "id": 21,
+   "t0": 42.0,
+   "dur": 2.0,
+   "type": "wide",
+   "camera": "slow pull-back, tiny subject",
+   "subject": "vast desolate valley, the small truck far away on a winding track, huge dark boulders in the foreground",
+   "setting": "rocky valley, hazy mountains",
+   "light": "pale cold light, teal haze"
+  },
+  {
+   "id": 22,
+   "t0": 44.0,
+   "dur": 2.0,
+   "type": "wide",
+   "camera": "slow dolly in",
+   "subject": "cave mouth from inside: a line of silhouetted children walking in, a 12-year-old girl, dark navy cloth wrap covering her hair and lower face (only eyes and nose visible), loose messy dark-brown strands, large amber-brown eyes, ochre dirt streaks on cheeks, thin braid tied with a small pink bow, ragged dark clothes among them",
+   "setting": "dark cave, bright arch of sky behind them",
+   "light": "strong backlight, dark rim, sepia dust"
+  },
+  {
+   "id": 23,
+   "t0": 46.0,
+   "dur": 2.0,
+   "type": "wide",
+   "camera": "static, sliver of light flickers",
+   "subject": "empty dark cave interior, a thin sliver of light at the far wall",
+   "setting": "basalt cave, dust floor",
+   "light": "almost black, a single narrow cool beam"
+  },
+  {
+   "id": 24,
+   "t0": 48.0,
+   "dur": 2.0,
+   "type": "medium",
+   "camera": "slow push-in",
+   "subject": "a 12-year-old girl, dark navy cloth wrap covering her hair and lower face (only eyes and nose visible), loose messy dark-brown strands, large amber-brown eyes, ochre dirt streaks on cheeks, thin braid tied with a small pink bow, ragged dark clothes sitting alone against the cave wall, knees up, wrap over her face, small and quiet",
+   "setting": "cave",
+   "light": "dim teal, faint warm spill from the left"
+  },
+  {
+   "id": 25,
+   "t0": 50.0,
+   "dur": 2.0,
+   "type": "medium",
+   "camera": "slow dolly in, fire flickers",
+   "subject": "huge copper cooking pot over an open fire, cave mouth backlit behind, children crouched in the dark foreground",
+   "setting": "cave kitchen",
+   "light": "fire glow orange, cold daylight at the mouth"
+  },
+  {
+   "id": 26,
+   "t0": 52.0,
+   "dur": 2.0,
+   "type": "medium",
+   "camera": "static, flame flicker",
+   "subject": "a row of hungry children crouched with arms around their knees, a 12-year-old girl, dark navy cloth wrap covering her hair and lower face (only eyes and nose visible), loose messy dark-brown strands, large amber-brown eyes, ochre dirt streaks on cheeks, thin braid tied with a small pink bow, ragged dark clothes at the far left",
+   "setting": "cave interior",
+   "light": "firelight on the faces, deep black behind"
+  },
+  {
+   "id": 27,
+   "t0": 54.0,
+   "dur": 2.0,
+   "type": "closeup",
+   "camera": "slow push-in",
+   "subject": "an older bearded man, grizzled grey beard, tan head-wrap, olive-khaki shirt with a leather shoulder strap, weathered scarred ruddy face, heavy tired eyes stirring the pot with a long spoon, a masked guard blurred behind him",
+   "setting": "cave kitchen",
+   "light": "strong orange firelight from below, black background"
+  },
+  {
+   "id": 28,
+   "t0": 56.0,
+   "dur": 4.0,
+   "type": "medium",
+   "camera": "slow push-in, hands move",
+   "subject": "an older bearded man, grizzled grey beard, tan head-wrap, olive-khaki shirt with a leather shoulder strap, weathered scarred ruddy face, heavy tired eyes ladling while a thin 11-year-old boy, curly dark hair, bare chest under a torn light shirt, plaid wrap skirt, barefoot holds out a flat piece of bread, a few masked figures in the dark behind",
+   "setting": "cave kitchen",
+   "light": "firelight, deep shadows"
+  },
+  {
+   "id": 29,
+   "t0": 60.0,
+   "dur": 2.4,
+   "type": "medium",
+   "camera": "sudden shove, camera jolts",
+   "subject": "an older bearded man, grizzled grey beard, tan head-wrap, olive-khaki shirt with a leather shoulder strap, weathered scarred ruddy face, heavy tired eyes and a masked guard shoving a thin 11-year-old boy, curly dark hair, bare chest under a torn light shirt, plaid wrap skirt, barefoot down toward the dirt to pick up his bread, the boy's face pressed low",
+   "setting": "cave floor",
+   "light": "firelight, long shadows"
+  }
+ ],
+ "narration": [
+  {
+   "t0": 0.0,
+   "t1": 4.0,
+   "ar": "ظنّت {hero} أن الملجأ هو مأواها الأخير...",
+   "en": "{hero} believed the shelter was her last refuge..."
+  },
+  {
+   "t0": 4.0,
+   "t1": 8.0,
+   "ar": "حتى اقتيدت فجراً مع عشرات الصغار،",
+   "en": "Until she was led out at dawn with dozens of children,"
+  },
+  {
+   "t0": 8.0,
+   "t1": 10.0,
+   "ar": "نحو مصيرٍ أشدّ قتامة.",
+   "en": "toward a far darker fate."
+  },
+  {
+   "t0": 14.0,
+   "t1": 18.0,
+   "ar": "وفي طريق الجبل المقفر،",
+   "en": "On the desolate mountain road,"
+  },
+  {
+   "t0": 18.0,
+   "t1": 22.0,
+   "ar": "اعترض رجال ملثّمون الشاحنة فجأة...",
+   "en": "masked men suddenly ambushed the truck..."
+  },
+  {
+   "t0": 28.0,
+   "t1": 30.0,
+   "ar": "وحطّموا قفلها الصدئ",
+   "en": "and smashed its rusted padlock"
+  },
+  {
+   "t0": 30.0,
+   "t1": 34.0,
+   "ar": "وسط ذعرٍ حبس الأنفاس.",
+   "en": "amid breathless terror."
+  },
+  {
+   "t0": 36.0,
+   "t1": 38.0,
+   "ar": "حاول أحد الفتية الفرار،",
+   "en": "One boy tried to flee,"
+  },
+  {
+   "t0": 38.0,
+   "t1": 40.0,
+   "ar": "فسقط في الغبار...",
+   "en": "and fell into the dust..."
+  },
+  {
+   "t0": 42.0,
+   "t1": 44.0,
+   "ar": "ثم سيقوا مذعورين",
+   "en": "Then they were driven in terror"
+  },
+  {
+   "t0": 44.0,
+   "t1": 48.0,
+   "ar": "إلى كهفٍ مظلم في جبال {place}.",
+   "en": "into a dark cave in the mountains of {place}."
+  },
+  {
+   "t0": 50.0,
+   "t1": 52.0,
+   "ar": "أياماً ذاقوا الجوع",
+   "en": "For days they endured hunger"
+  },
+  {
+   "t0": 52.0,
+   "t1": 56.0,
+   "ar": "تحت قسوة {captor}...",
+   "en": "under {captor}'s cruelty..."
+  },
+  {
+   "t0": 56.0,
+   "t1": 60.0,
+   "ar": "وحين اعترض {boy}،",
+   "en": "And when {boy} protested,"
+  },
+  {
+   "t0": 60.0,
+   "t1": 62.4,
+   "ar": "طُرح أرضاً ليلتقط خبزه من التراب.",
+   "en": "he was shoved down to pick up his bread from the dirt."
+  }
+ ]
+}

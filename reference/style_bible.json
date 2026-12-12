@@ -1,0 +1,27 @@
+{
+  "source": "user-supplied reference video (62.4 s, 1024x576, 29.97 fps, h264/aac). Channel watermark/logo in the reference is NOT reproduced.",
+  "measured": {
+    "luma": {"mean": 0.206, "p5": 0.035, "p25": 0.076, "median": 0.133, "p75": 0.258, "p95": 0.662},
+    "saturation_mean": 0.089,
+    "shadow_rgb": [7, 14, 15],
+    "highlight_rgb": [166, 153, 124],
+    "dominant_palette": {"near_black_teal": "#101810", "deep_teal_green": "#103030", "dusty_teal": "#305050", "rust_ochre": "#705030", "warm_rim_amber": "#D9A56A", "sepia_dust_highlight": "#A6997C", "sky_blue_closeups": "#2E4A78"},
+    "cuts_detected_s": [4.84, 5.07, 5.24, 5.41, 6.14, 7.0, 7.74, 7.91, 8.84, 10.78, 13.05, 14.85, 20.49, 23.82, 27.79, 28.43, 29.70, 32.97, 34.80, 41.64, 43.78, 46.88, 49.45, 54.02, 61.23],
+    "avg_shot_length_s": 2.2,
+    "long_holds_s": 4.0,
+    "audio": {"mean_volume_db": -25.1, "peak_db": -5.8, "rms_range": [0.01, 0.10], "band_share": {"0-150Hz": 0.12, "150-500Hz": 0.24, "500-2kHz": 0.32, "2-6kHz": 0.25}, "reading": "narration bursts (~1 sentence / 4 s) over continuous low ambience; voice-forward mids"}
+  },
+  "look": {
+    "medium": "hand-painted 2D animation with 3D-like depth: Ghibli/Arcane-style painterly stills brought to life with camera parallax",
+    "faces": "angular flat brush facets of light on cheeks/nose, ochre dirt streaks, no heavy black outlines; large glossy amber-brown eyes with a strong catchlight; loose wind-blown hair strands",
+    "fabric": "thick sculpted folds, matte, grimy; dark navy hijab-style wrap covering lower face on the hero",
+    "environments": "rust-streaked steel truck, ochre canyon with rock spires, stone tower houses with arched windows, black cave interiors, haze and floating dust",
+    "lighting": "extreme low-key. Blown-out warm doorway/window backlight (silhouettes), amber rim light on faces, teal-black ambient, cold cyan moonlight in gate scenes, firelight orange in cave. Light shafts through bars. Black crush is deliberate.",
+    "color_grade": "teal-black shadows / warm sepia highlights, desaturated mids, strong vignette",
+    "depth": "always foreground (dark out-of-focus silhouettes/rocks/sacks), midground subject, hazy background",
+    "subtitles": {"arabic": "white bold sans, top line, rounded translucent-black box, centre y=86% of frame", "english": "smaller light-grey sans, second line, same box style, centre y=94%", "one_line_per_narration_beat": true}
+  },
+  "camera_language": ["low-angle wide from floor level", "extreme close-up on eyes/face (held ~4 s, eyes shift down then up)", "over-the-shoulder through bars", "ground-level insert (bare feet, hands, padlock)", "backlit silhouette wide from inside a dark space looking out", "slow push-in on faces", "slow lateral drift with parallax on vehicles", "handheld micro-shake on panic beats", "tiny subject in vast empty landscape"],
+  "rhythm": {"structure": "hook face -> threat -> transport -> ambush -> escape attempt -> captivity -> injustice beat", "shot_s": [1.8, 2.6], "emotional_holds_s": 4.0, "narration": "one clause per beat, trailing ellipsis for suspense"},
+  "ffmpeg_grade": "eq=brightness=-0.05:contrast=1.18:saturation=0.78:gamma=0.82,colorbalance=rs=-0.05:gs=0.02:bs=0.08:rm=-0.02:bm=0.03:rh=0.09:gh=0.03:bh=-0.08,curves=all='0/0 0.2/0.09 0.5/0.36 0.85/0.8 1/0.96',vignette=PI/3.6"
+}

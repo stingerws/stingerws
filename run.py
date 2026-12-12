@@ -5,6 +5,7 @@
   python run.py render N [--preview]
   python run.py make "idea"        -> episode + render in one go
   python run.py sheet              -> expression/character sheets
+  python run.py refpack [name]     -> reference-style prompt pack (image/motion/narration/subtitles/grade)
   python run.py doctor | init
 """
 import sys
@@ -21,6 +22,8 @@ def main(a):
     elif cmd == "make": pipeline.render_episode(pipeline.make_episode(" ".join(x for x in a[1:] if not x.startswith("--"))), "--preview" in a)
     elif cmd == "sheet":
         from studio import sheets; sheets.build()
+    elif cmd == "refpack":
+        from studio import refpack; print(refpack.build(*a[1:2]))
     elif cmd == "demo":
         bible.init_bible(); pipeline.doctor()
         if not jload(MEMORY / "episode_history.json", []): pipeline.make_episode("build a kite that can fly in the rain")

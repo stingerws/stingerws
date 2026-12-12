@@ -1,0 +1,292 @@
+[
+ {
+  "shot": 1,
+  "start": 0.0,
+  "duration": 2.0,
+  "type": "wide",
+  "image_prompt": "low-angle wide: a 12-year-old girl, dark navy cloth wrap covering her hair and lower face (only eyes and nose visible), loose messy dark-brown strands, large amber-brown eyes, ochre dirt streaks on cheeks, thin braid tied with a small pink bow, ragged dark clothes cowering with a group of children beside a heavy rusted iron cell door. Setting: stone cell, rusty door with padlock. Lighting: blown-out warm window light from the left, deep teal shadows. 24mm wide lens. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "low angle from the floor, slow push-in. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 2,
+  "start": 2.0,
+  "duration": 2.0,
+  "type": "extreme_closeup",
+  "image_prompt": "extreme close-up of a 12-year-old girl, dark navy cloth wrap covering her hair and lower face (only eyes and nose visible), loose messy dark-brown strands, large amber-brown eyes, ochre dirt streaks on cheeks, thin braid tied with a small pink bow, ragged dark clothes, terrified wide eyes looking sideways. Setting: deep blue dusk background, out of focus. Lighting: warm amber rim light on the cheek, cold blue ambient. 100mm macro-portrait lens, razor-thin focus on the eyes. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "slow push-in, hair strands drift. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 3,
+  "start": 4.0,
+  "duration": 2.0,
+  "type": "over_shoulder",
+  "image_prompt": "over-the-shoulder: two hooded men in pale shawls peering toward a barred gate, children behind them. Setting: prison courtyard gate with iron bars. Lighting: cyan moonlight through the bars, black shadows. 50mm over-the-shoulder, foreground shoulder blurred. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "slight handheld sway. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 4,
+  "start": 6.0,
+  "duration": 2.0,
+  "type": "insert",
+  "image_prompt": "ground-level insert: small bare children's feet stepping on dusty rocks. Setting: dirt path in shadow. Lighting: low teal light, dust. macro insert, 100mm. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "tilt down following steps. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 5,
+  "start": 8.0,
+  "duration": 2.0,
+  "type": "insert",
+  "image_prompt": "close insert: a small hand gripping the rusted edge of a truck bed, a thin braid with a pink bow hanging beside it. Setting: truck bed edge. Lighting: dim teal light with faint warm kicker. macro insert, 100mm. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "locked-off, subtle dust drift. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 6,
+  "start": 10.0,
+  "duration": 2.0,
+  "type": "wide",
+  "image_prompt": "interior of rusty cream-grey prison truck with a barred rear slot window, orange rust streaks, red tail lights, padlocked rear doors, looking out the open rear arch: silhouettes of captives and a guard, wood-slat floor. Setting: truck interior, bright arch of desert dawn. Lighting: blown-out golden backlight, silhouettes, floor slats lit. 24mm wide lens. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "slow dolly back, silhouettes sway. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 7,
+  "start": 12.0,
+  "duration": 2.0,
+  "type": "wide",
+  "image_prompt": "pitch-dark truck interior, only two small barred windows glowing. Setting: truck interior. Lighting: almost black, faint amber glow from the bars. 24mm wide lens. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "static, tiny barred windows flicker. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 8,
+  "start": 14.0,
+  "duration": 2.0,
+  "type": "wide",
+  "image_prompt": "exterior establishing: rusty cream-grey prison truck with a barred rear slot window, orange rust streaks, red tail lights, padlocked rear doors grinding through an ochre canyon, dust trail. Setting: rocky canyon, tall rock spires, sepia haze. Lighting: low warm sun, long shadows, dusty air. 24mm wide lens. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "slow lateral drift with parallax. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 9,
+  "start": 16.0,
+  "duration": 2.0,
+  "type": "wide",
+  "image_prompt": "rusty cream-grey prison truck with a barred rear slot window, orange rust streaks, red tail lights, padlocked rear doors seen from behind on a desolate mountain road, red tail lights. Setting: rocky pass, boulders in the foreground. Lighting: warm side-light, teal distance. 24mm wide lens. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "slow push-in from behind. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 10,
+  "start": 18.0,
+  "duration": 2.0,
+  "type": "wide",
+  "image_prompt": "rusty cream-grey prison truck with a barred rear slot window, orange rust streaks, red tail lights, padlocked rear doors driving toward camera as masked captors in beige-olive field clothes, cloth face wraps, leather straps, rifles slung rise from behind boulders. Setting: narrow canyon road. Lighting: hard warm sun, dust backlit. 24mm wide lens. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "truck approaches camera, rocks in foreground. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 11,
+  "start": 20.0,
+  "duration": 2.0,
+  "type": "medium",
+  "image_prompt": "inside the dark truck: children and a 12-year-old girl, dark navy cloth wrap covering her hair and lower face (only eyes and nose visible), loose messy dark-brown strands, large amber-brown eyes, ochre dirt streaks on cheeks, thin braid tied with a small pink bow, ragged dark clothes thrown sideways in panic. Setting: truck interior. Lighting: dim teal, a single bar of light across the floor. 50mm lens. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "handheld shake, panic. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 12,
+  "start": 22.0,
+  "duration": 2.0,
+  "type": "medium",
+  "image_prompt": "children crouched on the truck floor, a 12-year-old girl, dark navy cloth wrap covering her hair and lower face (only eyes and nose visible), loose messy dark-brown strands, large amber-brown eyes, ochre dirt streaks on cheeks, thin braid tied with a small pink bow, ragged dark clothes at the centre hugging her knees, one masked silhouette at the edge. Setting: truck interior. Lighting: dark, cool, thin amber from barred window. 50mm lens. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "slow push-in. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 13,
+  "start": 24.0,
+  "duration": 4.0,
+  "type": "extreme_closeup",
+  "image_prompt": "extreme close-up of a 12-year-old girl, dark navy cloth wrap covering her hair and lower face (only eyes and nose visible), loose messy dark-brown strands, large amber-brown eyes, ochre dirt streaks on cheeks, thin braid tied with a small pink bow, ragged dark clothes, hood low over her brow, lashes wet, eyes lowered then rising. Setting: barred window glowing orange-pink at dusk behind, heavily blurred. Lighting: soft dim face light, amber bar-glow bokeh. 100mm macro-portrait lens, razor-thin focus on the eyes. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "very slow push-in; eyes look down then lift. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 4.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 14,
+  "start": 28.0,
+  "duration": 2.0,
+  "type": "insert",
+  "image_prompt": "close insert: a rusted padlock on the truck door smashed by a gun butt, flakes of rust flying. Setting: rust-peeled door. Lighting: harsh warm light, blue shadow. macro insert, 100mm. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "impact shake, debris. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 15,
+  "start": 30.0,
+  "duration": 2.0,
+  "type": "wide",
+  "image_prompt": "backlit silhouettes of two men and children walking out into blinding desert light. Setting: from inside the truck, dark foreground sacks. Lighting: overexposed warm backlight. 24mm wide lens. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "push-in on silhouettes. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 16,
+  "start": 32.0,
+  "duration": 2.0,
+  "type": "wide",
+  "image_prompt": "rear of the truck with doors open: two masked captors in beige-olive field clothes, cloth face wraps, leather straps, rifles slung flanking seated children on the tailgate, canyon behind. Setting: sunlit canyon, dust haze. Lighting: warm afternoon sun, hard shadows. 24mm wide lens. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "static with small handheld drift. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 17,
+  "start": 34.0,
+  "duration": 2.0,
+  "type": "pov",
+  "image_prompt": "POV from inside the truck: dark rounded silhouettes of huddled sacks and bodies in the foreground, canyon seen through the opening. Setting: canyon, teal-grey mountains. Lighting: cool dim interior, bright opening. 35mm POV. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "slow sway. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 18,
+  "start": 36.0,
+  "duration": 2.0,
+  "type": "medium",
+  "image_prompt": "a thin 11-year-old boy, curly dark hair, bare chest under a torn light shirt, plaid wrap skirt, barefoot scrambling toward the truck opening to flee, others recoiling. Setting: truck interior opening. Lighting: cold blue, rim of warm light. 50mm lens. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "tracking left, quick. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 19,
+  "start": 38.0,
+  "duration": 2.0,
+  "type": "medium",
+  "image_prompt": "a thin 11-year-old boy, curly dark hair, bare chest under a torn light shirt, plaid wrap skirt, barefoot falling from the truck into the dust, pink-bowed girl's hand reaching. Setting: dusty ground. Lighting: hard backlight through dust. 50mm lens. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "slow-motion drop, dust cloud. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 20,
+  "start": 40.0,
+  "duration": 2.0,
+  "type": "insert",
+  "image_prompt": "close insert: hands clutching a child close, a small pink hair bow in frame. Setting: dark fabric folds. Lighting: dim, amber speck of light. macro insert, 100mm. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "locked-off, slight tremble. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 21,
+  "start": 42.0,
+  "duration": 2.0,
+  "type": "wide",
+  "image_prompt": "vast desolate valley, the small truck far away on a winding track, huge dark boulders in the foreground. Setting: rocky valley, hazy mountains. Lighting: pale cold light, teal haze. 24mm wide lens. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "slow pull-back, tiny subject. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 22,
+  "start": 44.0,
+  "duration": 2.0,
+  "type": "wide",
+  "image_prompt": "cave mouth from inside: a line of silhouetted children walking in, a 12-year-old girl, dark navy cloth wrap covering her hair and lower face (only eyes and nose visible), loose messy dark-brown strands, large amber-brown eyes, ochre dirt streaks on cheeks, thin braid tied with a small pink bow, ragged dark clothes among them. Setting: dark cave, bright arch of sky behind them. Lighting: strong backlight, dark rim, sepia dust. 24mm wide lens. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "slow dolly in. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 23,
+  "start": 46.0,
+  "duration": 2.0,
+  "type": "wide",
+  "image_prompt": "empty dark cave interior, a thin sliver of light at the far wall. Setting: basalt cave, dust floor. Lighting: almost black, a single narrow cool beam. 24mm wide lens. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "static, sliver of light flickers. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 24,
+  "start": 48.0,
+  "duration": 2.0,
+  "type": "medium",
+  "image_prompt": "a 12-year-old girl, dark navy cloth wrap covering her hair and lower face (only eyes and nose visible), loose messy dark-brown strands, large amber-brown eyes, ochre dirt streaks on cheeks, thin braid tied with a small pink bow, ragged dark clothes sitting alone against the cave wall, knees up, wrap over her face, small and quiet. Setting: cave. Lighting: dim teal, faint warm spill from the left. 50mm lens. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "slow push-in. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 25,
+  "start": 50.0,
+  "duration": 2.0,
+  "type": "medium",
+  "image_prompt": "huge copper cooking pot over an open fire, cave mouth backlit behind, children crouched in the dark foreground. Setting: cave kitchen. Lighting: fire glow orange, cold daylight at the mouth. 50mm lens. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "slow dolly in, fire flickers. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 26,
+  "start": 52.0,
+  "duration": 2.0,
+  "type": "medium",
+  "image_prompt": "a row of hungry children crouched with arms around their knees, a 12-year-old girl, dark navy cloth wrap covering her hair and lower face (only eyes and nose visible), loose messy dark-brown strands, large amber-brown eyes, ochre dirt streaks on cheeks, thin braid tied with a small pink bow, ragged dark clothes at the far left. Setting: cave interior. Lighting: firelight on the faces, deep black behind. 50mm lens. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "static, flame flicker. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 27,
+  "start": 54.0,
+  "duration": 2.0,
+  "type": "closeup",
+  "image_prompt": "an older bearded man, grizzled grey beard, tan head-wrap, olive-khaki shirt with a leather shoulder strap, weathered scarred ruddy face, heavy tired eyes stirring the pot with a long spoon, a masked guard blurred behind him. Setting: cave kitchen. Lighting: strong orange firelight from below, black background. 85mm lens, shallow depth. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "slow push-in. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 28,
+  "start": 56.0,
+  "duration": 4.0,
+  "type": "medium",
+  "image_prompt": "an older bearded man, grizzled grey beard, tan head-wrap, olive-khaki shirt with a leather shoulder strap, weathered scarred ruddy face, heavy tired eyes ladling while a thin 11-year-old boy, curly dark hair, bare chest under a torn light shirt, plaid wrap skirt, barefoot holds out a flat piece of bread, a few masked figures in the dark behind. Setting: cave kitchen. Lighting: firelight, deep shadows. 50mm lens. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "slow push-in, hands move. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 4.0 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ },
+ {
+  "shot": 29,
+  "start": 60.0,
+  "duration": 2.4,
+  "type": "medium",
+  "image_prompt": "an older bearded man, grizzled grey beard, tan head-wrap, olive-khaki shirt with a leather shoulder strap, weathered scarred ruddy face, heavy tired eyes and a masked guard shoving a thin 11-year-old boy, curly dark hair, bare chest under a torn light shirt, plaid wrap skirt, barefoot down toward the dirt to pick up his bread, the boy's face pressed low. Setting: cave floor. Lighting: firelight, long shadows. 50mm lens. cinematic hand-painted 2D animation still, Ghibli-meets-Arcane painterly look, angular flat brush facets of light on faces, ochre dirt streaks, large glossy amber-brown eyes with strong catchlight, loose wind-blown hair strands, thick sculpted matte fabric folds, no heavy black outlines, extreme low-key lighting, teal-black shadows, warm sepia highlights, amber rim light, volumetric dust and haze, dark out-of-focus foreground silhouettes, shallow depth of field, 16:9, anamorphic cinematic framing",
+  "negative_prompt": "bright cheerful colors, high-key lighting, flat cel shading, thick black outlines, chibi, cartoon-network style, photorealistic skin pores, 3D plastic render, oversaturated, watermark, logo, text, subtitles, extra fingers, deformed hands, gore, blood",
+  "motion_prompt": "sudden shove, camera jolts. Subtle life: breathing, blinking, hair and cloth stirring in wind, drifting dust in the light, no morphing, face and costume identical to the first frame, no cuts, 2.4 s, 24 fps, cinematic motion blur, keep the painterly texture",
+  "seed_note": "reuse the hero/captor/boy seed + character LoRA/IP-Adapter reference sheet for every shot"
+ }
+]

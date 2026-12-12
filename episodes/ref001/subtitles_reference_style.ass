@@ -1,0 +1,43 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1024
+PlayResY: 576
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: AR,Noto Naskh Arabic,30,&H00FFFFFF,&H000000FF,&H99000000,&H99000000,1,0,0,0,100,100,0,0,3,7,0,5,20,20,0,1
+Style: EN,DejaVu Sans,19,&H00DDDDDD,&H000000FF,&H99000000,&H99000000,0,0,0,0,100,100,0,0,3,6,0,5,20,20,0,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.00,0:00:04.00,AR,,0,0,0,,{\pos(512,497)}ظنّت سلمى أن الملجأ هو مأواها الأخير...
+Dialogue: 1,0:00:00.00,0:00:04.00,EN,,0,0,0,,{\pos(512,540)}Salma believed the shelter was her last refuge...
+Dialogue: 0,0:00:04.00,0:00:08.00,AR,,0,0,0,,{\pos(512,497)}حتى اقتيدت فجراً مع عشرات الصغار،
+Dialogue: 1,0:00:04.00,0:00:08.00,EN,,0,0,0,,{\pos(512,540)}Until she was led out at dawn with dozens of children,
+Dialogue: 0,0:00:08.00,0:00:10.00,AR,,0,0,0,,{\pos(512,497)}نحو مصيرٍ أشدّ قتامة.
+Dialogue: 1,0:00:08.00,0:00:10.00,EN,,0,0,0,,{\pos(512,540)}toward a far darker fate.
+Dialogue: 0,0:00:14.00,0:00:18.00,AR,,0,0,0,,{\pos(512,497)}وفي طريق الجبل المقفر،
+Dialogue: 1,0:00:14.00,0:00:18.00,EN,,0,0,0,,{\pos(512,540)}On the desolate mountain road,
+Dialogue: 0,0:00:18.00,0:00:22.00,AR,,0,0,0,,{\pos(512,497)}اعترض رجال ملثّمون الشاحنة فجأة...
+Dialogue: 1,0:00:18.00,0:00:22.00,EN,,0,0,0,,{\pos(512,540)}masked men suddenly ambushed the truck...
+Dialogue: 0,0:00:28.00,0:00:30.00,AR,,0,0,0,,{\pos(512,497)}وحطّموا قفلها الصدئ
+Dialogue: 1,0:00:28.00,0:00:30.00,EN,,0,0,0,,{\pos(512,540)}and smashed its rusted padlock
+Dialogue: 0,0:00:30.00,0:00:34.00,AR,,0,0,0,,{\pos(512,497)}وسط ذعرٍ حبس الأنفاس.
+Dialogue: 1,0:00:30.00,0:00:34.00,EN,,0,0,0,,{\pos(512,540)}amid breathless terror.
+Dialogue: 0,0:00:36.00,0:00:38.00,AR,,0,0,0,,{\pos(512,497)}حاول أحد الفتية الفرار،
+Dialogue: 1,0:00:36.00,0:00:38.00,EN,,0,0,0,,{\pos(512,540)}One boy tried to flee,
+Dialogue: 0,0:00:38.00,0:00:40.00,AR,,0,0,0,,{\pos(512,497)}فسقط في الغبار...
+Dialogue: 1,0:00:38.00,0:00:40.00,EN,,0,0,0,,{\pos(512,540)}and fell into the dust...
+Dialogue: 0,0:00:42.00,0:00:44.00,AR,,0,0,0,,{\pos(512,497)}ثم سيقوا مذعورين
+Dialogue: 1,0:00:42.00,0:00:44.00,EN,,0,0,0,,{\pos(512,540)}Then they were driven in terror
+Dialogue: 0,0:00:44.00,0:00:48.00,AR,,0,0,0,,{\pos(512,497)}إلى كهفٍ مظلم في جبال الشمال.
+Dialogue: 1,0:00:44.00,0:00:48.00,EN,,0,0,0,,{\pos(512,540)}into a dark cave in the mountains of the north.
+Dialogue: 0,0:00:50.00,0:00:52.00,AR,,0,0,0,,{\pos(512,497)}أياماً ذاقوا الجوع
+Dialogue: 1,0:00:50.00,0:00:52.00,EN,,0,0,0,,{\pos(512,540)}For days they endured hunger
+Dialogue: 0,0:00:52.00,0:00:56.00,AR,,0,0,0,,{\pos(512,497)}تحت قسوة أبي رشيد...
+Dialogue: 1,0:00:52.00,0:00:56.00,EN,,0,0,0,,{\pos(512,540)}under Abu Rashid's cruelty...
+Dialogue: 0,0:00:56.00,0:01:00.00,AR,,0,0,0,,{\pos(512,497)}وحين اعترض هيثم،
+Dialogue: 1,0:00:56.00,0:01:00.00,EN,,0,0,0,,{\pos(512,540)}And when Haitham protested,
+Dialogue: 0,0:01:00.00,0:01:02.40,AR,,0,0,0,,{\pos(512,497)}طُرح أرضاً ليلتقط خبزه من التراب.
+Dialogue: 1,0:01:00.00,0:01:02.40,EN,,0,0,0,,{\pos(512,540)}he was shoved down to pick up his bread from the dirt.
