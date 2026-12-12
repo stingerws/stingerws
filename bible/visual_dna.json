@@ -1,0 +1,201 @@
+{
+  "style": "stylised 2D vector, dark face outlines, soft DOF, teal/orange split-toned grade, volumetric light shafts",
+  "palette": {
+    "hamza": [
+      "#B97F52",
+      "#C9CCD2",
+      "#3A2416",
+      "#4C8B58",
+      "#5A4A3A"
+    ],
+    "lina": [
+      "#E8B48A",
+      "#17151C",
+      "#8E6B2E",
+      "#D63C3C",
+      "#3E3E52"
+    ],
+    "rami": [
+      "#D9A066",
+      "#3B2314",
+      "#6B3A1E",
+      "#F2C230",
+      "#2F5D9B"
+    ]
+  },
+  "locations": {
+    "park": {
+      "palette": {
+        "ground": "#6FAE55",
+        "far": "#9CC7A0",
+        "mid": "#5E9A4E"
+      },
+      "color_profile": "fresh greens, warm sun",
+      "camera_profile": "wide establishing, low crane in"
+    },
+    "street": {
+      "palette": {
+        "ground": "#8A8D96",
+        "far": "#B7C3D6",
+        "mid": "#D9B38C"
+      },
+      "color_profile": "warm sandstone, cool sky",
+      "camera_profile": "tracking along sidewalk"
+    },
+    "school": {
+      "palette": {
+        "ground": "#A9A07A",
+        "far": "#AFC8DE",
+        "mid": "#B5573C"
+      },
+      "color_profile": "brick red, playground yellow",
+      "camera_profile": "medium, symmetrical framing"
+    },
+    "home": {
+      "palette": {
+        "ground": "#9A6B45",
+        "far": "#E8D9BE",
+        "mid": "#C9A37A"
+      },
+      "color_profile": "warm wood, amber lamplight",
+      "camera_profile": "intimate, close and medium"
+    },
+    "cafe": {
+      "palette": {
+        "ground": "#7C5A44",
+        "far": "#F0DFC6",
+        "mid": "#B9805A"
+      },
+      "color_profile": "coffee browns, cream",
+      "camera_profile": "medium, shallow depth feel"
+    }
+  },
+  "grades": {
+    "warm": {
+      "sh": [
+        -0.025,
+        0.01,
+        0.05
+      ],
+      "hi": [
+        0.05,
+        0.02,
+        -0.04
+      ],
+      "sat": 1.12,
+      "con": 1.08
+    },
+    "tense": {
+      "sh": [
+        -0.03,
+        0.0,
+        0.06
+      ],
+      "hi": [
+        0.02,
+        0.01,
+        -0.01
+      ],
+      "sat": 0.95,
+      "con": 1.18
+    },
+    "sad": {
+      "sh": [
+        -0.04,
+        0.0,
+        0.07
+      ],
+      "hi": [
+        0.01,
+        0.01,
+        0.02
+      ],
+      "sat": 0.88,
+      "con": 1.1
+    },
+    "calm": {
+      "sh": [
+        -0.01,
+        0.01,
+        0.03
+      ],
+      "hi": [
+        0.03,
+        0.02,
+        -0.02
+      ],
+      "sat": 1.05,
+      "con": 1.05
+    }
+  },
+  "camera_language": {
+    "tension": "slow push in builds pressure",
+    "fear": "handheld instability = loss of control",
+    "revelation": "controlled dolly in reveals the idea",
+    "action": "dynamic tracking follows movement",
+    "mystery": "slow orbit while characters think",
+    "sorrow": "slow pull-out isolates the character",
+    "joy": "gentle rise lifts the mood",
+    "calm": "barely-there push keeps the frame alive"
+  },
+  "signatures": {
+    "park|morning": [
+      0.451,
+      0.6784,
+      0.5569,
+      0.6784,
+      0.8314,
+      0.8784,
+      0.6471,
+      0.7922,
+      0.8392,
+      0.5059,
+      0.6627,
+      0.4196,
+      0.7804,
+      0.8627,
+      0.7176,
+      0.7647,
+      0.8314,
+      0.7098,
+      0.5176,
+      0.6784,
+      0.3098,
+      0.5412,
+      0.7176,
+      0.3333,
+      0.5098,
+      0.6784,
+      0.3059
+    ],
+    "street|noon": [
+      0.3098,
+      0.6627,
+      0.898,
+      0.3255,
+      0.6941,
+      0.9412,
+      0.3098,
+      0.6627,
+      0.898,
+      0.6157,
+      0.7373,
+      0.7922,
+      0.6392,
+      0.7765,
+      0.8275,
+      0.6039,
+      0.7529,
+      0.8275,
+      0.4314,
+      0.4392,
+      0.4471,
+      0.4392,
+      0.4627,
+      0.4863,
+      0.4275,
+      0.4431,
+      0.4627
+    ]
+  }
+}

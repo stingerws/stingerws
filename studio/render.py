@@ -1,6 +1,7 @@
 """Procedural 2D renderer: environments (layered, animated), bible-driven characters,
 poses, expressions, lip-sync, cinematic camera and transitions. Pure Pillow."""
 import math, random
+import numpy as np
 from PIL import Image, ImageDraw, ImageChops, ImageFilter
 from .util import hexrgb, settings
 from . import bible
@@ -25,18 +26,24 @@ class Cam:
 
 class Ctx:
     def __init__(s, img, cam, t):
-        s.img, s.d, s.cam, s.t = img, ImageDraw.Draw(img), cam, t
+        s.img, s.d, s.cam, s.t, s.haze = img, ImageDraw.Draw(img), cam, t, None
+    def _c(s, fill, par):
+        """Atmospheric perspective: distant layers (par<1) fade toward the haze colour."""
+        if s.haze is not None and par < 1 and isinstance(fill, tuple) and len(fill) == 3:
+            k = clamp((1 - par) * 0.7, 0, 0.55)
+            return tuple(int(f * (1 - k) + h * k) for f, h in zip(fill, s.haze))
+        return fill
     def poly(s, pts, fill, par=1.0, outline=None, width=0):
-        s.d.polygon([s.cam.p(x, y, par) for x, y in pts], fill=fill, outline=outline, width=int(s.cam.w(width)) if width else 0)
+        s.d.polygon([s.cam.p(x, y, par) for x, y in pts], fill=s._c(fill, par), outline=outline, width=int(s.cam.w(width)) if width else 0)
     def rect(s, x0, y0, x1, y1, fill, par=1.0, r=0):
-        a, b = s.cam.p(x0, y0, par), s.cam.p(x1, y1, par)
+        a, b = s.cam.p(x0, y0, par), s.cam.p(x1, y1, par); fill = s._c(fill, par)
         if r: s.d.rounded_rectangle([a, b], radius=s.cam.w(r), fill=fill)
         else: s.d.rectangle([a, b], fill=fill)
     def ell(s, cx, cy, rx, ry, fill, par=1.0, outline=None, width=0):
         x, y = s.cam.p(cx, cy, par)
-        s.d.ellipse([x - s.cam.w(rx), y - s.cam.w(ry), x + s.cam.w(rx), y + s.cam.w(ry)], fill=fill, outline=outline, width=max(1, int(s.cam.w(width))) if width else 0)
+        s.d.ellipse([x - s.cam.w(rx), y - s.cam.w(ry), x + s.cam.w(rx), y + s.cam.w(ry)], fill=s._c(fill, par), outline=outline, width=max(1, int(s.cam.w(width))) if width else 0)
     def line(s, pts, fill, width, par=1.0, round_ends=True):
-        P = [s.cam.p(x, y, par) for x, y in pts]
+        P = [s.cam.p(x, y, par) for x, y in pts]; fill = s._c(fill, par)
         w = max(1, int(s.cam.w(width)))
         s.d.line(P, fill=fill, width=w, joint="curve")
         if round_ends:
@@ -190,6 +197,12 @@ def foreground(c, loc_id, loc, t):
         for x in range(-300, 2300, 120):
             h = 40 + (x * 7) % 30
             c.line([(x, 900), (x + math.sin(t * 2 + x) * 8, 900 - h)], (60, 125, 55), 8, 1.25)
+    if loc["kind"] == "indoor":   # dark foreground silhouettes: plant (left) and furniture edge (right)
+        sway = math.sin(t * 1.4) * 5
+        c.rect(-120, 720, 20, 900, (24, 26, 32), 1.35)
+        for i, ang in enumerate((-50, -20, 10, 40)):
+            r = math.radians(ang); c.poly([(-50, 730), (-50 + math.sin(r) * 260 + sway * (i % 2 + 1), 730 - math.cos(r) * 260), (-30, 730)], (24, 30, 30), 1.35)
+        c.rect(1450, 800, 1800, 900, (24, 26, 32), 1.3)
     if "leaves" in loc["motion"]: particles(c, "leaves", t)
 
 def lighting_pass(img, lighting):
@@ -249,7 +262,11 @@ def draw_character(c, ch, x, gy, facing, pose_name, expr_name, t, mouth=None, sp
         c.rect(x - 60 * scale, gy - leg * 0.55, x + 60 * scale, gy - leg * 0.55 + 14, (120, 85, 55), r=4)
         c.rect(x - 50 * scale, gy - leg * 0.55 + 14, x - 40 * scale, gy, (90, 65, 42)); c.rect(x + 40 * scale, gy - leg * 0.55 + 14, x + 50 * scale, gy, (90, 65, 42))
     hx = x + f * P["lean"] * 0.4
-    sh = (hx, hip_y - torso)
+    ph = (sum(map(ord, ch["id"])) % 17) * 0.9                       # per-character phase so nobody moves in sync
+    breath = math.sin(t * 2.3 + ph) * H * 0.006
+    if pose_name in ("idle", "stand", "listen", "talk", "think", "point", "wave"):
+        hx += math.sin(t * 0.8 + ph) * H * 0.012                     # weight shift (feet stay planted)
+    sh = (hx, hip_y - torso - breath)
     lw = H * 0.055
     def seg(p0, ang, ln):
         r = math.radians(ang); return (p0[0] + f * math.sin(r) * ln, p0[1] + math.cos(r) * ln)
@@ -273,7 +290,8 @@ def draw_character(c, ch, x, gy, facing, pose_name, expr_name, t, mouth=None, sp
     leg_draw(P["rl"], pants)
     # torso
     tw = H * 0.17 * (1.12 if a["height_cm"] > 160 else 1.0)
-    c.poly([(hx - tw * .8, sh[1]), (hx + tw * .8, sh[1]), (hx + tw, hip_y + 8), (hx - tw, hip_y + 8)], top)
+    hem = [(hx - tw + 2 * tw * k / 4 - f * P["lean"] * 0.5 * k / 4, hip_y + 8 + math.sin(t * 3.1 + k * 1.3 + ph) * H * 0.012 * (1 + P["lean"] / 8)) for k in range(5)]   # cloth: hem ripples, lags when moving
+    c.poly([(hx - tw * .8, sh[1]), (hx + tw * .8, sh[1])] + hem[::-1], top)
     c.ell(hx, sh[1], tw * .8, tw * .28, top)
     c.ell(hx, hip_y + 8, tw, tw * .22, top)
     if o["top"] == "hoodie":
@@ -288,7 +306,8 @@ def draw_character(c, ch, x, gy, facing, pose_name, expr_name, t, mouth=None, sp
     arm_draw(P["ra"], top)
     # head
     tilt = P["tilt"]
-    hxc, hyc = hx + f * tilt * 0.3 + f * P["lean"] * 0.2, sh[1] - head_d * 0.55
+    hxc = hx + f * tilt * 0.3 + f * P["lean"] * 0.2 + math.sin(t * 1.3 + ph) * H * 0.004     # micro head movement
+    hyc = sh[1] - head_d * 0.55 + math.sin(t * 1.9 + ph) * H * 0.003
     fw = {"round": 1.0, "oval": 0.92, "square": 1.02}[a["face_shape"]]
     rx, ry = head_d * 0.5 * fw, head_d * 0.5 * (0.96 if a["face_shape"] == "round" else 1.04)
     c.ell(hxc - f * rx * 0.1, sh[1] - 4, head_d * .1, head_d * .12, skin)  # neck
@@ -316,7 +335,8 @@ def draw_character(c, ch, x, gy, facing, pose_name, expr_name, t, mouth=None, sp
     ey = hyc - ry * 0.02
     blink = (t * mb["blink_rate"]) % 1.0 < 0.06
     eo = 0.05 if blink else ex["eye_open"]
-    look = (0, -1) if ex.get("look_up") else (f * 0.35, 0)
+    k = int(t * 1.4 + ph); sac = lambda n: (math.sin((k + ph) * n) * 43758.5453) % 1 - 0.5        # eye saccades: new glance every ~0.7s
+    look = (0, -1) if ex.get("look_up") else (clamp(f * 0.35 + sac(12.9898) * 0.9, -1, 1), sac(78.233) * 0.6)
     er = head_d * 0.085
     for sx in (-1, 1):
         ex_ = hxc + sx * rx * 0.4 + f * rx * 0.08
@@ -359,7 +379,7 @@ def draw_character(c, ch, x, gy, facing, pose_name, expr_name, t, mouth=None, sp
 def ex_name_blush(n): return n in ("happy", "excited", "laughing")
 
 # ---------------------------------------------------------------- camera
-def camera_for(shot, t, u, positions, W, H):
+def camera_for(shot, t, u, positions, W, H, tune=None):
     """Return Cam for shot type at time t (progress u). positions = {id: (x, head_y)}."""
     typ = shot["shot_type"]; xs = [p[0] for p in positions.values()] or [800]
     tgt = shot.get("focus") or (list(positions)[0] if positions else None)
@@ -380,6 +400,17 @@ def camera_for(shot, t, u, positions, W, H):
         z, cx, cy = 1.5, fx, GY - 220; shake = (math.sin(t * 13) * 4, math.cos(t * 11) * 4)
     elif typ == "over_shoulder": z, cx, cy = 2.3, fx - (80 if shot["chars"][0]["facing"] > 0 else -80), hy + 70
     else: z, cx, cy = 1.0, 800, 450
+    # emotional camera: every move is motivated by the beat (see cinema.CAMERA_EMOTION)
+    em, amp = shot.get("cam_emotion"), W / 960
+    if em == "tension": z *= 1 + 0.10 * u
+    elif em == "fear": shake = (shake[0] + (math.sin(t * 7.1) + math.sin(t * 12.7) * .5) * 3.2 * amp, shake[1] + (math.cos(t * 6.3) + math.sin(t * 11.3) * .5) * 3.2 * amp)
+    elif em == "revelation": z *= 1 + 0.25 * ease(u)
+    elif em == "action": cx += 70 * (1 if shot["chars"][0]["facing"] > 0 else -1) * ease(min(1, u * 3))
+    elif em == "mystery": cx += math.sin(u * math.pi) * 90; z *= 1 + 0.04 * u
+    elif em == "sorrow": z *= 1 - 0.08 * ease(u); cy += 20 * u
+    elif em == "joy": cy -= 25 * ease(u)
+    elif em == "calm": z *= 1 + 0.03 * u
+    if tune: z *= tune.get("zoom_bias", 1.0); cx += tune.get("shift_x", 0); cy += tune.get("shift_y", 0)
     return Cam(W, H, z, cx, cy, shake)
 
 def apply_transition(img, prev, kind, p):
@@ -404,32 +435,87 @@ def apply_transition(img, prev, kind, p):
     return img
 
 # ---------------------------------------------------------------- frame
+LIGHT_DIR = {"morning": 1, "noon": 0.25, "sunset": -1, "evening": -0.5}
+
+DOF = {"wide": 0.8, "medium": 2.2, "closeup": 4.5, "extreme_closeup": 7.0, "tracking": 2.5, "orbit": 3.0, "crane": 1.2,
+       "dolly_in": 2.5, "dolly_out": 2.5, "pov": 3.5, "over_shoulder": 3.5}
+
+def default_tune(shot):
+    dyn = any(c["pose"] in ("run", "jump", "celebrate") for c in shot["chars"]) or shot["shot_type"] in ("tracking", "orbit", "crane") or shot.get("cam_emotion") in ("fear", "action")
+    return dict(dof=DOF.get(shot["shot_type"], 2.0), exposure=1.0, contrast=1.0, saturation=1.0, rim=0.6, shafts=0.5, bloom=0.3,
+                vignette=0.25, grade=1.0, bg_dim=0.0, key=1.0, shift_x=0.0, shift_y=0.0, zoom_bias=1.0, motion_blur=1 if dyn else 0)
+
 class Renderer:
     def __init__(s):
         cfg = settings(); s.fps, s.W, s.H, s.ss = cfg["fps"], cfg["width"], cfg["height"], cfg["supersample"]
-        s.chars, s.world = bible.characters(), bible.world(); s.prev = None
+        s.chars, s.world = bible.characters(), bible.world(); s.prev = None; s.meta = {}
 
-    def frame(s, scene, shot, t_global, t, u, speech_env=None):
-        W, H = s.W * s.ss, s.H * s.ss
+    def frame(s, scene, shot, t_global, t, u, speech_env=None, tune=None, transition=True):
+        tune = tune or default_tune(shot)
+        img = s._frame(scene, shot, t_global, t, u, speech_env, tune)
+        if tune.get("motion_blur"):    # 180-degree shutter: average with a sub-frame
+            m = s.meta
+            img = Image.blend(img, s._frame(scene, shot, t_global - 0.5 / s.fps, max(0, t - 0.5 / s.fps), max(0, u - 0.5 / s.fps / max(shot.get("_dur", 3), 0.1)), speech_env, tune), 0.5)
+            s.meta = m
+        if transition: img = apply_transition(img, s.prev, shot.get("transition_in"), min(1, t / 0.6))
+        return img
+
+    def _frame(s, scene, shot, t_global, t, u, speech_env, tune):
+        from . import cinema
+        W, H, ss = s.W * s.ss, s.H * s.ss, s.ss
         light = s.world["lighting"][scene["time"]]
         loc = s.world["locations"][scene["location"]]
-        img = sky(W, H, light)
-        # compute char positions
+        E = sky(W, H, light)
         cs, pos = [], {}
         for ch in shot["chars"]:
             x = lerp(ch["x0"], ch["x1"], ease(u)); head_y = GY - s.chars[ch["id"]]["appearance"]["height_cm"] * 1.9 * 0.93
             pos[ch["id"]] = (x, head_y); cs.append((ch, x))
-        cam = camera_for(shot, t, u, pos, W, H)
-        c = Ctx(img, cam, t_global)
+        cam = camera_for(shot, t, u, pos, W, H, tune)
+        c = Ctx(E, cam, t_global); c.haze = hexrgb(light["sky"][1])
         draw_environment(c, scene["location"], loc, light, t_global)
-        for ch, x in sorted(cs, key=lambda a: -a[1] if False else a[0].get("z", 0)):
+        r = tune["dof"] * ss                                  # depth of field: background blur
+        if r > 0.4: E = E.filter(ImageFilter.GaussianBlur(r))
+        E = E.convert("RGBA")
+        # realistic shadows: soft contact shadow + cast shadow away from the light
+        sd = LIGHT_DIR.get(scene["time"], 0.5) if loc["kind"] == "outdoor" else 0.4
+        SH = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sc_ = Ctx(SH, cam, t_global)
+        for ch, x in cs:
+            h = s.chars[ch["id"]]["appearance"]["height_cm"] * 1.9; gy = GY + 60
+            sc_.ell(x, gy, h * 0.17, h * 0.04, (15, 18, 40, 120))
+            L = h * (0.25 + 0.45 * abs(sd)); dx = L * (1 if sd >= 0 else -1) * 2.2
+            sc_.poly([(x - h * 0.08, gy), (x + h * 0.08, gy), (x + h * 0.08 + dx, gy + 8), (x - h * 0.08 + dx, gy + 8)], (15, 18, 40, 70))
+        E = Image.alpha_composite(E, SH.filter(ImageFilter.GaussianBlur(3 * ss)))
+        CH = Image.new("RGBA", (W, H), (0, 0, 0, 0)); cc = Ctx(CH, cam, t_global)
+        for ch, x in sorted(cs, key=lambda a: a[0].get("z", 0)):
             sp = shot.get("dialogue") and shot["dialogue"]["char"] == ch["id"]
-            m = None
-            if sp and speech_env is not None: m = speech_env
+            m = speech_env if (sp and speech_env is not None) else None
             p = ch["pose"] if not sp or ch["pose"] not in ("idle", "stand", "listen") else "talk"
-            draw_character(c, s.chars[ch["id"]], x, GY + 60 + ch.get("z", 0) * 0, ch["facing"], p, ch["expr"], t, mouth=m, speaking=bool(sp))
-        foreground(c, scene["location"], loc, t_global)
-        img = lighting_pass(c.img, light)
-        img = img.resize((s.W, s.H), Image.LANCZOS)
-        img = apply_transition(img, s.prev, shot.get("transition_in"), min(1, t / 0.6))
-        return img
+            draw_character(cc, s.chars[ch["id"]], x, GY + 60, ch["facing"], p, ch["expr"], t, mouth=m, speaking=bool(sp))
+        mask = CH.split()[3]
+        if tune["key"] != 1.0:                                # key light on the subject
+            from PIL import ImageEnhance
+            CH = ImageEnhance.Brightness(CH.convert("RGB")).enhance(tune["key"]).convert("RGBA"); CH.putalpha(mask)
+        if tune["rim"] > 0:                                   # rim light on the lit edge (also separates subject from background)
+            sh_ = max(1, int(2.5 * ss)); off = ImageChops.offset(mask, -sh_ * (1 if sd >= 0 else -1), -sh_ // 2)
+            rim = ImageChops.multiply(ImageChops.subtract(mask, off), mask).point(lambda v: min(255, int(v * 1.2 * tune["rim"])))
+            col = tuple(light["tint"]) if light["alpha"] > 0 else (255, 244, 220)
+            CH = Image.composite(Image.new("RGBA", (W, H), col + (255,)), CH, rim)
+        if tune["bg_dim"] > 0:                                # subject isolation: dim the background slightly
+            E = Image.blend(E, Image.new("RGBA", (W, H), (10, 12, 24, 255)), tune["bg_dim"])
+        E = Image.alpha_composite(E, CH)
+        FG = Image.new("RGBA", (W, H), (0, 0, 0, 0)); foreground(Ctx(FG, cam, t_global), scene["location"], loc, t_global)
+        E = Image.alpha_composite(E, FG.filter(ImageFilter.GaussianBlur(max(0.1, r * 1.8))))
+        out = E.convert("RGB").resize((s.W, s.H), Image.LANCZOS)
+        small = mask.resize((s.W, s.H), Image.BILINEAR)
+        s.meta = {"mask": small, "zoom": cam.zoom, "cx": cam.cx, "cy": cam.cy, "has_fg": True}
+        out = cinema.post(out, s, scene, loc, light, cam, tune)
+        return out
+
+    def env_signature(s, loc, time):
+        """Canonical empty wide frame of a location (used by the visual-DNA drift check)."""
+        from . import cinema
+        sh = {"shot_type": "wide", "chars": [], "dialogue": None}
+        t = default_tune(sh); t["motion_blur"] = 0
+        img = s._frame({"location": loc, "time": time, "mood": "warm"}, sh, 0.0, 0.0, 0.0, None, t)
+        a = np.asarray(img.resize((3, 3), Image.BOX), np.float32).reshape(-1) / 255
+        return [round(float(v), 4) for v in a]

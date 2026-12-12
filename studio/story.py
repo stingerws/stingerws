@@ -3,7 +3,7 @@ Reads persistent memory first (continuity), writes memory after."""
 import re, csv
 from . import EPISODES, MEMORY
 from .util import jload, jsave, settings
-from . import bible
+from . import bible, cinema
 
 LESSONS = ["Every failure is a step toward the answer.", "Good plans make big ideas fly.",
            "Friends make hard things possible.", "Patience builds what hurry breaks.", "Listening is the first tool in every toolbox."]
@@ -67,9 +67,11 @@ def scenes_blueprint(n, idea, hist):
 ESTAB = ["crane", "tracking", "wide", "dolly_in", "crane"]
 DIAL = ["medium", "over_shoulder", "closeup", "medium", "pov", "orbit", "dolly_in", "closeup", "tracking"]
 
-def pick_shot(seq, i, expr, last, used):
-    if expr in ("shocked", "fearful") and last != "extreme_closeup": return "extreme_closeup"
-    if expr in ("sad", "crying") and last != "dolly_out": return "dolly_out"
+def pick_shot(seq, i, expr, last, used, pose=None):
+    """Emotion-led coverage: the beat's preferred camera first, then rotation so shot types never repeat back-to-back."""
+    beat = cinema.beat_for(expr, pose)
+    for c in cinema.CAMERA_EMOTION[beat][1]:
+        if c != last and used[-3:].count(c) == 0: return c
     for k in range(len(DIAL)):
         c = DIAL[(i + k) % len(DIAL)]
         if c != last and used.count(c) <= min(used.count(x) for x in DIAL) + 1: return c
@@ -101,11 +103,11 @@ def generate(idea, ep=None):
         chars = [{"id": w, "pose": "walk", "expr": "happy", "x0": POS[w] - 700 - 90 * j, "x1": POS[w], "facing": walkdir} for j, w in enumerate(b["who"])]
         if si == 1: chars = [{"id": w, "pose": "walk", "expr": "excited", "x0": 150 + 90 * j, "x1": 750 + 150 * j, "facing": 1} for j, w in enumerate(b["who"])]
         if si == 3: chars = [{"id": w, "pose": "stand" if w != "hamza" else "sit", "expr": "sad" if w != "hamza" else "neutral", "x0": POS[w], "x1": POS[w], "facing": 1 if w != "hamza" else -1} for w in b["who"]]
-        sc["shots"].append({"id": sid, "shot_type": e, "duration": 3.4, "chars": chars, "dialogue": None, "transition_in": trans, "focus": b["who"][0], "narrative": "establishing"})
+        sc["shots"].append({"id": sid, "shot_type": e, "duration": 3.4, "chars": chars, "dialogue": None, "transition_in": trans, "focus": b["who"][0], "narrative": "establishing", "cam_emotion": "calm", "camera_motivation": cinema.CAMERA_EMOTION["calm"][2]})
         last = e; used.append(e)
         for li, (spk, text, expr, pz) in enumerate(b["lines"]):
             sid += 1
-            st = pick_shot(DIAL, si + li, expr, last, used); last = st; used.append(st)
+            st = pick_shot(DIAL, si + li, expr, last, used, pz); last = st; used.append(st)
             oth = [w for w in b["who"] if w != spk]
             chars = []
             for w in b["who"]:
@@ -121,7 +123,7 @@ def generate(idea, ep=None):
                 chars.append({"id": w, "pose": p, "expr": ex, "x0": x0, "x1": x1, "facing": 1 if pz in ("walk", "run") else face})
             focus = spk if st != "pov" else (oth[0] if oth else spk)
             sc["shots"].append({"id": sid, "shot_type": st, "duration": 2.4, "chars": chars, "dialogue": {"char": spk, "text": text},
-                                "transition_in": "motion_blur" if expr == "excited" and li % 2 == 0 and False else "cut" if li % 3 else "match_cut", "focus": focus, "narrative": "dialogue"})
+                                "transition_in": "motion_blur" if expr == "excited" and li % 2 == 0 and False else "cut" if li % 3 else "match_cut", "focus": focus, "narrative": "dialogue", "cam_emotion": cinema.beat_for(expr, pz), "camera_motivation": cinema.CAMERA_EMOTION[cinema.beat_for(expr, pz)][2]})
         script["scenes"].append(sc)
     return script
 
