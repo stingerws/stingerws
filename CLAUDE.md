@@ -20,4 +20,4 @@
   - `sarpstar/cinecode`: انسخها إلى `~/.claude/skills/cinecode`
   - `kajisho5/ffmpeg-skill`: `npx -y ffmpeg-skill setup --no-ffmpeg`
   - `Leonxlnx/earshot`: `uv tool install "earshot[mcp] @ git+https://github.com/Leonxlnx/earshot"` ثم انسخ مجلد `skills/` إلى `~/.claude/skills/`
-  - `blotato/contentskills`: `npm run setup -- --lite` (فشل سابقاً في تنزيل نماذج الصوت بسبب الشبكة)
+  - `blotato/contentskills`: `npm run setup -- --lite` (يحتاج السماح بالمضيف `huggingface.co` في الشبكة؛ ولو طلب تنزيل Chrome من `googlechromelabs.github.io` اربط `/opt/pw-browsers/chromium_headless_shell-*/chrome-headless-shell-linux64` داخل `.pipeline/.tools/browser/` وشغّل الإعداد بـ `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt`)
