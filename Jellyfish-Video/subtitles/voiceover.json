@@ -1,0 +1,17 @@
+{
+  "fps": 30,
+  "voice": "Arabic (MSA, warm, confident, measured pace)",
+  "lines": [
+    { "id": 1,  "start": 0.8,  "end": 5.0,  "scene": 1, "ar": "في الليل، يتحدّث المبنى بلغةٍ واحدة… هي الضوء.", "en": "At night, a building speaks one language: light." },
+    { "id": 2,  "start": 6.0,  "end": 10.6, "scene": 2, "ar": "لكنّ كثيراً من الواجهات تُضاء بلا فكرة؛ كشّافاتٌ متفرّقة تُسطّح التفاصيل.", "en": "Yet many facades are lit without an idea: scattered floodlights that flatten detail." },
+    { "id": 3,  "start": 10.9, "end": 15.0, "scene": 2, "ar": "فيفقد المبنى هيبته، وتضيع الخامات التي صُمِّمت بعناية.", "en": "The building loses its presence, and carefully chosen materials are lost." },
+    { "id": 4,  "start": 16.0, "end": 21.0, "scene": 3, "ar": "في جيلي فيش لإضاءة العمارة، نصمّم الضوء كما يُصمَّم المعمار.", "en": "At Jellyfish Architectural Lighting, we design light the way architecture is designed." },
+    { "id": 5,  "start": 21.4, "end": 26.0, "scene": 3, "ar": "نقرأ الواجهة: أقواسها، وأسطحها، وظلالها، ثم نرسم لها شخصيتها الليلية.", "en": "We read the facade: its arches, surfaces and shadows, then draw its night character." },
+    { "id": 6,  "start": 27.0, "end": 31.6, "scene": 4, "ar": "طبقةٌ فوق طبقة: إضاءةٌ أرضية تصعد على الجدار، وغسيلٌ ضوئي ناعم.", "en": "Layer upon layer: ground uplights climb the wall, with a soft wash of light." },
+    { "id": 7,  "start": 31.9, "end": 37.0, "scene": 4, "ar": "وخطوط ضوءٍ خفيّة، ومشربيّاتٌ تتنفّس الضوء، ومدخلٌ يستقبلك بدفء.", "en": "Concealed linear light, jali screens that breathe light, and an entrance that welcomes you warmly." },
+    { "id": 8,  "start": 38.6, "end": 43.8, "scene": 5, "ar": "وقبل التنفيذ، ندرس مستويات الإضاءة لكل منطقة، فلا يزيد الضوء ولا ينقص.", "en": "Before execution we study light levels per zone, so light is never too much or too little." },
+    { "id": 9,  "start": 44.2, "end": 48.6, "scene": 5, "ar": "ونرتّب تشغيل الإضاءة كمشهدٍ متتابع، يُظهر العمارة في لحظتها المناسبة.", "en": "And we choreograph the lighting as a sequence that reveals the architecture at the right moment." },
+    { "id": 10, "start": 49.5, "end": 56.0, "scene": 6, "ar": "من التصميم إلى التنفيذ، النتيجة مشروعٌ حقيقي يضيء بهويّته.", "en": "From design to execution, the result is a real project that glows with its own identity." },
+    { "id": 11, "start": 57.5, "end": 64.5, "scene": 7, "ar": "جيلي فيش لإضاءة العمارة… حيث يبدأ الضوء، وتكتمل الحكاية.", "en": "Jellyfish Architectural Lighting. Where light begins, and the story is completed." }
+  ]
+}
