@@ -103,6 +103,85 @@
 الكلام: صوت منخفض مقتضب، تسخر بنظرة قبل الكلمة. البيئة: شارع ليلي/حلبة/استوديو.
 التعابير: نصف ابتسامة، حاجب مرفوع، برود يخفي مشاعر.
 زاوية مفضلة: 3/4 من الأسفل. في الظهر: القلنسوة والخيوط واللوح.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: asymmetrical black bob with electric-blue streak; oversized mint hoodie; headphones around neck; mole under right eye.
 EN: CHR-02 Yuki, 15-year-old Japanese girl, oval face, narrow almond eyes, tiny mole under right eye, asymmetrical chin-length black bob with electric-blue streak on left front, oversized mint-green hoodie with white drawstrings, black cargo pants, chunky white sneakers, black over-ear headphones around neck, sticker-covered skateboard, slim athletic build
 ```
 <!-- READY-BLOCK-END -->
+
+## 11) النمط البصري القابل للتبديل (Switchable Style)
+
+| الحقل | القيمة |
+|---|---|
+| النمط الافتراضي | **S1 واقعي سينمائي دافئ** (موحّد لكل الشخصيات، راجع `shared/visual-style-system.md`) |
+| خانة التبديل | `{STYLE}` ← S1 / S2 / S3 / S4 |
+| ما ينجو من أي نمط | asymmetrical black bob with electric-blue streak; oversized mint hoodie; headphones around neck; mole under right eye |
+
+**ملاحظات خاصة بـ يوكي تاناكا عند التبديل:**
+
+- **S2 أنيميشن 2D:** الخصلة الزرقاء خط واحد حاد، والهودي كتلة نعناعية مسطحة.
+- **S3 أنيميشن 3D:** حافظ على العين اللوزية الضيقة ولا تكبّرها كثيراً.
+- **S4 توضيحي:** نعناعي + أزرق كهربائي + أسود فقط في اللوحة.
+
+نصوص الأنماط الأربعة الجاهزة للصق:
+
+- **S1 واقعي سينمائي (افتراضي):** `photorealistic cinematic look, soft directional natural light, shallow depth of field, warm balanced color grade, fine skin and fabric texture, subtle film grain, realistic proportions`
+- **S2 أنيميشن 2D:** `2D hand-drawn animation look, clean confident outlines, flat color fills with simple cel shading, painted background, slightly simplified facial features, expressive poses`
+- **S3 أنيميشن 3D:** `stylized 3D animated feature look, smooth sculpted forms, soft skin shading, slightly enlarged eyes and simplified hands, rich global lighting, appealing rounded proportions`
+- **S4 توضيحي:** `editorial flat illustration look, bold simple shapes, limited palette from the character's signature colors, minimal texture, strong silhouette, clear readable gestures, uncluttered background`
+
+## 12) برومبت الصورة المرجعية (Character Sheet)
+
+ولّد هذه الصورة أولاً، ثم استخدمها مرجعاً (Reference) لكل لقطة لاحقة. صياغة عامة تصلح لأي أداة.
+
+```
+Character reference sheet of one single character, plain neutral light-gray background, even soft lighting, no props except those listed, no text.
+Layout: three full-body views in one row, same scale and same pose, standing relaxed:
+(1) front view, (2) side profile view, (3) back view.
+Below them, a row of four head-and-shoulders views: front, left three-quarter, right three-quarter, and a smiling front close-up.
+IDENTITY: CHR-02 Yuki, 15-year-old Japanese girl, oval face, narrow almond eyes, tiny mole under right eye, asymmetrical chin-length black bob with electric-blue streak on left front, oversized mint-green hoodie with white drawstrings, black cargo pants, chunky white sneakers, black over-ear headphones around neck, sticker-covered skateboard, slim athletic build
+STYLE: {STYLE}
+Keep face, hair, outfit, colors and accessories identical in every view. Show the back of the outfit and accessories clearly.
+```
+
+**بعد التوليد:** تحقق أن العناصر الآتية موجودة في الثلاث زوايا قبل اعتماد الصورة: asymmetrical black bob with electric-blue streak; oversized mint hoodie; headphones around neck; mole under right eye.
+
+## 13) قالب وصف المشهد الجاهز (Universal Scene Prompt Template)
+
+انسخ القالب إلى Claude Chat واملأ الخانات `{...}`، واطلب منه «حوّل هذا الوصف إلى برومبت مناسب للأداة X».
+القالب مكتوب بلغة بصرية عامة: ما يُرى في الكادر وكيف يتغير عبر الزمن.
+
+```
+[SCENE · CHR-02 يوكي تاناكا]
+1) IDENTITY (ثابت، انسخه حرفياً):
+   CHR-02 Yuki, 15-year-old Japanese girl, oval face, narrow almond eyes, tiny mole under right eye, asymmetrical chin-length black bob with electric-blue streak on left front, oversized mint-green hoodie with white drawstrings, black cargo pants, chunky white sneakers, black over-ear headphones around neck, sticker-covered skateboard, slim athletic build
+2) STYLE (قابل للتبديل): {STYLE = S1 | S2 | S3 | S4}
+3) SETTING: {المكان + وقت اليوم + الإضاءة}
+4) CAMERA:
+   angle = {front | side profile | three-quarter | slight high | slight low | from behind / over-the-shoulder}
+   shot size = {extreme close-up | close-up | medium | medium full | full body}
+   camera movement = {static | slow push-in | slow pull-back | side tracking | follow from behind | gentle handheld}
+5) ACTION OVER TIME (ما يُرى في الكادر ثم كيف يتغير):
+   start: {وضعية البداية}
+   middle: {حركة المشي/الكلام/اليدين}
+   end: {وضعية النهاية}
+   locomotion = {walking: hesitant | confident | tired | thoughtful | none}
+   speech = {calm | excited | whisper | explaining | none}, with visible mouth, jaw and shoulder movement
+6) EMOTION: {happiness | sadness | anger | shock | anxiety | focus | sarcasm | calm}
+   show it through eyes, eyebrows, mouth and head position (انظر القسم 9)
+7) CONTINUITY: keep identical across shots: asymmetrical black bob with electric-blue streak; oversized mint hoodie; headphones around neck; mole under right eye
+8) OUTPUT: duration {3-6} seconds, aspect ratio {16:9 | 9:16 | 1:1}
+```
+
+**مثال معبّأ جاهز:**
+
+```
+[SCENE · CHR-02 يوكي تاناكا]
+IDENTITY: CHR-02 Yuki, 15-year-old Japanese girl, oval face, narrow almond eyes, tiny mole under right eye, asymmetrical chin-length black bob with electric-blue streak on left front, oversized mint-green hoodie with white drawstrings, black cargo pants, chunky white sneakers, black over-ear headphones around neck, sticker-covered skateboard, slim athletic build
+STYLE: S1 (photorealistic cinematic look, soft directional natural light, shallow depth of field, warm balanced color grade, fine skin and fabric texture, subtle film grain, realistic proportions)
+SETTING: a neon-lit night street beside a skate ramp
+CAMERA: slight low angle, three-quarter view; medium full shot; slow push-in
+ACTION: she rolls slowly on the board, hands in hoodie pocket, then plants a heel and stops
+EMOTION: cool, half-smiling sarcasm
+CONTINUITY: asymmetrical black bob with electric-blue streak; oversized mint hoodie; headphones around neck; mole under right eye
+OUTPUT: 5 seconds, 16:9
+```

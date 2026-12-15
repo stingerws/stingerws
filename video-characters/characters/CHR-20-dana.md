@@ -104,6 +104,85 @@
 الكلام: هادئ بطيء عملي، صمت ثم مزحة جافة. البيئة: مزرعة جبلية/مسار.
 التعابير: خطوط ضحك عميقة، ابتسامة جافة، غضب صلب بنزع القفازات.
 زاوية مفضلة: من الأسفل على قمة. في الظهر: الضفيرة والثيرموس على الحقيبة.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: thick gray-blonde braid over left shoulder; rust-orange wool beanie; sleeveless padded denim vest; wind-reddened cheeks; trekking poles.
 EN: CHR-20 Dana Lindgren, 52-year-old Swedish mountain farm owner, tall strong 176cm, long strong face, wind-reddened cheeks, pale blue eyes with deep crow's feet, thin pale-blonde eyebrows, thin lips, thick gray-blonde braid over left shoulder, rust-orange wool beanie, sleeveless padded denim vest over rust-orange wool sweater, brown work trousers, heavy leather hiking boots, trekking poles, metal thermos on backpack
 ```
 <!-- READY-BLOCK-END -->
+
+## 11) النمط البصري القابل للتبديل (Switchable Style)
+
+| الحقل | القيمة |
+|---|---|
+| النمط الافتراضي | **S1 واقعي سينمائي دافئ** (موحّد لكل الشخصيات، راجع `shared/visual-style-system.md`) |
+| خانة التبديل | `{STYLE}` ← S1 / S2 / S3 / S4 |
+| ما ينجو من أي نمط | thick gray-blonde braid over left shoulder; rust-orange wool beanie; sleeveless padded denim vest; wind-reddened cheeks; trekking poles |
+
+**ملاحظات خاصة بـ دانا ليندغرن عند التبديل:**
+
+- **S2 أنيميشن 2D:** الضفيرة والقبعة الصدئية، والخدان محمرّان بسيطان.
+- **S3 أنيميشن 3D:** خطوط الضحك حول العينين الزرقاوين الباهتتين.
+- **S4 توضيحي:** أزرق جينز + صدئي + رمادي أشقر.
+
+نصوص الأنماط الأربعة الجاهزة للصق:
+
+- **S1 واقعي سينمائي (افتراضي):** `photorealistic cinematic look, soft directional natural light, shallow depth of field, warm balanced color grade, fine skin and fabric texture, subtle film grain, realistic proportions`
+- **S2 أنيميشن 2D:** `2D hand-drawn animation look, clean confident outlines, flat color fills with simple cel shading, painted background, slightly simplified facial features, expressive poses`
+- **S3 أنيميشن 3D:** `stylized 3D animated feature look, smooth sculpted forms, soft skin shading, slightly enlarged eyes and simplified hands, rich global lighting, appealing rounded proportions`
+- **S4 توضيحي:** `editorial flat illustration look, bold simple shapes, limited palette from the character's signature colors, minimal texture, strong silhouette, clear readable gestures, uncluttered background`
+
+## 12) برومبت الصورة المرجعية (Character Sheet)
+
+ولّد هذه الصورة أولاً، ثم استخدمها مرجعاً (Reference) لكل لقطة لاحقة. صياغة عامة تصلح لأي أداة.
+
+```
+Character reference sheet of one single character, plain neutral light-gray background, even soft lighting, no props except those listed, no text.
+Layout: three full-body views in one row, same scale and same pose, standing relaxed:
+(1) front view, (2) side profile view, (3) back view.
+Below them, a row of four head-and-shoulders views: front, left three-quarter, right three-quarter, and a smiling front close-up.
+IDENTITY: CHR-20 Dana Lindgren, 52-year-old Swedish mountain farm owner, tall strong 176cm, long strong face, wind-reddened cheeks, pale blue eyes with deep crow's feet, thin pale-blonde eyebrows, thin lips, thick gray-blonde braid over left shoulder, rust-orange wool beanie, sleeveless padded denim vest over rust-orange wool sweater, brown work trousers, heavy leather hiking boots, trekking poles, metal thermos on backpack
+STYLE: {STYLE}
+Keep face, hair, outfit, colors and accessories identical in every view. Show the back of the outfit and accessories clearly.
+```
+
+**بعد التوليد:** تحقق أن العناصر الآتية موجودة في الثلاث زوايا قبل اعتماد الصورة: thick gray-blonde braid over left shoulder; rust-orange wool beanie; sleeveless padded denim vest; wind-reddened cheeks; trekking poles.
+
+## 13) قالب وصف المشهد الجاهز (Universal Scene Prompt Template)
+
+انسخ القالب إلى Claude Chat واملأ الخانات `{...}`، واطلب منه «حوّل هذا الوصف إلى برومبت مناسب للأداة X».
+القالب مكتوب بلغة بصرية عامة: ما يُرى في الكادر وكيف يتغير عبر الزمن.
+
+```
+[SCENE · CHR-20 دانا ليندغرن]
+1) IDENTITY (ثابت، انسخه حرفياً):
+   CHR-20 Dana Lindgren, 52-year-old Swedish mountain farm owner, tall strong 176cm, long strong face, wind-reddened cheeks, pale blue eyes with deep crow's feet, thin pale-blonde eyebrows, thin lips, thick gray-blonde braid over left shoulder, rust-orange wool beanie, sleeveless padded denim vest over rust-orange wool sweater, brown work trousers, heavy leather hiking boots, trekking poles, metal thermos on backpack
+2) STYLE (قابل للتبديل): {STYLE = S1 | S2 | S3 | S4}
+3) SETTING: {المكان + وقت اليوم + الإضاءة}
+4) CAMERA:
+   angle = {front | side profile | three-quarter | slight high | slight low | from behind / over-the-shoulder}
+   shot size = {extreme close-up | close-up | medium | medium full | full body}
+   camera movement = {static | slow push-in | slow pull-back | side tracking | follow from behind | gentle handheld}
+5) ACTION OVER TIME (ما يُرى في الكادر ثم كيف يتغير):
+   start: {وضعية البداية}
+   middle: {حركة المشي/الكلام/اليدين}
+   end: {وضعية النهاية}
+   locomotion = {walking: hesitant | confident | tired | thoughtful | none}
+   speech = {calm | excited | whisper | explaining | none}, with visible mouth, jaw and shoulder movement
+6) EMOTION: {happiness | sadness | anger | shock | anxiety | focus | sarcasm | calm}
+   show it through eyes, eyebrows, mouth and head position (انظر القسم 9)
+7) CONTINUITY: keep identical across shots: thick gray-blonde braid over left shoulder; rust-orange wool beanie; sleeveless padded denim vest; wind-reddened cheeks; trekking poles
+8) OUTPUT: duration {3-6} seconds, aspect ratio {16:9 | 9:16 | 1:1}
+```
+
+**مثال معبّأ جاهز:**
+
+```
+[SCENE · CHR-20 دانا ليندغرن]
+IDENTITY: CHR-20 Dana Lindgren, 52-year-old Swedish mountain farm owner, tall strong 176cm, long strong face, wind-reddened cheeks, pale blue eyes with deep crow's feet, thin pale-blonde eyebrows, thin lips, thick gray-blonde braid over left shoulder, rust-orange wool beanie, sleeveless padded denim vest over rust-orange wool sweater, brown work trousers, heavy leather hiking boots, trekking poles, metal thermos on backpack
+STYLE: S1 (photorealistic cinematic look, soft directional natural light, shallow depth of field, warm balanced color grade, fine skin and fabric texture, subtle film grain, realistic proportions)
+SETTING: a misty mountain trail beside a farm fence
+CAMERA: slight low angle, three-quarter view; full body shot; slow push-in
+ACTION: she plants a pole, stops, looks at the clouds, then pours tea from the thermos and smiles dryly
+EMOTION: calm, dry amusement
+CONTINUITY: thick gray-blonde braid over left shoulder; rust-orange wool beanie; sleeveless padded denim vest; wind-reddened cheeks; trekking poles
+OUTPUT: 5 seconds, 16:9
+```

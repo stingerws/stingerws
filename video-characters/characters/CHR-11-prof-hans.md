@@ -104,6 +104,85 @@
 الكلام: هادئ متأنٍّ «تعالوا نفكر...»، استطرادات ونكات علمية. البيئة: مكتب/سبورة/مختبر.
 التعابير: حاجبان يصعدان، نظر فوق النظارة، ضحكة منخفضة على نكتته.
 زاوية مفضلة: من الأسفل أمام السبورة. في الظهر: الشعر المتطاير ورقع التويد.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: wild white hair; thin round silver glasses; tweed jacket with elbow patches; dark green bow tie; tall lanky build.
 EN: CHR-11 Professor Hans Richter, 72-year-old German physicist, tall lanky 185cm, long angular face, large nose, pale pink skin, bushy white eyebrows, blue eyes behind thin round silver wire glasses, wild frizzy white hair swept back, neat small white mustache, brown tweed jacket with leather elbow patches, mustard waistcoat, dark green bow tie, gray trousers, pocket watch chain, chalk dust on sleeve, rolled papers under arm
 ```
 <!-- READY-BLOCK-END -->
+
+## 11) النمط البصري القابل للتبديل (Switchable Style)
+
+| الحقل | القيمة |
+|---|---|
+| النمط الافتراضي | **S1 واقعي سينمائي دافئ** (موحّد لكل الشخصيات، راجع `shared/visual-style-system.md`) |
+| خانة التبديل | `{STYLE}` ← S1 / S2 / S3 / S4 |
+| ما ينجو من أي نمط | wild white hair; thin round silver glasses; tweed jacket with elbow patches; dark green bow tie; tall lanky build |
+
+**ملاحظات خاصة بـ البروفيسور هانز ريختر عند التبديل:**
+
+- **S2 أنيميشن 2D:** الشعر الأبيض الأشعث سحابة، والنظارة دائرتان رفيعتان.
+- **S3 أنيميشن 3D:** حافظ على الأنف الكبير والحاجبين الكثيفين.
+- **S4 توضيحي:** بني + خردلي + أخضر غامق، واجعل الطباشير بقعة بيضاء على الكم.
+
+نصوص الأنماط الأربعة الجاهزة للصق:
+
+- **S1 واقعي سينمائي (افتراضي):** `photorealistic cinematic look, soft directional natural light, shallow depth of field, warm balanced color grade, fine skin and fabric texture, subtle film grain, realistic proportions`
+- **S2 أنيميشن 2D:** `2D hand-drawn animation look, clean confident outlines, flat color fills with simple cel shading, painted background, slightly simplified facial features, expressive poses`
+- **S3 أنيميشن 3D:** `stylized 3D animated feature look, smooth sculpted forms, soft skin shading, slightly enlarged eyes and simplified hands, rich global lighting, appealing rounded proportions`
+- **S4 توضيحي:** `editorial flat illustration look, bold simple shapes, limited palette from the character's signature colors, minimal texture, strong silhouette, clear readable gestures, uncluttered background`
+
+## 12) برومبت الصورة المرجعية (Character Sheet)
+
+ولّد هذه الصورة أولاً، ثم استخدمها مرجعاً (Reference) لكل لقطة لاحقة. صياغة عامة تصلح لأي أداة.
+
+```
+Character reference sheet of one single character, plain neutral light-gray background, even soft lighting, no props except those listed, no text.
+Layout: three full-body views in one row, same scale and same pose, standing relaxed:
+(1) front view, (2) side profile view, (3) back view.
+Below them, a row of four head-and-shoulders views: front, left three-quarter, right three-quarter, and a smiling front close-up.
+IDENTITY: CHR-11 Professor Hans Richter, 72-year-old German physicist, tall lanky 185cm, long angular face, large nose, pale pink skin, bushy white eyebrows, blue eyes behind thin round silver wire glasses, wild frizzy white hair swept back, neat small white mustache, brown tweed jacket with leather elbow patches, mustard waistcoat, dark green bow tie, gray trousers, pocket watch chain, chalk dust on sleeve, rolled papers under arm
+STYLE: {STYLE}
+Keep face, hair, outfit, colors and accessories identical in every view. Show the back of the outfit and accessories clearly.
+```
+
+**بعد التوليد:** تحقق أن العناصر الآتية موجودة في الثلاث زوايا قبل اعتماد الصورة: wild white hair; thin round silver glasses; tweed jacket with elbow patches; dark green bow tie; tall lanky build.
+
+## 13) قالب وصف المشهد الجاهز (Universal Scene Prompt Template)
+
+انسخ القالب إلى Claude Chat واملأ الخانات `{...}`، واطلب منه «حوّل هذا الوصف إلى برومبت مناسب للأداة X».
+القالب مكتوب بلغة بصرية عامة: ما يُرى في الكادر وكيف يتغير عبر الزمن.
+
+```
+[SCENE · CHR-11 البروفيسور هانز ريختر]
+1) IDENTITY (ثابت، انسخه حرفياً):
+   CHR-11 Professor Hans Richter, 72-year-old German physicist, tall lanky 185cm, long angular face, large nose, pale pink skin, bushy white eyebrows, blue eyes behind thin round silver wire glasses, wild frizzy white hair swept back, neat small white mustache, brown tweed jacket with leather elbow patches, mustard waistcoat, dark green bow tie, gray trousers, pocket watch chain, chalk dust on sleeve, rolled papers under arm
+2) STYLE (قابل للتبديل): {STYLE = S1 | S2 | S3 | S4}
+3) SETTING: {المكان + وقت اليوم + الإضاءة}
+4) CAMERA:
+   angle = {front | side profile | three-quarter | slight high | slight low | from behind / over-the-shoulder}
+   shot size = {extreme close-up | close-up | medium | medium full | full body}
+   camera movement = {static | slow push-in | slow pull-back | side tracking | follow from behind | gentle handheld}
+5) ACTION OVER TIME (ما يُرى في الكادر ثم كيف يتغير):
+   start: {وضعية البداية}
+   middle: {حركة المشي/الكلام/اليدين}
+   end: {وضعية النهاية}
+   locomotion = {walking: hesitant | confident | tired | thoughtful | none}
+   speech = {calm | excited | whisper | explaining | none}, with visible mouth, jaw and shoulder movement
+6) EMOTION: {happiness | sadness | anger | shock | anxiety | focus | sarcasm | calm}
+   show it through eyes, eyebrows, mouth and head position (انظر القسم 9)
+7) CONTINUITY: keep identical across shots: wild white hair; thin round silver glasses; tweed jacket with elbow patches; dark green bow tie; tall lanky build
+8) OUTPUT: duration {3-6} seconds, aspect ratio {16:9 | 9:16 | 1:1}
+```
+
+**مثال معبّأ جاهز:**
+
+```
+[SCENE · CHR-11 البروفيسور هانز ريختر]
+IDENTITY: CHR-11 Professor Hans Richter, 72-year-old German physicist, tall lanky 185cm, long angular face, large nose, pale pink skin, bushy white eyebrows, blue eyes behind thin round silver wire glasses, wild frizzy white hair swept back, neat small white mustache, brown tweed jacket with leather elbow patches, mustard waistcoat, dark green bow tie, gray trousers, pocket watch chain, chalk dust on sleeve, rolled papers under arm
+STYLE: S1 (photorealistic cinematic look, soft directional natural light, shallow depth of field, warm balanced color grade, fine skin and fabric texture, subtle film grain, realistic proportions)
+SETTING: a lecture hall with a blackboard full of equations
+CAMERA: slight low angle, three-quarter view; medium full shot; slow push-in
+ACTION: he writes a line of chalk, freezes with raised finger, then turns to the audience with a delighted look
+EMOTION: sudden delighted insight
+CONTINUITY: wild white hair; thin round silver glasses; tweed jacket with elbow patches; dark green bow tie; tall lanky build
+OUTPUT: 5 seconds, 16:9
+```

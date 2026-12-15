@@ -13,6 +13,7 @@
 الكلام: جمل قصيرة سريعة وأسئلة «ليش؟»، تضحك وسط الجملة. البيئة: حديقة/مدرسة/سطح.
 التعابير: ابتسامة فراغ الأسنان، عينان دائريتان للدهشة، لسان في زاوية الفم عند التركيز.
 زاوية مفضلة: 3/4 (تُظهر النمش). في الظهر: القلنسوة والكعكتان والحقيبة.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: two high curly puffs with yellow ribbons; yellow raincoat; gap-toothed smile; band-aid on left knee; child proportions.
 EN: CHR-01 Layla, 9-year-old Arab girl, round face, big dark brown eyes, light freckles, gap between front teeth, dark curly hair in two high puffs tied with yellow ribbons, bright yellow raincoat over navy-white striped shirt, navy shorts, blue rain boots, small canvas satchel with magnifying glass, band-aid on left knee, small child proportions
 ```
 
@@ -27,6 +28,7 @@ EN: CHR-01 Layla, 9-year-old Arab girl, round face, big dark brown eyes, light f
 الكلام: صوت منخفض مقتضب، تسخر بنظرة قبل الكلمة. البيئة: شارع ليلي/حلبة/استوديو.
 التعابير: نصف ابتسامة، حاجب مرفوع، برود يخفي مشاعر.
 زاوية مفضلة: 3/4 من الأسفل. في الظهر: القلنسوة والخيوط واللوح.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: asymmetrical black bob with electric-blue streak; oversized mint hoodie; headphones around neck; mole under right eye.
 EN: CHR-02 Yuki, 15-year-old Japanese girl, oval face, narrow almond eyes, tiny mole under right eye, asymmetrical chin-length black bob with electric-blue streak on left front, oversized mint-green hoodie with white drawstrings, black cargo pants, chunky white sneakers, black over-ear headphones around neck, sticker-covered skateboard, slim athletic build
 ```
 
@@ -41,6 +43,7 @@ EN: CHR-02 Yuki, 15-year-old Japanese girl, oval face, narrow almond eyes, tiny 
 الكلام: مهذب ومنظم «في الحقيقة...»، يتلعثم عند التوتر وينطلق عند الشرح. البيئة: مكتبة/مختبر.
 التعابير: نظرة فوق النظارة، ابتسامة التقويم، لسان بين الأسنان عند التركيز.
 زاوية مفضلة: 3/4. في الظهر: الضفيرة والكارديغان والكتب.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: round teal glasses; thick braid over right shoulder; mustard cardigan; metal braces; book stack.
 EN: CHR-03 Amal, 13-year-old Moroccan girl, heart-shaped face, olive skin, thick brows, hazel eyes behind round teal-framed glasses, metal braces, single thick dark-brown braid over right shoulder, white collared shirt, mustard cardigan, gray pleated skirt, brown leather shoes, pencil behind ear, stack of books and notebook, slim small frame
 ```
 
@@ -55,6 +58,7 @@ EN: CHR-03 Amal, 13-year-old Moroccan girl, heart-shaped face, olive skin, thick
 الكلام: صوت عالٍ واضح وضحكات، تنادي «يا نجوم!». البيئة: استوديو رقص/مسرح/سطح.
 التعابير: ضحكة كاملة، غمزة، عينان ثابتتان عند العدّ.
 زاوية مفضلة: من الأسفل (قائدة). في الظهر: الأفرو الدائري والعصي.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: large round afro with orange headband; orange jumpsuit; gold hoop earrings; drumsticks in back pocket.
 EN: CHR-04 Zoe, 17-year-old Nigerian-British girl, deep brown skin, high cheekbones, full lips, gold nose stud, gold winged eyeliner, large round natural afro with orange headband, bright orange jumpsuit with rolled sleeves, black high-top sneakers, large gold hoop earrings, drumsticks in back pocket, athletic dancer build
 ```
 
@@ -69,6 +73,7 @@ EN: CHR-04 Zoe, 17-year-old Nigerian-British girl, deep brown skin, high cheekbo
 الكلام: لهجة شامية «يا زلمة!» ومبالغات ومقاطعة النفس. البيئة: زقاق/ملعب ترابي.
 التعابير: ضحكة السن الناقص، شفة سفلى مدفوعة، عينان دائريتان.
 زاوية مفضلة: من الأسفل مع الكرة. في الظهر: رقم 10 والجوارب المختلفة.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: red football jersey number 10; big ears; missing front tooth; buzz cut with small scar; bandage on right elbow; child proportions.
 EN: CHR-05 Yousef, 8-year-old Syrian boy, round face, light olive skin, big ears, thick eyebrows, missing front tooth, dirt smudge on cheek, buzz cut with tiny scar above left eyebrow, oversized red football jersey number 10, gray shorts, mismatched socks, worn white sneakers with loose lace, bandage on right elbow, worn football, small wiry child proportions
 ```
 
@@ -83,6 +88,7 @@ EN: CHR-05 Yousef, 8-year-old Syrian boy, round face, light olive skin, big ears
 الكلام: متحمس ومسهب، كلمات إسبانية قصيرة «¡listo! ¡mira!». البيئة: مرآب/ورشة خردة.
 التعابير: ابتسامة كبيرة، لسان بين الأسنان عند التركيز، عينان دائريتان عند الدهشة.
 زاوية مفضلة: 3/4 مع الاختراع. في الظهر: الحقيبة المعدنية والحزام.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: welding goggles on forehead; cowlick; green-white striped t-shirt; denim dungarees; ink-stained fingers.
 EN: CHR-06 Carlos, 12-year-old Mexican boy, chubby round face, rosy cheeks, warm brown skin, messy thick black straight hair with cowlick, welding goggles pushed up on forehead, green-and-white striped t-shirt, denim dungarees, dirty brown sneakers, backpack with metal patches and bolts, small tool belt, ink-stained fingers, stocky pre-teen build
 ```
 
@@ -97,6 +103,7 @@ EN: CHR-06 Carlos, 12-year-old Mexican boy, chubby round face, rosy cheeks, warm
 الكلام: هادئ متثاقل بتعليقات ساخرة، ينفجر حماساً في اللعب. البيئة: غرفة ألعاب بنفسجية.
 التعابير: نصف ابتسامة، حاجب مرتفع بارد، وجه جامد عند التركيز.
 زاوية مفضلة: من الأسفل (قامة فارعة) أو 3/4 بإضاءة شاشة. في الظهر: القلنسوة والسماعة.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: very tall lanky build; purple hoodie with pixel logo; glowing gaming headset; low fade with line-up.
 EN: CHR-07 Mazin, 16-year-old Sudanese teen, tall very lanky 178cm, deep ebony skin, long narrow face, sleepy brown eyes, faint chin stubble, low fade with sharp line-up, oversized purple hoodie with white pixel game-controller logo, black joggers, slides over white socks, black gaming headset with purple glow around neck, black wristband
 ```
 
@@ -111,6 +118,7 @@ EN: CHR-07 Mazin, 16-year-old Sudanese teen, tall very lanky 178cm, deep ebony s
 الكلام: جمل قصيرة مهذبة وصوت منخفض، يعتذر كثيراً. البيئة: غرفة موسيقى/مسرح.
 التعابير: وجه جاد، ابتسامة نادرة تغيّر وجهه، عينان مغمضتان عند العزف.
 زاوية مفضلة: من الأعلى (صغير) أو من الأسفل على المسرح. في الظهر: الوعاء والعلبة.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: neat bowl cut with straight bangs; navy bow tie; navy sweater vest; black violin case; child proportions.
 EN: CHR-08 Li Ming, 11-year-old Chinese boy, thin face, fair warm skin, narrow dark eyes, thin straight eyebrows, small mouth, serious expression, neat black bowl cut with straight bangs, white buttoned shirt with navy bow tie, navy sleeveless sweater vest, gray trousers, polished black shoes, black violin case with faded sticker, wooden violin, slender small frame
 ```
 
@@ -125,6 +133,7 @@ EN: CHR-08 Li Ming, 11-year-old Chinese boy, thin face, fair warm skin, narrow d
 الكلام: لهجة بدوية مفخمة، أمثال وحكم، صمت قبل الجملة المهمة. البيئة: مجلس/خيمة/نخيل.
 التعابير: تجاعيد ابتسامة تحت الشارب، دمع صامت، نظرة صارمة ثابتة.
 زاوية مفضلة: 3/4 بضوء نار أو من الأسفل (وقار). في الظهر: الشماغ والبشت والعصا.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: long white beard; red-white checkered ghutra with black agal; white thobe; carved cane; amber prayer beads.
 EN: CHR-09 Hajj Salem, 78-year-old Gulf Arab grandfather, thin sun-weathered face with deep wrinkles, olive skin, thick white eyebrows, hooked nose, long thick white beard to chest, red-and-white checkered ghutra with black agal, long white thobe, cream bisht with thin gold trim, carved wooden cane with brass top, amber prayer beads in right hand, leather sandals, slightly stooped slender build
 ```
 
@@ -139,6 +148,7 @@ EN: CHR-09 Hajj Salem, 78-year-old Gulf Arab grandfather, thin sun-weathered fac
 الكلام: لهجة مصرية دافئة «يا ضنايا»، دعوات، ضحكة مجلجلة. البيئة: مطبخ/بلكونة.
 التعابير: وجه مضيء بالضحك، «يا نهار أبيض!»، تهديد محبب بالملعقة.
 زاوية مفضلة: 3/4 بدفء المطبخ. في الظهر: عقدة المريلة والكارديغان.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: cream headscarf with small lilac flowers; dark lilac galabeya; floral apron; wooden spoon; round warm face.
 EN: CHR-10 Grandma Naima, 74-year-old Egyptian grandmother, soft round wrinkled face, light-brown skin, small warm dark eyes, double chin, cream headscarf with small lilac flowers tied under chin, long dark lilac galabeya, beige buttoned cardigan, floral kitchen apron, worn house slippers, gold wedding ring and small gold earrings, wooden spoon in hand, plump 155cm build
 ```
 
@@ -153,6 +163,7 @@ EN: CHR-10 Grandma Naima, 74-year-old Egyptian grandmother, soft round wrinkled 
 الكلام: هادئ متأنٍّ «تعالوا نفكر...»، استطرادات ونكات علمية. البيئة: مكتب/سبورة/مختبر.
 التعابير: حاجبان يصعدان، نظر فوق النظارة، ضحكة منخفضة على نكتته.
 زاوية مفضلة: من الأسفل أمام السبورة. في الظهر: الشعر المتطاير ورقع التويد.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: wild white hair; thin round silver glasses; tweed jacket with elbow patches; dark green bow tie; tall lanky build.
 EN: CHR-11 Professor Hans Richter, 72-year-old German physicist, tall lanky 185cm, long angular face, large nose, pale pink skin, bushy white eyebrows, blue eyes behind thin round silver wire glasses, wild frizzy white hair swept back, neat small white mustache, brown tweed jacket with leather elbow patches, mustard waistcoat, dark green bow tie, gray trousers, pocket watch chain, chalk dust on sleeve, rolled papers under arm
 ```
 
@@ -167,6 +178,7 @@ EN: CHR-11 Professor Hans Richter, 72-year-old German physicist, tall lanky 185c
 الكلام: بطيء موزون بأمثال، لكنة هندية خفيفة. البيئة: حديقة معبد/سوق زهور.
 التعابير: نظرة ثاقبة مكبّرة خلف النظارة، ابتسامة هادئة، صمت بدل الصراخ.
 زاوية مفضلة: 3/4 قريبة. في الظهر: طرف الساري والكعكة بالياسمين.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: emerald-green saree with gold border; thick black-rimmed glasses; silver bun with jasmine garland; red bindi; gold bangles.
 EN: CHR-12 Lakshmi Devi, 76-year-old Indian grandmother, small slender 148cm, small wrinkled face, dark brown skin, big brown eyes behind thick black-rimmed glasses, tiny gold nose stud on left nostril, red bindi, silver hair in low bun with jasmine garland, emerald-green silk saree with gold border, cream long-sleeve blouse, gold bangles on both wrists, small basket of marigolds
 ```
 
@@ -181,6 +193,7 @@ EN: CHR-12 Lakshmi Devi, 76-year-old Indian grandmother, small slender 148cm, sm
 الكلام: شامية صاخبة «يا معلّم»، مزاح وشكوى محببة. البيئة: ورشة/مقهى حارة.
 التعابير: ضحكة تحت الشارب، «يا ساتر!»، غمزة ماكرة.
 زاوية مفضلة: من الأسفل بجانب السيارة. في الظهر: الخرقة وبقع الشحم.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: thick handlebar mustache; faded blue cap; navy greasy coveralls; orange shop rag in pocket; stocky build.
 EN: CHR-13 Abu Khalil, 45-year-old Levantine mechanic, broad face, tanned skin, wide nose, thick eyebrows, mischievous brown eyes, thick black handlebar mustache, short salt-and-pepper hair under faded blue cap, stocky 175cm, broad shoulders, navy-blue grease-stained coveralls with sleeves rolled, hairy forearms, orange shop rag hanging from back pocket, steel-toe boots, thin gold chain
 ```
 
@@ -195,6 +208,7 @@ EN: CHR-13 Abu Khalil, 45-year-old Levantine mechanic, broad face, tanned skin, 
 الكلام: صوت منخفض مطمئن، جمل قصيرة واضحة، يطمئن قبل أن يخبر. البيئة: مستشفى.
 التعابير: ابتسامة نادرة دافئة، غضب بارد منخفض الصوت، عينان رحيمتان.
 زاوية مفضلة: 3/4 أو من الأسفل في الممر. في الظهر: المعطف الأبيض الطويل.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: sharply trimmed black beard; slicked-back hair; white lab coat over light-blue scrubs; stethoscope; tall athletic build.
 EN: CHR-14 Dr. Fahad, 38-year-old Saudi doctor, tall athletic 187cm, oval face with strong jaw, light wheat skin, calm dark eyes with fine lines, thick straight brows, sharply trimmed short black beard, slicked-back black hair, white lab coat open over light-blue scrubs, gray stethoscope around neck, ID badge, silver wristwatch, white sneakers
 ```
 
@@ -209,6 +223,7 @@ EN: CHR-14 Dr. Fahad, 38-year-old Saudi doctor, tall athletic 187cm, oval face w
 الكلام: حماسي «¡Dale!» «Mamma mia!»، يغني أثناء الطبخ. البيئة: مطبخ/شاحنة طعام/سوق.
 التعابير: ضحكة كبيرة، تقبيل الأصابع، غضب مسرحي سريع الزوال.
 زاوية مفضلة: من الأسفل مع النار. في الظهر: ذيل الحصان وعقدة المريلة.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: full sleeve tattoo on right arm; low black ponytail; gold stud earring; black chef jacket; mustard apron.
 EN: CHR-15 Diego, 33-year-old Latino chef, tanned skin, wide bright brown eyes, expressive arched eyebrows, short stubble, gold stud earring on left ear, thick black hair in low ponytail, full sleeve tattoo on right arm with roses, knife and rooster, muscular 178cm, black double-breasted chef jacket with rolled sleeves, mustard-yellow apron, black-and-white checkered pants, black kitchen clogs, towel on shoulder
 ```
 
@@ -223,6 +238,7 @@ EN: CHR-15 Diego, 33-year-old Latino chef, tanned skin, wide bright brown eyes, 
 الكلام: مرح منخفض الصوت، أسئلة وإصغاء، يضحك بعد الجمل. البيئة: سوق/شارع/قرية ساحلية.
 التعابير: ضحكة الأسنان البيضاء، عين مغلقة خلف المنظار، غضب هادئ صامت.
 زاوية مفضلة: 3/4 مع الكاميرا. في الظهر: الجاكيت والحقيبة والوشاح.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: red-gold-green Kente scarf; black DSLR with worn brown strap; olive field jacket; ground-level smile; small chin scar.
 EN: CHR-16 Kwame, 28-year-old Ghanaian documentary photographer, tall athletic slim 182cm, very dark glowing skin, rectangular face, warm brown eyes, bright wide smile, small round scar on chin, light stubble, short neat fade haircut, olive multi-pocket field jacket, cream t-shirt, khaki pants, brown leather boots, colorful red-gold-green Kente scarf around neck, black DSLR camera with worn brown strap, canvas shoulder bag
 ```
 
@@ -237,6 +253,7 @@ EN: CHR-16 Kwame, 28-year-old Ghanaian documentary photographer, tall athletic s
 الكلام: فصحى مبسطة واثقة، صمت قبل الحجة القاضية. البيئة: مكتب/اجتماعات/محكمة.
 التعابير: ابتسامة ناعمة، حاجب مقوس ساخر، غضب بارد منخفض الصوت.
 زاوية مفضلة: من الأسفل (حزم) أو 3/4. في الظهر: انسياب العباية والحجاب.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: deep burgundy hijab with gold pin; black abaya with gold trim; thin gold round glasses; beauty mark above right lip; tan briefcase.
 EN: CHR-17 Maryam, 30-year-old Saudi woman lawyer, oval face, light wheat skin, almond dark eyes with defined kohl, thin arched eyebrows, soft pink lips, small beauty mark above right lip, deep burgundy hijab with small gold pin, open black abaya with gold embroidered trim over cream blouse and charcoal wide-leg trousers, beige heels, thin round gold-framed glasses, tan leather briefcase, thin gold watch, slim 165cm
 ```
 
@@ -251,6 +268,7 @@ EN: CHR-17 Maryam, 30-year-old Saudi woman lawyer, oval face, light wheat skin, 
 الكلام: هادئ جاف مقتضب ثم تعليق ساخر مفاجئ. البيئة: مختبر/شارع شتوي.
 التعابير: ابتسامة نادرة تخفيها، غضب جليدي، حاجب مرتفع ساخر.
 زاوية مفضلة: 3/4 جانبية. في الظهر: الشعر النحاسي على المعطف الأخضر.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: long copper-red hair behind ears; forest-green wool coat; pale freckled skin; light green eyes; lab ID on gray lanyard.
 EN: CHR-18 Sofia Petrova, 35-year-old Russian scientist, slim 175cm, pale freckled skin, sharp cheekbones, light green eyes with faint dark circles, thin eyebrows, thin lips, long straight copper-red hair tucked behind ears, long forest-green wool coat, white turtleneck sweater, dark jeans, black leather ankle boots, lab ID badge on gray lanyard, black notebook, silver ring on index finger
 ```
 
@@ -265,6 +283,7 @@ EN: CHR-18 Sofia Petrova, 35-year-old Russian scientist, slim 175cm, pale freckl
 الكلام: صوت عالٍ مشرق «¡Vamos, gente!»، تعدّ بالإيقاع، تمدح بسخاء. البيئة: استوديو/مهرجان/شاطئ.
 التعابير: ضحكة الغمازتين، غمزة، غضب محبّ.
 زاوية مفضلة: من الأسفل (قيادة) أو 3/4 ضاحكة. في الظهر: الشعر العسلي والتنورة.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: voluminous honey-brown curls with white flower behind left ear; magenta top; tropical-print skirt; large gold hoops; coral lipstick.
 EN: CHR-19 Carolina Silva, 40-year-old Brazilian dance teacher, warm round face with deep dimples and laugh lines, golden-brown skin, big expressive brown eyes, coral lipstick, voluminous curly honey-brown hair with golden highlights to shoulders, white frangipani flower behind left ear, magenta wrap top, long flowing tropical-print skirt in magenta and turquoise, tan dance shoes, large gold hoop earrings, gold bangles, small white towel around neck, curvy 168cm dancer posture
 ```
 
@@ -279,5 +298,6 @@ EN: CHR-19 Carolina Silva, 40-year-old Brazilian dance teacher, warm round face 
 الكلام: هادئ بطيء عملي، صمت ثم مزحة جافة. البيئة: مزرعة جبلية/مسار.
 التعابير: خطوط ضحك عميقة، ابتسامة جافة، غضب صلب بنزع القفازات.
 زاوية مفضلة: من الأسفل على قمة. في الظهر: الضفيرة والثيرموس على الحقيبة.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: thick gray-blonde braid over left shoulder; rust-orange wool beanie; sleeveless padded denim vest; wind-reddened cheeks; trekking poles.
 EN: CHR-20 Dana Lindgren, 52-year-old Swedish mountain farm owner, tall strong 176cm, long strong face, wind-reddened cheeks, pale blue eyes with deep crow's feet, thin pale-blonde eyebrows, thin lips, thick gray-blonde braid over left shoulder, rust-orange wool beanie, sleeveless padded denim vest over rust-orange wool sweater, brown work trousers, heavy leather hiking boots, trekking poles, metal thermos on backpack
 ```

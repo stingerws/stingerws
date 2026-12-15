@@ -9,12 +9,18 @@ video-characters/
 ├── README.md                          ← هذا الفهرس
 ├── CLAUDE-CHAT-GUIDE.md               ← دليل الاستخدام + Project Instructions + صيغ الأوامر
 ├── shared/camera-and-motion-library.md← مفردات الزوايا واللقطات وقواعد الثبات (مشتركة)
+├── shared/visual-style-system.md      ← الهوية / النمط القابل للتبديل (S1–S4) / الحركة بلغة بصرية
 ├── characters/CHR-XX-*.md             ← ملف كامل لكل شخصية (10 أقسام)
 ├── ready-blocks/ALL-READY-BLOCKS.md   ← الـ 20 قالباً مدمجاً (مُولَّد آلياً)
-└── tools/build_ready_blocks.py        ← يولّد التجميع ويتحقق من اكتمال الملفات
+├── ready-blocks/ALL-CHARACTER-SHEETS.md ← برومبتات الصور المرجعية (مُولَّد)
+├── ready-blocks/ALL-SCENE-TEMPLATES.md  ← قوالب المشهد الشاملة + مثال لكل شخصية (مُولَّد)
+├── tools/build_ready_blocks.py        ← يولّد التجميعات ويتحقق من اكتمال الملفات
+└── tools/add_style_layer.py           ← أضاف الأقسام 11–13 (للتوثيق، آمن لإعادة التشغيل)
 ```
 
-**محتوى ملف كل شخصية:** 1) البطاقة · 2) Visual Anchor (عربي + English Prompt Anchor) · 3) البيئات · 4) ست زوايا · 5) خمسة أحجام لقطات · 6) المشي (4) · 7) الكلام (5) · 8) الحركة (6) · 9) ثمانية تعابير · 10) READY BLOCK.
+**محتوى ملف كل شخصية:** 1) البطاقة · 2) Visual Anchor (عربي + English Prompt Anchor) · 3) البيئات · 4) ست زوايا · 5) خمسة أحجام لقطات · 6) المشي (4) · 7) الكلام (5) · 8) الحركة (6) · 9) ثمانية تعابير · 10) READY BLOCK · 11) النمط القابل للتبديل · 12) برومبت الصورة المرجعية (Character Sheet) · 13) قالب المشهد الشامل + مثال معبّأ.
+
+**الفصل بين الطبقات:** الهوية (القسم 2) ثابتة · النمط (القسم 11) افتراضي موحّد S1 واقعي سينمائي دافئ مع خانة تبديل S2/S3/S4 · اللقطة والحركة (الأقسام 4–9). التفاصيل في `shared/visual-style-system.md`.
 
 ## الفهرس
 
@@ -55,11 +61,11 @@ video-characters/
 python3 video-characters/tools/build_ready_blocks.py
 ```
 
-يتحقق من أن كل ملف يحوي الأقسام العشرة، و6 زوايا، و5 لقطات، و8 تعابير، ثم يعيد توليد `ready-blocks/ALL-READY-BLOCKS.md`.
+يتحقق من أن كل ملف يحوي الأقسام الثلاثة عشر، و6 زوايا، و5 لقطات، و8 تعابير، وSheet وقالب ومثال، ثم يعيد توليد ملفات `ready-blocks/` الثلاثة.
 شغّله بعد أي تعديل على ملف شخصية.
 
 ## البدء السريع
 
 1. اقرأ [CLAUDE-CHAT-GUIDE.md](CLAUDE-CHAT-GUIDE.md) وأنشئ Project في Claude.
-2. ارفع `ready-blocks/ALL-READY-BLOCKS.md` و`shared/camera-and-motion-library.md` (وملفات الشخصيات التي تحتاج تفاصيلها).
+2. ولّد Character Sheet لكل شخصية (من `ALL-CHARACTER-SHEETS.md`) واعتمدها مرجعاً. ثم ارفع `ready-blocks/*.md` و`shared/*.md` (وملفات الشخصيات التي تحتاج تفاصيلها).
 3. اكتب: «استخدم شخصية رقم 07 وهي تمشي وتتكلم بغضب بلقطة متوسطة من زاوية 3/4».

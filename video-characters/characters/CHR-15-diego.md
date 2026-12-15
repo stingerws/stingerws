@@ -104,6 +104,85 @@
 الكلام: حماسي «¡Dale!» «Mamma mia!»، يغني أثناء الطبخ. البيئة: مطبخ/شاحنة طعام/سوق.
 التعابير: ضحكة كبيرة، تقبيل الأصابع، غضب مسرحي سريع الزوال.
 زاوية مفضلة: من الأسفل مع النار. في الظهر: ذيل الحصان وعقدة المريلة.
+النمط: الافتراضي S1 واقعي سينمائي دافئ، قابل للتبديل (S2 2D / S3 3D / S4 توضيحي) مع بقاء الهوية. ينجو من أي نمط: full sleeve tattoo on right arm; low black ponytail; gold stud earring; black chef jacket; mustard apron.
 EN: CHR-15 Diego, 33-year-old Latino chef, tanned skin, wide bright brown eyes, expressive arched eyebrows, short stubble, gold stud earring on left ear, thick black hair in low ponytail, full sleeve tattoo on right arm with roses, knife and rooster, muscular 178cm, black double-breasted chef jacket with rolled sleeves, mustard-yellow apron, black-and-white checkered pants, black kitchen clogs, towel on shoulder
 ```
 <!-- READY-BLOCK-END -->
+
+## 11) النمط البصري القابل للتبديل (Switchable Style)
+
+| الحقل | القيمة |
+|---|---|
+| النمط الافتراضي | **S1 واقعي سينمائي دافئ** (موحّد لكل الشخصيات، راجع `shared/visual-style-system.md`) |
+| خانة التبديل | `{STYLE}` ← S1 / S2 / S3 / S4 |
+| ما ينجو من أي نمط | full sleeve tattoo on right arm; low black ponytail; gold stud earring; black chef jacket; mustard apron |
+
+**ملاحظات خاصة بـ دييغو فرنانديز عند التبديل:**
+
+- **S2 أنيميشن 2D:** الوشم على الذراع اليمنى يبقى مقروءاً (ورود وسكين وديك).
+- **S3 أنيميشن 3D:** الابتسامة العريضة والحاجبان المعبّران.
+- **S4 توضيحي:** أسود + خردلي، والنار والبخار عناصر الخلفية.
+
+نصوص الأنماط الأربعة الجاهزة للصق:
+
+- **S1 واقعي سينمائي (افتراضي):** `photorealistic cinematic look, soft directional natural light, shallow depth of field, warm balanced color grade, fine skin and fabric texture, subtle film grain, realistic proportions`
+- **S2 أنيميشن 2D:** `2D hand-drawn animation look, clean confident outlines, flat color fills with simple cel shading, painted background, slightly simplified facial features, expressive poses`
+- **S3 أنيميشن 3D:** `stylized 3D animated feature look, smooth sculpted forms, soft skin shading, slightly enlarged eyes and simplified hands, rich global lighting, appealing rounded proportions`
+- **S4 توضيحي:** `editorial flat illustration look, bold simple shapes, limited palette from the character's signature colors, minimal texture, strong silhouette, clear readable gestures, uncluttered background`
+
+## 12) برومبت الصورة المرجعية (Character Sheet)
+
+ولّد هذه الصورة أولاً، ثم استخدمها مرجعاً (Reference) لكل لقطة لاحقة. صياغة عامة تصلح لأي أداة.
+
+```
+Character reference sheet of one single character, plain neutral light-gray background, even soft lighting, no props except those listed, no text.
+Layout: three full-body views in one row, same scale and same pose, standing relaxed:
+(1) front view, (2) side profile view, (3) back view.
+Below them, a row of four head-and-shoulders views: front, left three-quarter, right three-quarter, and a smiling front close-up.
+IDENTITY: CHR-15 Diego, 33-year-old Latino chef, tanned skin, wide bright brown eyes, expressive arched eyebrows, short stubble, gold stud earring on left ear, thick black hair in low ponytail, full sleeve tattoo on right arm with roses, knife and rooster, muscular 178cm, black double-breasted chef jacket with rolled sleeves, mustard-yellow apron, black-and-white checkered pants, black kitchen clogs, towel on shoulder
+STYLE: {STYLE}
+Keep face, hair, outfit, colors and accessories identical in every view. Show the back of the outfit and accessories clearly.
+```
+
+**بعد التوليد:** تحقق أن العناصر الآتية موجودة في الثلاث زوايا قبل اعتماد الصورة: full sleeve tattoo on right arm; low black ponytail; gold stud earring; black chef jacket; mustard apron.
+
+## 13) قالب وصف المشهد الجاهز (Universal Scene Prompt Template)
+
+انسخ القالب إلى Claude Chat واملأ الخانات `{...}`، واطلب منه «حوّل هذا الوصف إلى برومبت مناسب للأداة X».
+القالب مكتوب بلغة بصرية عامة: ما يُرى في الكادر وكيف يتغير عبر الزمن.
+
+```
+[SCENE · CHR-15 دييغو فرنانديز]
+1) IDENTITY (ثابت، انسخه حرفياً):
+   CHR-15 Diego, 33-year-old Latino chef, tanned skin, wide bright brown eyes, expressive arched eyebrows, short stubble, gold stud earring on left ear, thick black hair in low ponytail, full sleeve tattoo on right arm with roses, knife and rooster, muscular 178cm, black double-breasted chef jacket with rolled sleeves, mustard-yellow apron, black-and-white checkered pants, black kitchen clogs, towel on shoulder
+2) STYLE (قابل للتبديل): {STYLE = S1 | S2 | S3 | S4}
+3) SETTING: {المكان + وقت اليوم + الإضاءة}
+4) CAMERA:
+   angle = {front | side profile | three-quarter | slight high | slight low | from behind / over-the-shoulder}
+   shot size = {extreme close-up | close-up | medium | medium full | full body}
+   camera movement = {static | slow push-in | slow pull-back | side tracking | follow from behind | gentle handheld}
+5) ACTION OVER TIME (ما يُرى في الكادر ثم كيف يتغير):
+   start: {وضعية البداية}
+   middle: {حركة المشي/الكلام/اليدين}
+   end: {وضعية النهاية}
+   locomotion = {walking: hesitant | confident | tired | thoughtful | none}
+   speech = {calm | excited | whisper | explaining | none}, with visible mouth, jaw and shoulder movement
+6) EMOTION: {happiness | sadness | anger | shock | anxiety | focus | sarcasm | calm}
+   show it through eyes, eyebrows, mouth and head position (انظر القسم 9)
+7) CONTINUITY: keep identical across shots: full sleeve tattoo on right arm; low black ponytail; gold stud earring; black chef jacket; mustard apron
+8) OUTPUT: duration {3-6} seconds, aspect ratio {16:9 | 9:16 | 1:1}
+```
+
+**مثال معبّأ جاهز:**
+
+```
+[SCENE · CHR-15 دييغو فرنانديز]
+IDENTITY: CHR-15 Diego, 33-year-old Latino chef, tanned skin, wide bright brown eyes, expressive arched eyebrows, short stubble, gold stud earring on left ear, thick black hair in low ponytail, full sleeve tattoo on right arm with roses, knife and rooster, muscular 178cm, black double-breasted chef jacket with rolled sleeves, mustard-yellow apron, black-and-white checkered pants, black kitchen clogs, towel on shoulder
+STYLE: S1 (photorealistic cinematic look, soft directional natural light, shallow depth of field, warm balanced color grade, fine skin and fabric texture, subtle film grain, realistic proportions)
+SETTING: a loud restaurant kitchen with flames and steam
+CAMERA: slight low angle, three-quarter view; medium shot; slow push-in
+ACTION: he tosses food in a pan, flips it in the air, catches it, then kisses his fingertips toward the dish
+EMOTION: proud, joyful satisfaction
+CONTINUITY: full sleeve tattoo on right arm; low black ponytail; gold stud earring; black chef jacket; mustard apron
+OUTPUT: 5 seconds, 16:9
+```
